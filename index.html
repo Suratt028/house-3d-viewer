@@ -43,6 +43,8 @@ button{font:inherit;font-size:13px;min-height:36px;padding:0 12px;border-radius:
 button:hover{border-color:var(--accent)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:disabled{opacity:.35;cursor:default}
+#note{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 78px);padding:8px 12px;font-size:12px;line-height:1.5;color:var(--muted)}
 #prog{flex-basis:100%;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--accent)}
 /* phones: compact controls in a grid so the house keeps most of the screen */
@@ -103,9 +105,41 @@ button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);bord
 (function(){
 var msg=document.getElementById('msg');
 var stage=document.getElementById('stage');
-if(typeof THREE==='undefined'||!THREE.OrbitControls){msg.textContent='โหลดไลบรารี 3D ไม่สำเร็จ ลองรีเฟรชหน้า';return;}
+/* When 3D can't run (no WebGL, e.g. iPhone Lockdown Mode, or the library failed to load),
+   show the Blender renders instead and keep the light/view buttons working on them. */
+function photoMode(why){
+  msg.style.display='none';
+  document.querySelector('#title p').textContent='19 × 9 ม. · ภาพ render (เบราว์เซอร์นี้เปิด 3D ไม่ได้)';
+  document.getElementById('spin').hidden=true;document.getElementById('tour').hidden=true;
+  var img=document.createElement('img');img.alt='ภาพ render บ้าน';
+  img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain';
+  stage.appendChild(img);
+  var note=document.createElement('div');note.className='panel';note.id='note';note.innerHTML=why;document.body.appendChild(note);
+  var have={three:['day','dusk','night'],front:['day','dusk','night'],left:['dusk'],right:['dusk'],back:['dusk'],aerial:['dusk']};
+  var view='three',mode='dusk';
+  function show(){
+    var m=have[view].indexOf(mode)>=0?mode:'dusk';
+    img.src='renders/'+view+'_'+m+'.jpg';
+    [].forEach.call(document.querySelectorAll('#views button[data-view]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-view')===view?'true':'false');});
+    [].forEach.call(document.querySelectorAll('#modes button'),function(b){var k=b.getAttribute('data-mode');b.setAttribute('aria-pressed',k===m?'true':'false');b.disabled=have[view].indexOf(k)<0;});
+  }
+  document.getElementById('modes').addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b&&!b.disabled){mode=b.getAttribute('data-mode');show();}});
+  document.getElementById('views').addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b){view=b.getAttribute('data-view');show();}});
+  show();
+}
+var inApp=/FBAN|FBAV|FB_IAB|Messenger|Line\/|Instagram/i.test(navigator.userAgent);
+if(typeof THREE==='undefined'||!THREE.OrbitControls){photoMode('โหลดไลบรารี 3D ไม่สำเร็จ จึงแสดงภาพ render แทน ลองรีเฟรชหน้าอีกครั้ง');return;}
 var renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){msg.textContent='อุปกรณ์นี้ไม่รองรับ WebGL';return;}
+try{renderer=new THREE.WebGLRenderer({antialias:true});}
+catch(e){
+  try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power'});}
+  catch(e2){
+    photoMode(inApp
+      ?'เบราว์เซอร์ในแอปนี้เปิด 3D ไม่ได้ จึงแสดงภาพ render แทน · ดู 3D: กด ⋯ มุมขวาบน แล้วเลือก "เปิดใน Safari"'
+      :'เบราว์เซอร์นี้ปิด WebGL ไว้ (เช่น iPhone ที่เปิดโหมดล็อกดาวน์) จึงแสดงภาพ render แทน · ดู 3D: ใน Safari แตะ AA › การตั้งค่าเว็บไซต์ › ปิดโหมดล็อกดาวน์ แล้วโหลดหน้าใหม่');
+    return;
+  }
+}
 var isPhone=Math.min(window.screen.width,window.screen.height)<700;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isPhone?1.5:2));
 renderer.shadowMap.enabled=true;
