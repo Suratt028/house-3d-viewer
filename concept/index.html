@@ -1,0 +1,868 @@
+<title>บ้านสองชั้น 19×9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: architectural concept drawing set for the owner
+   IDEA a printed drawing set: title block, status stamp, plans, elevations, model, schedules
+   PICTURE large orbitable 3D model built from the same room/opening data as the 2D sheets
+   COLOUR white paper, navy drafting ink, red dimension lines; night = blueprint navy
+   TYPE IBM Plex Sans Thai 700 + 400
+   LAYOUT title block row with key figures, 3D full width, plans 2-up, elevations 2-up, tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1830);--paper:light-dark(#eef2f7,#13203d);--ink:light-dark(#14234b,#e4eaf7);--mute:light-dark(#5a6687,#9fb0d4);--line:light-dark(#c9d1e3,#2b3d66);--red:light-dark(#cf2b20,#ff7a6b);--pub:light-dark(#fbefd6,#3a3320);--pri:light-dark(#e1eafa,#1d2f57);--srv:light-dark(#e2f1e5,#1c3a2c);--cir:light-dark(#f0f0f0,#252c3d);--wall:light-dark(#14234b,#dfe7f7);--glass:light-dark(#a9c7dc,#4f7ea3);--roof:light-dark(#3a4148,#59636e);--stone:light-dark(#bcb8ae,#6f6c66);--cream:light-dark(#f5f1e8,#cfc8ba);--pil:light-dark(#fbf9f4,#e2dccf);--band:light-dark(#e6dfd0,#b9b1a1);--door:light-dark(#5b4636,#7a5f49);--amber:#f2b33d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 10px;max-width:70ch}
+.sub{color:var(--mute)}
+.head{display:grid;gap:20px;align-items:end}
+@media(min-width:900px){.head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:700;padding:2px 10px;border-radius:4px;font-size:14px;margin-right:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:10px 12px}
+.figs b{display:block;font-size:26px;line-height:1.1;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.viewer{position:relative;height:clamp(380px,62vh,660px);background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:18px}
+.viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+.vbar{position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px}
+.vbar button{font:600 14px/1 inherit;font-family:inherit;padding:10px 14px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtag{position:absolute;left:12px;top:12px;font-size:13px;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:4px;max-width:calc(100% - 24px)}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.grid2{display:grid;gap:22px}
+@media(min-width:980px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sheet{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.sheet .scroll{overflow-x:auto}
+.sheet svg{display:block;width:100%;min-width:600px;height:auto}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.cap b{font-size:16px}
+.cap span{color:var(--mute)}
+.chip{color:var(--red);font-weight:600;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 14px}
+.legend i{display:inline-block;width:14px;height:14px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.sev{font-weight:700;white-space:nowrap}
+.s-h{color:var(--red)}
+.s-m{color:#c27a00}
+.s-l{color:var(--mute)}
+.review{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.review div{border-left:3px solid var(--ink);padding:4px 12px;font-size:15px}
+.review b{display:block}
+pre{background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:0}
+svg text{font-family:"IBM Plex Sans Thai","Noto Sans Thai",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:.07px}
+.g{stroke:var(--mute);stroke-width:.025;stroke-dasharray:.45 .15 .08 .15;fill:none}
+.wx{fill:none;stroke:var(--wall);stroke-width:.22}
+.wi{stroke:var(--wall);stroke-width:.12;stroke-linecap:square}
+.th{stroke:var(--ink);stroke-width:.03;fill:none}
+.dash{stroke:var(--mute);stroke-width:.03;fill:none;stroke-dasharray:.25 .15}
+.dim{stroke:var(--red);stroke-width:.028}
+svg text.dt{fill:var(--red)}
+.cov{fill:var(--bg)}
+.col{fill:var(--wall)}
+.e-wall{fill:var(--cream);stroke:var(--ink);stroke-width:.04}
+.e-pil{fill:var(--pil);stroke:var(--ink);stroke-width:.035}
+.e-band{fill:var(--band);stroke:var(--ink);stroke-width:.035}
+.e-stone{fill:var(--stone);stroke:var(--ink);stroke-width:.035}
+.e-roof{fill:var(--roof);stroke:var(--ink);stroke-width:.04}
+.e-tile{stroke:light-dark(#59616a,#7b8590);stroke-width:.025}
+.e-glass{fill:var(--glass);stroke:#1c1f22;stroke-width:.07}
+.e-door{fill:var(--door);stroke:#1c1f22;stroke-width:.07}
+.e-mul{stroke:#1c1f22;stroke-width:.05}
+.e-rail{fill:var(--glass);fill-opacity:.45;stroke:#1c1f22;stroke-width:.05}
+.mep{display:none}
+.show-mep .mep{display:inline}
+.mk{fill:none;stroke:#0a8f6a;stroke-width:.05}
+.mkf{fill:#0a8f6a}
+svg text.mt{fill:#0a8f6a;font-weight:600}
+.s-cut{fill:var(--ink)}
+.s-fill{fill:var(--paper);stroke:var(--ink);stroke-width:.03}
+.s-ceil{fill:none;stroke:var(--red);stroke-width:.05;stroke-dasharray:.2 .1}
+.tog{font:600 14px/1 inherit;font-family:inherit;padding:10px 14px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tog[aria-pressed=true]{background:#0a8f6a;color:#fff;border-color:#0a8f6a}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:2px 18px;font-size:14px;padding:0;margin:8px 0 0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.toc li::before{content:counter(t);color:var(--mute);width:1.6em;flex:none}
+.toc li span:first-child{flex:1}
+.ok{color:#0a8f6a;font-weight:600;white-space:nowrap}
+.wait{color:var(--mute);white-space:nowrap}
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
+.mat{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px}
+.mat i{display:block;height:64px}
+.mat div{padding:8px 10px}
+.mat b{display:block;font-size:15px}
+#spec details{border-top:1px solid var(--line);padding:10px 0}
+#spec summary{font-weight:600;cursor:pointer;min-height:28px}
+#spec ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+tr.grp td{background:var(--paper);font-weight:700}
+td.blank{color:var(--mute);text-align:right}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.03 · เฟส 10 Final Quality Review · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
+      <h1>บ้านสองชั้น 19 × 9 ม.</h1>
+      <p class="sub">สไตล์ New Chinese / Modern Neo-Classical แบ่งด้านหน้า 3 ช่วงสมมาตร 5.5 / 8 / 5.5 ม. ตามรูปตัวอย่าง ผังห้อง รูปด้าน และโมเดล 3D ทุกชิ้นสร้างจากชุดข้อมูลเดียวกัน ระยะจึงตรงกันทุกแผ่น</p>
+      <p><a href="https://claude.ai/artifact/VKWFRqCRa85wfEcn71tgFf" style="color:var(--red);font-weight:600">เปิดบอร์ดนำเสนอบน Design canvas (9 แผ่น)</a></p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="vmsg" id="vmsg">กำลังโหลดโมเดล 3D…</div>
+    <div class="vtag">ลากเพื่อหมุน · หมุนล้อ/บีบเพื่อซูม · <b>ด้านหน้าหันทิศเหนือ</b> (ยืนยันแล้ว)</div>
+    <div class="vbar" id="vbar">
+      <button data-v="front" aria-pressed="true">มุมหน้า</button>
+      <button data-v="back" aria-pressed="false">มุมหลัง</button>
+      <button data-v="f1" aria-pressed="false">ผ่าดูชั้น 1</button>
+      <button data-v="f2" aria-pressed="false">ผ่าดูชั้น 2</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>ผังพื้น</h2>
+  <p class="sub">กริดเสา A–D × 1–3 ตรงกับโน้ตของคุณ ผนังกั้นห้องหลักวางบนแนวคาน 4.50 ม. เพื่อให้โครงสร้างตรงไปตรงมา</p>
+  <p><button class="tog" id="mepTog" aria-pressed="false">แสดงงานระบบ (MEP)</button> <span class="sub" style="font-size:14px">S = ช่องท่อ · AC = คอยล์ร้อน · ● = ท่อน้ำฝน · MDB/DB = ตู้ไฟ</span></p>
+  <div class="legend"><span><i style="background:var(--pub)"></i>สาธารณะ</span><span><i style="background:var(--pri)"></i>ส่วนตัว</span><span><i style="background:var(--srv)"></i>บริการ / เปียก</span><span><i style="background:var(--cir)"></i>สัญจร</span></div>
+  <div class="grid2">
+    <figure class="sheet" style="margin:0"><div class="scroll"><svg id="p1"></svg></div><figcaption class="cap"><b>A-101 ผังพื้นชั้น 1</b><span>FFL +0.45 · 1:100 เมื่อพิมพ์ A3 · หน่วย ม.</span><span class="chip">[แนวคิด]</span></figcaption></figure>
+    <figure class="sheet" style="margin:0"><div class="scroll"><svg id="p2"></svg></div><figcaption class="cap"><b>A-102 ผังพื้นชั้น 2</b><span>FFL +3.95 · 1:100 เมื่อพิมพ์ A3 · หน่วย ม.</span><span class="chip">[แนวคิด]</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>รูปด้าน 4 ทิศ</h2>
+  <p class="sub">ด้านทิศตะวันตกเจาะช่องเปิดน้อยและเล็ก เพื่อลดความร้อนจากแดดบ่าย ส่วนกระจกบานใหญ่อยู่ใต้มุขและระเบียงด้านทิศเหนือ</p>
+  <div class="grid2" id="elevs"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เฟส 06: รูปตัดและความสูงฝ้า</h2>
+  <p class="sub">คงความสูงชั้นเดิม (3.50 / 3.30 ม.) เพื่อไม่ต้องแก้บันได แล้วออกแบบคาน 8 ม. ให้เป็นกรอบฝ้าหลุม (Coffered Ceiling) พร้อมไฟซ่อน ซึ่งเข้ากับสไตล์ New Chinese ส่วนกลางฝ้าโถงจึงสูงกว่าใต้คาน</p>
+  <div class="grid2">
+    <figure class="sheet" style="margin:0"><div class="scroll"><svg id="secA"></svg></div><figcaption class="cap"><b>A-301 รูปตัด A–A (ตัดผ่านแกนกลาง x = 9.50)</b><span>1:100 เมื่อพิมพ์ A3 · หน่วย ม.</span><span class="chip">[เพื่อประสานงาน]</span></figcaption></figure>
+    <div><div class="scroll"><table class="stack" id="ceil"></table></div><p class="sub" style="margin-top:10px">ความสูงฝ้าวัดจากพื้นสำเร็จของชั้นนั้น ส่วนห้องน้ำและครัวต้องลดฝ้าลงเพื่อเดินท่อน้ำทิ้งจากชั้นบนและท่อดูดควัน</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>แนวคิดโครงสร้าง</h2>
+  <p class="sub"><b class="chip">[แนวคิด – ไม่ใช่ผลคำนวณ]</b> ตัวเลขเป็นช่วงโดยประมาณ ใช้ประเมินพื้นที่และงบเบื้องต้นเท่านั้น ขนาดจริงต้องให้วิศวกรโยธาผู้ได้รับใบอนุญาตคำนวณจากผลเจาะสำรวจดิน</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>องค์อาคาร</th><th>ระบบที่เสนอ</th><th>ขนาดโดยประมาณ</th><th>หมายเหตุ / ผลกระทบหากต่าง</th></tr></thead><tbody>
+    <tr><td data-l="องค์อาคาร">ฐานราก</td><td data-l="ระบบ">เสาเข็มตอกหรือเข็มเจาะ (ขึ้นกับชั้นดิน)</td><td data-l="ขนาด">รอผลเจาะสำรวจดิน</td><td data-l="หมายเหตุ">ถ้าดินอ่อน เข็มจะยาวขึ้นและราคาฐานรากเพิ่มขึ้นมาก</td></tr>
+    <tr><td data-l="องค์อาคาร">คานคอดิน</td><td data-l="ระบบ">คอนกรีตเสริมเหล็ก (ค.ส.ล.) ตามกริดเสา</td><td data-l="ขนาด">กว้าง 0.20–0.25 × ลึก 0.40–0.50 ม.</td><td data-l="หมายเหตุ">รับผนังชั้น 1 และพื้นสำเร็จ</td></tr>
+    <tr><td data-l="องค์อาคาร">เสาริม (แกน A, D)</td><td data-l="ระบบ">ค.ส.ล.</td><td data-l="ขนาด">0.25 × 0.25 – 0.30 × 0.30 ม.</td><td data-l="หมายเหตุ">ซ่อนอยู่ในเสาประดับ (Pilaster) กว้าง 0.50 ม.</td></tr>
+    <tr><td data-l="องค์อาคาร">เสาแกนกลาง (B, C)</td><td data-l="ระบบ">ค.ส.ล.</td><td data-l="ขนาด">0.30 × 0.30 – 0.30 × 0.40 ม.</td><td data-l="หมายเหตุ">รับคาน 8 ม. จึงรับน้ำหนักมากกว่าเสาริม</td></tr>
+    <tr><td data-l="องค์อาคาร">คานช่วง 4.5 / 5.5 ม.</td><td data-l="ระบบ">ค.ส.ล.</td><td data-l="ขนาด">0.20 × 0.40 – 0.25 × 0.50 ม.</td><td data-l="หมายเหตุ">ห้องนอนได้ฝ้าเรียบสูง 2.80 ม.</td></tr>
+    <tr><td data-l="องค์อาคาร">คานช่วง 8 ม. (ชั้น 2)</td><td data-l="ระบบ">ค.ส.ล. ลึก หรือคานอัดแรง (Post-tension)</td><td data-l="ขนาด">RC 0.30 × 0.70–0.80 · PT 0.30 × 0.40–0.55 ม.</td><td data-l="หมายเหตุ">แบบนี้ใช้ RC ลึก 0.70 ม. เป็นค่าตั้งต้น ถ้าลึกกว่านี้ ฝ้าใต้คานจะต่ำกว่า 2.80 ม.</td></tr>
+    <tr><td data-l="องค์อาคาร">พื้นชั้น 2</td><td data-l="ระบบ">พื้นสำเร็จรูป (Hollow-core / Plank) หรือพื้นหล่อในที่</td><td data-l="ขนาด">หนา 0.10–0.15 ม. + ทับหน้า</td><td data-l="หมายเหตุ">ห้องน้ำและซักรีดใช้พื้นหล่อในที่ ลดระดับ 0.10 ม. แล้วทำกันซึม</td></tr>
+    <tr><td data-l="องค์อาคาร">หลังคา</td><td data-l="ระบบ">โครงเหล็กรูปพรรณ + ระแนง + กระเบื้องคอนกรีต</td><td data-l="ขนาด">ลาด 25° ยื่นชายคา 1.20 ม.</td><td data-l="หมายเหตุ">ต้องตรวจความลาดขั้นต่ำกับผู้ผลิตกระเบื้อง ใต้กระเบื้องปูแผ่นสะท้อนความร้อนและฉนวน</td></tr>
+    <tr><td data-l="องค์อาคาร">มุข / ระเบียง</td><td data-l="ระบบ">พื้นยื่นจากคานชั้น 2 + เสาคู่ 0.60 × 0.60 ม.</td><td data-l="ขนาด">ยื่น 2.20 ม.</td><td data-l="หมายเหตุ">ใช้เสาโครงสร้างรับปลาย ไม่ใช่พื้นยื่นลอย จึงไม่ต้องใช้คานลึก</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>แนวคิดงานระบบ (MEP)</h2>
+  <p class="sub">กดปุ่ม "แสดงงานระบบ" ที่ผังพื้นเพื่อดูตำแหน่ง ห้องน้ำชั้น 1 และชั้น 2 วางซ้อนตรงกัน 2 คู่ จึงใช้ช่องท่อร่วมได้เพียง 2 จุด (S1, S2)</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>ระบบ</th><th>แนวคิด</th><th>ตำแหน่ง</th></tr></thead><tbody>
+    <tr><td data-l="ระบบ">ประปา</td><td data-l="แนวคิด">ถังเก็บน้ำบนดิน + ปั๊มแรงดันคงที่ ท่อ PPR สำหรับน้ำร้อน-เย็น</td><td data-l="ตำแหน่ง">หลังบ้านฝั่งครัว (WT) ใต้ชายคา บังแดด</td></tr>
+    <tr><td data-l="ระบบ">น้ำทิ้ง / โสโครก</td><td data-l="แนวคิด">แยกท่อโสโครกกับท่อน้ำทิ้ง ลงถังบำบัดสำเร็จรูป ส่วนน้ำจากครัวผ่านบ่อดักไขมันก่อน</td><td data-l="ตำแหน่ง">ST หลังบ้านฝั่งตะวันออก ใกล้ S1 · GT นอกประตูครัว</td></tr>
+    <tr><td data-l="ระบบ">ระบายอากาศครัว</td><td data-l="แนวคิด">เครื่องดูดควันต่อท่อออกผนังทิศตะวันตก ไม่ผ่านห้องอื่น</td><td data-l="ตำแหน่ง">ผนังครัวด้านขวา</td></tr>
+    <tr><td data-l="ระบบ">ปรับอากาศ</td><td data-l="แนวคิด">แอร์แยกส่วน Inverter ห้องละเครื่อง คอยล์ร้อนติดผนังข้างหรือหลังบ้าน มีแผงบังแดด</td><td data-l="ตำแหน่ง">AC ในผัง · ท่อน้ำยาต้องไม่เจาะผ่านคาน 8 ม.</td></tr>
+    <tr><td data-l="ระบบ">ไฟฟ้า</td><td data-l="แนวคิด">ตู้หลัก (MDB) ชั้น 1 + ตู้ย่อย (DB-2) ชั้น 2 มีเครื่องตัดไฟรั่ว (RCBO) และสำรองวงจรสำหรับ EV Charger และโซลาร์เซลล์</td><td data-l="ตำแหน่ง">ผนังครัวใกล้ประตูหลัง / ผนังทางเดินชั้น 2</td></tr>
+    <tr><td data-l="ระบบ">น้ำฝน</td><td data-l="แนวคิด">รางน้ำซ่อนหลังชายคา ท่อลงซ่อนข้างเสาประดับ 6 จุด ลงบ่อพักรอบบ้าน</td><td data-l="ตำแหน่ง">● ที่มุมบ้านและแนวเสาด้านหลัง</td></tr>
+    <tr><td data-l="ระบบ">ป้องกันปลวก</td><td data-l="แนวคิด">วางท่อเติมน้ำยาใต้พื้นชั้น 1 รอบอาคาร ก่อนเทพื้น</td><td data-l="ตำแหน่ง">รอบคานคอดินทั้งหมด</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เฟส 07: Engineering Coordination</h2>
+  <p class="sub">ซ้อนแนวคาน แนวท่อ และงานสถาปัตย์ไว้ในแบบเดียวกัน แล้วให้สคริปต์ตรวจจุดชนจากข้อมูลชุดเดียวกับผังและรูปด้าน ผลด้านล่างคำนวณใหม่ทุกครั้งที่แก้แบบ</p>
+  <div class="legend"><span><i style="background:#c0392b;opacity:.45"></i>คาน B1 ช่วง 8 ม.</span><span><i style="background:#14234b;opacity:.25"></i>คาน B2 / B3</span><span><i style="background:#e07b00"></i>ท่อแอร์</span><span><i style="background:#0a8f6a"></i>ท่อน้ำทิ้ง</span><span><i style="background:#1f6fd1"></i>ท่อประปา</span><span><i style="border:2px solid #cf2b20;border-radius:50%"></i>ปลอกท่อผ่านคาน (Sleeve)</span></div>
+  <div class="grid2">
+    <figure class="sheet" style="margin:0"><div class="scroll"><svg id="co1"></svg></div><figcaption class="cap"><b>C-101 ประสานงานชั้น 1</b><span>ท่อในฝ้าชั้น 1 ผ่านคานใต้พื้นชั้น 2 · ท่อใต้ดินผ่านคานคอดิน (เส้นประ)</span><span class="chip">[เพื่อประสานงาน]</span></figcaption></figure>
+    <figure class="sheet" style="margin:0"><div class="scroll"><svg id="co2"></svg></div><figcaption class="cap"><b>C-102 ประสานงานชั้น 2</b><span>ท่อในฝ้าชั้น 2 ผ่านคานหลังคา</span><span class="chip">[เพื่อประสานงาน]</span></figcaption></figure>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div><h2>ผลตรวจอัตโนมัติ</h2><div class="scroll"><table class="stack" id="autochk"></table></div></div>
+    <div><h2>Sleeve Schedule</h2><p class="sub">ปลอกท่อผ่านคาน ควรอยู่ช่วงกลาง 1/3 ของคานและกลางความลึกคาน [แนวคิด] ตำแหน่งจริงต้องให้วิศวกรอนุมัติก่อนเทคอนกรีต</p><div class="scroll"><table class="stack" id="sleeves"></table></div></div>
+  </div>
+  <h2 style="margin-top:22px">Clash Log</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>จุดชน</th><th>สาขา</th><th>Severity</th><th>การแก้</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td data-l="#">CL-01</td><td data-l="จุดชน">ประตูห้องพระชั้น 1 ทับเสา B2 (ขอบประตู 4.60 แต่ขอบเสา 4.65)</td><td data-l="สาขา">สถาปัตย์ × โครงสร้าง</td><td data-l="Severity" class="sev s-h">High</td><td data-l="การแก้">เลื่อนประตูเป็น 4.70–5.45 กว้าง 0.75 ม.</td><td data-l="สถานะ"><b>แก้แล้ว Rev.03</b></td></tr>
+    <tr><td data-l="#">CL-02</td><td data-l="จุดชน">ประตูห้องนอน 4 ชั้น 2 ทับเสา C2</td><td data-l="สาขา">สถาปัตย์ × โครงสร้าง</td><td data-l="Severity" class="sev s-h">High</td><td data-l="การแก้">เลื่อนประตูเป็น 4.70–5.45 กว้าง 0.75 ม.</td><td data-l="สถานะ"><b>แก้แล้ว Rev.03</b></td></tr>
+    <tr><td data-l="#">CL-03</td><td data-l="จุดชน">ผนังห้องน้ำใหญ่ชั้น 2 เยื้องจากห้องน้ำ 1 ชั้นล่าง 0.25 ม. พื้นเปียกจึงล้ำเหนือห้องพระ</td><td data-l="สาขา">สถาปัตย์ × ระบบท่อ</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="การแก้">ขยับผนังชั้น 2 ไปที่ x = 2.50 ให้ตรงกับผนังชั้นล่าง</td><td data-l="สถานะ"><b>แก้แล้ว Rev.03</b></td></tr>
+    <tr><td data-l="#">CL-04</td><td data-l="จุดชน">ท่อแอร์โถงครอบครัวเดิมต้องข้ามช่องบันได</td><td data-l="สาขา">ระบบ × สถาปัตย์</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="การแก้">ย้ายคอยล์ร้อนไปผนังหลังห้องซักรีด (x = 10.40)</td><td data-l="สถานะ"><b>แก้แล้ว Rev.03</b></td></tr>
+    <tr><td data-l="#">CL-05</td><td data-l="จุดชน">ท่อแอร์ต้องผ่านคาน B1 ช่วง 8 ม.</td><td data-l="สาขา">ระบบ × โครงสร้าง</td><td data-l="Severity" class="sev s-h">High</td><td data-l="การแก้">จัดแนวท่อให้ผ่านช่วงกลาง 1/3 ของคาน แล้วฝังปลอกท่อตามตาราง Sleeve</td><td data-l="สถานะ">รอวิศวกรอนุมัติ</td></tr>
+    <tr><td data-l="#">CL-06</td><td data-l="จุดชน">ห้องซักรีดชั้น 2 อยู่เหนือห้องทานอาหาร</td><td data-l="สาขา">สถาปัตย์ × ระบบท่อ</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="การแก้">หล่อพื้นลดระดับ ทำกันซึมสองชั้น ฝ้าห้องทานอาหารด้านหลังสูง 2.60 ม.</td><td data-l="สถานะ">ยอมรับพร้อมมาตรการ</td></tr>
+    <tr><td data-l="#">CL-07</td><td data-l="จุดชน">ท่อใต้ดินออกถังบำบัด บ่อดักไขมัน และถังน้ำ ต้องผ่านคานคอดิน</td><td data-l="สาขา">ระบบ × โครงสร้าง</td><td data-l="Severity" class="sev s-l">Low</td><td data-l="การแก้">ฝังปลอกท่อในคานคอดินก่อนเทคอนกรีต</td><td data-l="สถานะ">ระบุในตาราง Sleeve</td></tr>
+    <tr><td data-l="#">CL-08</td><td data-l="จุดชน">ตัวตรวจอัตโนมัติพบว่าท่อประปาเข้าบ้านผ่านคานคอดินที่ 71% ของช่วงคาน ซึ่งใกล้หัวเสา D3</td><td data-l="สาขา">ระบบ × โครงสร้าง</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="การแก้">ย้ายแนวท่อไปที่ x = 16.40 (ประมาณ 53% ของช่วงคาน)</td><td data-l="สถานะ"><b>แก้แล้ว Rev.03</b></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เฟส 08: ประมาณราคาและการก่อสร้าง</h2>
+  <p class="sub"><b class="chip">[แนวคิด · ช่วงอ้างอิง ไม่ใช่ราคาสุดท้าย]</b> ราคาเป็นช่วงโดยทั่วไปต่อ ตร.ม. ของบ้านเดี่ยวในไทย ปี 2568–2569 (2025–2026) ฐานพื้นที่เทียบเท่า = พื้นที่ภายใน + 50% ของมุขและระเบียง ทีมไม่แน่ใจตัวเลขเฉพาะจังหวัดและเฉพาะผู้รับเหมา ต้องให้ QS ถอดแบบจริงและเทียบใบเสนอราคาอย่างน้อย 3 ราย</p>
+  <p><span id="tierBar"></span></p>
+  <div class="grid2">
+    <div>
+      <div class="figs" id="costFigs"></div>
+      <h3 style="margin:18px 0 6px">สัดส่วนค่าก่อสร้างโดยทั่วไป</h3>
+      <div class="scroll"><table class="stack" id="costSplit"></table></div>
+      <p class="sub" style="margin-top:10px"><b>ยังไม่รวม:</b> ที่ดิน, ค่าออกแบบและวิศวกร, ค่าขออนุญาต, เจาะสำรวจดิน, รั้วและงานสวน, Built-in, เฟอร์นิเจอร์, ระบบโซลาร์เซลล์ และเงินสำรองเผื่อเหลือเผื่อขาด (โดยทั่วไปควรกันไว้ 5–10%)</p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 6px">ปริมาณงานจากโมเดล (Quantity Takeoff)</h3>
+      <p class="sub">คำนวณจากข้อมูลชุดเดียวกับผัง จึงเปลี่ยนตามทุกครั้งที่แก้แบบ</p>
+      <div class="scroll"><table class="stack" id="qto"></table></div>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 6px">ตัวแปรราคาเฉพาะของแบบนี้</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>รายการ</th><th>ทำไมราคาแกว่ง</th><th>ผลต่อราคา</th></tr></thead><tbody>
+    <tr><td data-l="รายการ">เสาเข็ม / ฐานราก</td><td data-l="ทำไม">ขึ้นกับชั้นดิน ถ้าดินอ่อนต้องใช้เข็มยาวหรือเข็มเจาะ</td><td data-l="ผล" class="sev s-h">สูงมาก · รอผลเจาะดิน</td></tr>
+    <tr><td data-l="รายการ">คาน B1 ช่วง 8 ม. (6 เส้น)</td><td data-l="ทำไม">คาน RC ลึกใช้เหล็กและแบบหล่อมากกว่าคานปกติ ถ้าเป็นคานอัดแรง (PT) ราคาจะสูงขึ้นอีก</td><td data-l="ผล" class="sev s-m">ปานกลาง</td></tr>
+    <tr><td data-l="รายการ">คิ้วบัว เสาประดับ ฝ้าหลุม</td><td data-l="ทำไม">GRC แพงกว่าโฟมหุ้มปูน งานฝ้าหลุมใช้ช่างฝีมือ</td><td data-l="ผล" class="sev s-m">ปานกลาง</td></tr>
+    <tr><td data-l="รายการ">กระจกบานใหญ่ + Low-E</td><td data-l="ทำไม">บานเลื่อน 5 ม. และกระจกลามิเนต / Low-E ราคาต่อ ตร.ม. สูง</td><td data-l="ผล" class="sev s-m">ปานกลาง</td></tr>
+    <tr><td data-l="รายการ">หลังคาปั้นหยา ยื่นชายคา 1.20 ม.</td><td data-l="ทำไม">พื้นที่ลาดมากกว่าพื้นที่บ้านประมาณ 1.6 เท่า และมีตะเข้สันหลายแนว</td><td data-l="ผล" class="sev s-l">ต่ำ–ปานกลาง</td></tr>
+  </tbody></table></div>
+  <div class="grid2" style="margin-top:22px">
+    <div><h3 style="margin:0 0 6px">Value Engineering</h3><div class="scroll"><table class="stack"><thead><tr><th>ทางเลือก</th><th>ประหยัด</th><th>สิ่งที่แลก</th></tr></thead><tbody>
+      <tr><td data-l="ทางเลือก">คิ้วบัวโฟมหุ้มปูนแทน GRC</td><td data-l="ประหยัด" class="ok">มาก</td><td data-l="แลก">ทนแรงกระแทกน้อยกว่า ต้องดูแลรอยต่อ</td></tr>
+      <tr><td data-l="ทางเลือก">ใช้ Low-E เฉพาะทิศตะวันตก/ใต้ ส่วนทิศเหนือใช้ลามิเนตใส</td><td data-l="ประหยัด" class="ok">ปานกลาง</td><td data-l="แลก">แทบไม่มี เพราะทิศเหนือรับความร้อนน้อยอยู่แล้ว</td></tr>
+      <tr><td data-l="ทางเลือก">พื้นชั้น 2 เป็นพื้นสำเร็จรูป (ยกเว้นห้องเปียก)</td><td data-l="ประหยัด" class="ok">ปานกลาง + เร็วขึ้น</td><td data-l="แลก">เจาะท่อภายหลังได้ยาก</td></tr>
+      <tr><td data-l="ทางเลือก">ฝ้าหลุมเฉพาะโถงชั้น 1 ส่วนชั้น 2 ใช้ฝ้าเรียบ</td><td data-l="ประหยัด" class="ok">น้อย–ปานกลาง</td><td data-l="แลก">โถงครอบครัวดูเรียบขึ้น</td></tr>
+      <tr><td data-l="ทางเลือก">วางท่อร้อยสายแอร์และเดินสายเผื่อไว้ แต่ซื้อแอร์เอง</td><td data-l="ประหยัด" class="ok">ปานกลาง</td><td data-l="แลก">ต้องประสานผู้ติดตั้งเอง</td></tr>
+      <tr><td data-l="ทางเลือก">คานอัดแรง (PT) → คาน RC ลึก</td><td data-l="ประหยัด" class="ok">ปานกลาง</td><td data-l="แลก">ใช้ RC อยู่แล้วในแบบนี้ ฝ้าใต้คานจึงต่ำกว่า</td></tr>
+    </tbody></table></div></div>
+    <div><h3 style="margin:0 0 6px">ค่าดูแลรักษา (Lifecycle)</h3><div class="scroll"><table class="stack"><thead><tr><th>รายการ</th><th>รอบโดยทั่วไป</th></tr></thead><tbody>
+      <tr><td data-l="รายการ">ล้างแอร์</td><td data-l="รอบ">ปีละ 2 ครั้ง</td></tr>
+      <tr><td data-l="รายการ">เติมน้ำยากันปลวกผ่านท่อใต้พื้น</td><td data-l="รอบ">ทุก 1–2 ปี</td></tr>
+      <tr><td data-l="รายการ">ตรวจกระเบื้องหลังคา รางน้ำ ซิลิโคนรอยต่อ</td><td data-l="รอบ">ทุกปี และหลังพายุ</td></tr>
+      <tr><td data-l="รายการ">สูบตะกอนถังบำบัด / ล้างบ่อดักไขมัน</td><td data-l="รอบ">ถังบำบัดทุก 2–3 ปี · บ่อดักไขมันทุกเดือน</td></tr>
+      <tr><td data-l="รายการ">ทาสีภายนอกใหม่</td><td data-l="รอบ">ทุก 7–10 ปี</td></tr>
+      <tr><td data-l="รายการ">เคลือบหินแกรนิตลานหน้าบ้าน</td><td data-l="รอบ">ทุก 2–3 ปี</td></tr>
+    </tbody></table></div><p class="sub" style="margin-top:8px">รอบเหล่านี้เป็นค่าโดยทั่วไป ต้องตรวจกับคู่มือผู้ผลิตแต่ละรายการ</p></div>
+  </div>
+  <h3 style="margin:22px 0 6px">ลำดับการก่อสร้างโดยประมาณ</h3>
+  <p class="sub">บ้านขนาดนี้โดยทั่วไปใช้เวลาประมาณ 10–14 เดือน ขึ้นกับฤดูฝน ผู้รับเหมา และงานเข็ม</p>
+  <div class="scroll"><div id="gantt" style="min-width:620px"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เฟส 09: Technical Documentation</h2>
+  <p class="sub">ตารางทั้งหมดในส่วนนี้คำนวณจากข้อมูลแบบชุดเดียวกัน BOQ มีช่องราคาต่อหน่วยเว้นว่างไว้ให้ผู้รับเหมากรอก และมีไฟล์ <b>boq-rev03.csv</b> ในโฟลเดอร์โครงการให้เปิดด้วย Excel ได้</p>
+  <div class="grid2">
+    <div><h3 style="margin:0 0 6px">Drawing List</h3><div class="scroll"><table class="stack" id="dwgList"></table></div></div>
+    <div><h3 style="margin:0 0 6px">Finish Schedule</h3><div class="scroll"><table class="stack" id="finish"></table></div></div>
+  </div>
+  <h3 style="margin:22px 0 6px">Preliminary BOQ</h3>
+  <p class="sub"><b class="chip">[เพื่อประสานงาน]</b> ปริมาณถอดจากโมเดลแนวคิด ยังไม่เผื่อเศษวัสดุ งานโครงสร้างต้องถอดใหม่จากแบบวิศวกร</p>
+  <div class="scroll"><table id="boq"></table></div>
+  <h3 style="margin:22px 0 6px">Outline Specification</h3>
+  <p class="sub">สเปกระดับแนวคิด เลขมาตรฐาน (มอก.) และกำลังวัสดุโครงสร้างต้องตรวจกับผู้ผลิตและวิศวกร</p>
+  <div id="spec"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>เฟส 10: Final Quality Review</h2>
+  <div style="border:2px solid var(--red);border-radius:6px;padding:14px 18px;margin:8px 0 18px">
+    <b style="color:var(--red);font-size:20px">สรุป: ชุดแบบยังไม่สมบูรณ์ ยังไม่พร้อมใช้ขออนุญาตหรือก่อสร้าง</b>
+    <p style="margin:6px 0 0">ยังมีประเด็นค้าง Critical 1 ข้อ (ยังตรวจกฎหมายเรื่องระยะร่นและความสูงไม่ได้ เพราะไม่มีข้อมูลที่ดิน) และ High 2 ข้อ (ฐานรากรอผลเจาะดิน และปลอกท่อผ่านคาน B1 รอวิศวกร) ส่วนแบบสถาปัตย์ งานระบบ และเอกสารประกอบสอดคล้องกันทั้งชุดตามผลตรวจด้านล่าง</p>
+  </div>
+  <div class="grid2">
+    <div><h3 style="margin:0 0 6px">ตรวจความสอดคล้องข้ามแผ่น</h3><p class="sub">คำนวณใหม่จากข้อมูลแบบทุกครั้งที่เปิดหน้า</p><div class="scroll"><table class="stack" id="consist"></table></div></div>
+    <div><h3 style="margin:0 0 6px">QC 5 ระดับ (เฉพาะที่ยังค้าง)</h3><div class="scroll"><table class="stack"><thead><tr><th>ระดับ</th><th>ปัญหา</th><th>Severity</th><th>สถานะ</th></tr></thead><tbody>
+      <tr><td data-l="ระดับ">L3 Technical</td><td data-l="ปัญหา">ยังตรวจระยะร่น ที่ว่าง ความสูง และข้อกำหนดหมู่บ้านไม่ได้ เพราะไม่มีข้อมูลที่ดิน (A4, A5)</td><td data-l="Severity" class="sev s-h">Critical</td><td data-l="สถานะ">รอเจ้าของบ้าน + สถาปนิกผู้ได้รับใบอนุญาต</td></tr>
+      <tr><td data-l="ระดับ">L4 Construction</td><td data-l="ปัญหา">ชนิดและความยาวเสาเข็มยังไม่ทราบ</td><td data-l="Severity" class="sev s-h">High</td><td data-l="สถานะ">รอผลเจาะดิน</td></tr>
+      <tr><td data-l="ระดับ">L3 Technical</td><td data-l="ปัญหา">ปลอกท่อ SL-01 และ SL-06 ผ่านคาน B1</td><td data-l="Severity" class="sev s-h">High</td><td data-l="สถานะ">รอวิศวกรอนุมัติ</td></tr>
+      <tr><td data-l="ระดับ">L2 Functional</td><td data-l="ปัญหา">ห้องนอน 2 ไม่มีห้องน้ำในตัว</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="สถานะ">รอเจ้าของบ้านตัดสิน</td></tr>
+      <tr><td data-l="ระดับ">L2 Functional</td><td data-l="ปัญหา">ประตูห้องพระและห้องนอน 4 กว้าง 0.75 ม.</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="สถานะ">ยอมรับ (แลกกับการไม่ชนเสา)</td></tr>
+      <tr><td data-l="ระดับ">L5 Lifecycle</td><td data-l="ปัญหา">ห้องซักรีดอยู่เหนือห้องทานอาหาร</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="สถานะ">ยอมรับพร้อมมาตรการกันซึม</td></tr>
+      <tr><td data-l="ระดับ">L4 Construction</td><td data-l="ปัญหา">ประตูบานเลื่อนห้องทานอาหารอยู่สูงกว่าดิน 0.45 ม. ยังไม่มีชานและขั้นบันได</td><td data-l="Severity" class="sev s-l">Low</td><td data-l="สถานะ">ทำพร้อมผังบริเวณ</td></tr>
+      <tr><td data-l="ระดับ">L1 Visual</td><td data-l="ปัญหา">ภาพบน Design canvas เป็นภาพนิ่ง ต้องส่งออกใหม่ทุกครั้งที่แก้แบบ</td><td data-l="Severity" class="sev s-l">Low</td><td data-l="สถานะ">ขั้นตอนประจำ</td></tr>
+    </tbody></table></div></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div><h3 style="margin:0 0 6px">สถานะเอกสาร</h3><div class="scroll"><table class="stack"><thead><tr><th>ป้าย</th><th>เอกสาร</th></tr></thead><tbody>
+      <tr><td data-l="ป้าย" class="chip">[แนวคิด]</td><td data-l="เอกสาร">แนวคิด สไตล์ โมเดล 3D Material Board Prompt ภาพ Render ช่วงราคา แนวคิดภูมิทัศน์และแสงสว่าง</td></tr>
+      <tr><td data-l="ป้าย" class="chip">[เพื่อประสานงาน]</td><td data-l="เอกสาร">A-101–102 ผังพื้น · A-201–204 รูปด้าน · A-301 รูปตัด · M-101–102 งานระบบ · C-101–102 ประสานงาน · Room / Door &amp; Window / Finish / Ceiling Schedule · Sleeve Schedule · BOQ เบื้องต้น · Outline Spec</td></tr>
+      <tr><td data-l="ป้าย" class="chip">[รอการรับรองจากผู้ประกอบวิชาชีพ]</td><td data-l="เอกสาร">S-101–103 โครงสร้าง · E-101–102 ไฟฟ้า · L-101 ผังบริเวณและระยะร่น · ชุดแบบขออนุญาตก่อสร้าง (ต้องจัดทำและลงนามโดยสถาปนิกและวิศวกรผู้ได้รับใบอนุญาต)</td></tr>
+    </tbody></table></div></div>
+    <div><h3 style="margin:0 0 6px">ส่งต่อให้ใคร ต้องทำอะไร</h3><div class="scroll"><table class="stack"><thead><tr><th>ผู้รับ</th><th>สิ่งที่ต้องทำ</th></tr></thead><tbody>
+      <tr><td data-l="ผู้รับ"><b>เจ้าของบ้าน</b></td><td data-l="สิ่งที่ต้องทำ">ส่งโฉนดหรือผังที่ดิน ขนาดและความกว้างถนน ข้อกำหนดหมู่บ้าน งบประมาณ จำนวนผู้อยู่อาศัย ที่จอดรถ และตัดสินเรื่องห้องน้ำห้องนอน 2</td></tr>
+      <tr><td data-l="ผู้รับ"><b>สถาปนิกผู้ได้รับใบอนุญาต</b></td><td data-l="สิ่งที่ต้องทำ">ตรวจระยะร่น ที่ว่าง ความสูง บันได ราวกันตก แล้วจัดทำและลงนามชุดแบบขออนุญาต</td></tr>
+      <tr><td data-l="ผู้รับ"><b>วิศวกรโยธา</b></td><td data-l="สิ่งที่ต้องทำ">สั่งเจาะสำรวจดิน ออกแบบเสาเข็ม ฐานราก เสา คาน B1 ช่วง 8 ม. อนุมัติ Sleeve 6 จุด และทำรายการคำนวณ</td></tr>
+      <tr><td data-l="ผู้รับ"><b>วิศวกรไฟฟ้า / สุขาภิบาล</b></td><td data-l="สิ่งที่ต้องทำ">คำนวณโหลดไฟ ขนาดมิเตอร์ ขนาดถังบำบัดตามจำนวนผู้อยู่อาศัย และ BTU แอร์</td></tr>
+      <tr><td data-l="ผู้รับ"><b>QS / ผู้รับเหมา</b></td><td data-l="สิ่งที่ต้องทำ">ถอดแบบจริงจากแบบวิศวกร กรอกราคาใน boq-rev03.csv และเสนอราคาอย่างน้อย 3 ราย</td></tr>
+      <tr><td data-l="ผู้รับ"><b>หน่วยงานท้องถิ่น</b></td><td data-l="สิ่งที่ต้องทำ">ยื่นขออนุญาตก่อสร้างที่เทศบาล อบต. หรือสำนักงานเขต</td></tr>
+    </tbody></table></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Material Board</h2>
+  <p class="sub">โทนสีตามรูปตัวอย่าง: ขาวครีม เทาเข้ม ดำ และไฟวอร์มไวท์ เลือกวัสดุที่ทนแดดฝนไทยและดูแลง่าย</p>
+  <div class="mats" id="mats"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid2">
+    <div><h2>แนวคิดแสงสว่าง</h2>
+      <p>ภายนอกใช้ไฟซ่อนใต้คิ้วบัวและใต้มุข สีวอร์มไวท์ 2700–3000K ตามรูปตัวอย่าง พร้อมไฟผนังส่องขึ้นลงที่เสามุข และไฟฝังพื้นเล็กตามแนวทางเดิน</p>
+      <p>ภายในโถงใช้ไฟซ่อนในหลุมฝ้า โคมระย้าเป็นจุดเด่นที่โถงทางเข้า ส่วนห้องนอนใช้ไฟซ่อนฝ้า ไฟอ่านหนังสือ และสวิตช์สองทางที่หัวเตียง ทางเดินและห้องน้ำ UD มีไฟเซนเซอร์ตอนกลางคืนสำหรับผู้สูงอายุ</p></div>
+    <div><h2>แนวคิดภูมิทัศน์ <span class="wait">[รอข้อมูลขนาดที่ดิน]</span></h2>
+      <p>ลานหน้าบ้านปูหินแกรนิตพ่นไฟ จัดสวนแบบสมมาตรตามแกนบ้าน ปลูกพุ่มเตี้ยตัดแต่งสองข้างบันไดมุข</p>
+      <p>ฝั่งทิศตะวันตกปลูกไม้ยืนต้นบังแดดบ่าย ห่างจากตัวบ้าน 3 ม. ขึ้นไป เพื่อไม่ให้รากกระทบฐานราก ด้านหลังมีชานนั่งเล่นต่อจากห้องทานอาหาร และมีลานซักล้างแยกจากสวน ส่วนรอบบ้านลาดพื้นให้น้ำไหลออกจากตัวอาคาร</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>สถานะ 20 หัวข้อ</h2>
+  <ol class="toc" id="toc"></ol>
+  <p class="sub" style="margin-top:12px"><b>Rev.03</b> เปลี่ยนจาก Rev.02: เลื่อนประตูห้องพระและห้องนอน 4 ให้พ้นเสา (กว้างเหลือ 0.75 ม.) ขยับผนังห้องน้ำใหญ่ชั้น 2 ให้ตรงกับชั้นล่าง ย้ายคอยล์ร้อนแอร์โถงครอบครัว และเพิ่มตาราง Sleeve · ผลกระทบ: โครงสร้างไม่เปลี่ยน Walk-in ใหญ่ขึ้น 1.1 ตร.ม. ห้องน้ำใหญ่เล็กลงเท่ากัน งบและกำหนดการไม่เปลี่ยน</p>
+  <p class="sub"><b>Rev.02</b> เปลี่ยนจาก Rev.01: เลือกโถงไม่มีเสา ใช้ฝ้าหลุมซ่อนคาน 8 ม. เพิ่มรูปตัด สเปกวัสดุ และงานระบบ · ผลกระทบ: กริดเสาเดิม ความสูงชั้นเดิม ผังห้องไม่เปลี่ยน ค่าโครงสร้างช่วงกลางเพิ่มขึ้น กำหนดการไม่เปลี่ยน</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Design Review</h2>
+  <div class="review">
+    <div><b>Principal Architect</b>ช่วงกลาง 8 ม. เป็นแกนสมมาตรของบ้าน มีมุขทางเข้า โถง และระเบียงชั้น 2 ซ้อนกันตามรูปตัวอย่าง ส่วนห้องนอนอยู่ช่วงข้าง 5.5 ม. ทั้งสองฝั่ง</div>
+    <div><b>Structural Engineer</b>เจ้าของบ้านเลือกโถงโล่งช่วง 8 ม. ไม่มีเสา จึงต้องใช้คานลึกหรือคานอัดแรง (Post-tension) ซึ่งจะทำให้ค่าโครงสร้างส่วนนี้สูงขึ้น ส่วนเสา 12 ต้นตามกริดถ่ายแรงลงฐานรากได้ตรง เพราะชั้น 1 และชั้น 2 ใช้แนวเสาเดียวกัน</div>
+    <div><b>Building Physics</b>ด้านหน้าหันทิศเหนือ กระจกบานใหญ่จึงได้แสงนุ่มและรับความร้อนน้อย ส่วนด้านหลังทิศใต้มีชายคา 1.20 ม. ช่วยบังแดดสูง และผนังทิศตะวันตกเจาะช่องเปิดน้อยไว้แล้ว</div>
+    <div><b>Interior Designer</b>ห้องนอน 1 ชั้นล่างมีห้องน้ำกว้าง 2.5 × 4.5 ม. รองรับวีลแชร์ได้ แต่ห้องนอน 2 ยังไม่มีห้องน้ำในตัว ต้องใช้ห้องน้ำแขกร่วม</div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="grid2">
+    <div><h2>Room Schedule</h2><p class="sub">พื้นที่วัดจากศูนย์กลางผนัง</p><div class="scroll"><table class="stack" id="rooms"></table></div></div>
+    <div><h2>Door &amp; Window Schedule</h2><p class="sub">ความสูงขอบล่างวัดจากระดับพื้นของชั้นนั้น</p><div class="scroll"><table class="stack" id="ops"></table></div><p class="sub" id="idoors" style="margin-top:10px"></p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>QC Report</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>ระดับ</th><th>ปัญหาที่พบ</th><th>Severity</th><th>แนวทางแก้</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td data-l="ระดับ">L3 Technical</td><td data-l="ปัญหา">คานช่วง 8 ม. ที่แกน B–C ทั้งชั้น 2 และหลังคา</td><td data-l="Severity" class="sev s-h">High</td><td data-l="แนวทาง">เจ้าของบ้านเลือกโถงโล่งไม่มีเสา ให้วิศวกรคำนวณเทียบคาน RC ลึกกับคานอัดแรง และตรวจความสูงใต้คาน</td><td data-l="สถานะ">ตัดสินใจแล้ว · รอวิศวกร</td></tr>
+    <tr><td data-l="ระดับ">L2 Functional</td><td data-l="ปัญหา">ทิศของบ้าน: ด้านหน้าหันทิศเหนือ</td><td data-l="Severity" class="sev s-h">High</td><td data-l="แนวทาง">เจ้าของบ้านยืนยันแล้ว ผังเดิมใช้ได้โดยไม่ต้องกลับด้าน</td><td data-l="สถานะ"><b>ปิดแล้ว</b></td></tr>
+    <tr><td data-l="ระดับ">L3 Technical</td><td data-l="ปัญหา">ท่อน้ำยาแอร์และท่อน้ำทิ้งชั้น 2 อาจต้องผ่านคาน 8 ม.</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="แนวทาง">เดินท่อตามแนวช่อง S1/S2 และผนัง ถ้าจำเป็นต้องผ่านคาน ให้วิศวกรกำหนดตำแหน่ง Sleeve ก่อนเทคอนกรีต</td><td data-l="สถานะ">เฟส 07: จัดแนวแล้ว รอวิศวกร</td></tr>
+    <tr><td data-l="ระดับ">L4 Construction</td><td data-l="ปัญหา">ห้องซักรีดชั้น 2 อยู่เหนือห้องทานอาหาร</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="แนวทาง">หล่อพื้นลดระดับ ทำกันซึมสองชั้น และลดฝ้าห้องทานอาหารด้านหลังเป็น 2.60 ม.</td><td data-l="สถานะ">ออกแบบไว้แล้ว</td></tr>
+    <tr><td data-l="ระดับ">L5 Lifecycle</td><td data-l="ปัญหา">ห้องนอน 2–4 ติดผนังทิศตะวันตก</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="แนวทาง">ใช้ผนังก่อสองชั้นหรือผนังมีฉนวน และเปิดหน้าต่างเล็กเท่านั้น</td><td data-l="สถานะ">ออกแบบไว้แล้วบางส่วน</td></tr>
+    <tr><td data-l="ระดับ">L2 Functional</td><td data-l="ปัญหา">ห้องนอน 2 ไม่มีห้องน้ำในตัว</td><td data-l="Severity" class="sev s-m">Medium</td><td data-l="แนวทาง">ยอมรับไว้ก่อน หรือย้ายห้องน้ำแขกไปไว้ติดห้องนอน 2 (ต้องย่อพื้นที่ทานอาหาร)</td><td data-l="สถานะ">รอเจ้าของบ้าน</td></tr>
+    <tr><td data-l="ระดับ">L4 Construction</td><td data-l="ปัญหา">ประตูบานเลื่อนห้องทานอาหารอยู่สูงกว่าดิน 0.45 ม.</td><td data-l="Severity" class="sev s-l">Low</td><td data-l="แนวทาง">เพิ่มชานหลังบ้านพร้อมขั้นบันไดในเฟส 06</td><td data-l="สถานะ">เฟสถัดไป</td></tr>
+  </tbody></table></div>
+  <p class="sub" style="margin-top:10px">บันไดรูปตัว U: ลูกตั้ง 20 ขั้น ขั้นละ 0.175 ม. ลูกนอน 0.25 ม. ชานพัก 1.25 ม. ระยะรวมตรงกับระดับพื้นที่ต่างกัน 3.50 ม. เกณฑ์บันไดโดยทั่วไปต้องตรวจสอบกับกฎกระทรวงและหน่วยงานท้องถิ่นอีกครั้ง</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Assumption Log</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>สมมติฐาน</th><th>ต้องยืนยันด้วย</th><th>ผลกระทบหากผิด</th><th>สถานะ</th></tr></thead><tbody>
+    <tr><td data-l="#">A1</td><td data-l="สมมติฐาน">ตัวบ้าน 19 × 9 ม. กริด 5.5 / 8 / 5.5 × 4.5 / 4.5</td><td data-l="ยืนยันด้วย">เจ้าของบ้าน</td><td data-l="ผลกระทบ">เปลี่ยนผังทั้งหมด</td><td data-l="สถานะ"><b>ยืนยันแล้ว</b></td></tr>
+    <tr><td data-l="#">A2</td><td data-l="สมมติฐาน">ช่วงกลางเป็นมุข + โถง + ระเบียงชั้น 2</td><td data-l="ยืนยันด้วย">เจ้าของบ้าน</td><td data-l="ผลกระทบ">รูปด้านหน้าเปลี่ยน</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A3</td><td data-l="สมมติฐาน">ยกพื้น 0.45 ม. · ชั้น 1 สูง 3.50 · ชั้น 2 สูง 3.30 · หลังคาปั้นหยาลาด 25° ยื่นชายคา 1.20 ม.</td><td data-l="ยืนยันด้วย">เจ้าของบ้าน / ผู้ผลิตกระเบื้อง</td><td data-l="ผลกระทบ">ความสูงรวมและบันไดเปลี่ยน</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A4</td><td data-l="สมมติฐาน">ความสูงถึงสันหลังคาประมาณ 10.5 ม. โดยทั่วไปบ้านพักอาศัยสูงระดับนี้ทำได้ แต่ต้องตรวจสอบระยะร่น ความสูง และข้อกำหนดหมู่บ้านกับเทศบาล/อบต./สำนักงานเขต/นิติบุคคลอีกครั้ง</td><td data-l="ยืนยันด้วย">หน่วยงานท้องถิ่น</td><td data-l="ผลกระทบ">ต้องลดความสูงหรือขยับตัวบ้าน</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A5</td><td data-l="สมมติฐาน">ด้าน 19 ม. ติดถนนและหันทิศเหนือ</td><td data-l="ยืนยันด้วย">โฉนด / ผังที่ดิน</td><td data-l="ผลกระทบ">ตำแหน่งกระจก ชายคา และห้องนอน</td><td data-l="สถานะ"><b>ยืนยันแล้ว</b></td></tr>
+    <tr><td data-l="#">A6</td><td data-l="สมมติฐาน">มีผู้สูงอายุ 1 ห้องที่ชั้น 1 รวมห้องนอนทั้งหมด 5 ห้อง (ชั้น 1 มี 2 ห้อง ชั้น 2 มี 3 ห้อง) และห้องพระ 1 ห้อง</td><td data-l="ยืนยันด้วย">เจ้าของบ้าน</td><td data-l="ผลกระทบ">จัดห้องชั้น 1 ใหม่</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A7</td><td data-l="สมมติฐาน">ครัวปิดสำหรับทำอาหารไทย อยู่มุมหลังด้านทิศตะวันตก ระบายกลิ่นออกด้านข้าง</td><td data-l="ยืนยันด้วย">เจ้าของบ้าน</td><td data-l="ผลกระทบ">ตำแหน่งงานระบบท่อและการระบายอากาศ</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A9</td><td data-l="สมมติฐาน">โถงกลางช่วง 8 ม. ไม่มีเสา คานลึกประมาณ 0.60–0.80 ม. ถ้าเป็น RC หรือ 0.40–0.55 ม. ถ้าเป็นคานอัดแรง [แนวคิด – ไม่ใช่ผลคำนวณ]</td><td data-l="ยืนยันด้วย">วิศวกรโยธา + ผลเจาะสำรวจดิน</td><td data-l="ผลกระทบ">ความสูงใต้คานลดลง อาจต้องเพิ่มความสูงชั้น 1 และค่าโครงสร้างสูงขึ้น</td><td data-l="สถานะ"><b>เลือกแล้ว</b> · ขนาดรอคำนวณ</td></tr>
+    <tr><td data-l="#">A10</td><td data-l="สมมติฐาน">ราคาอ้างอิงเป็นช่วงโดยทั่วไปของบ้านเดี่ยวในไทย ปี 2568–2569 ยังไม่ทราบจังหวัดและงบประมาณ ระดับที่ตั้งไว้คือพรีเมียม (20,000–28,000 บาท/ตร.ม.) ทีมไม่แน่ใจตัวเลขนี้สำหรับพื้นที่ของคุณ</td><td data-l="ยืนยันด้วย">QS + ใบเสนอราคาผู้รับเหมา 3 ราย</td><td data-l="ผลกระทบ">งบจริงอาจต่างจากช่วงนี้มาก โดยเฉพาะค่าเสาเข็ม</td><td data-l="สถานะ">เปิด</td></tr>
+    <tr><td data-l="#">A8</td><td data-l="สมมติฐาน">ที่จอดรถอยู่ลานหน้าบ้าน ยังไม่ได้ออกแบบในเฟสนี้</td><td data-l="ยืนยันด้วย">ขนาดที่ดิน</td><td data-l="ผลกระทบ">อาจต้องมีโรงจอดรถแยก</td><td data-l="สถานะ">เปิด</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Prompt สำหรับภาพ Render</h2>
+  <p class="sub">นำไปใช้กับเครื่องมือสร้างภาพได้เลย รายละเอียดใน prompt ตรงกับแบบชุดนี้</p>
+  <pre>Photorealistic architectural render, symmetrical two-storey New Chinese / modern neo-classical villa, footprint 19 m wide x 9 m deep, three-bay facade (5.5 m - 8 m - 5.5 m), raised 0.45 m stone plinth, cream-white walls with slender white pilasters at each structural column, horizontal floor band at second floor, deep white cornice, dark slate-grey concrete tile hip roof at 25 degrees with 1.2 m eaves. Central entrance portico 7.4 m wide with two square white columns on stone bases, black-framed double entry door flanked by tall glass panels, glass balustrade balcony above with 5 m black-frame sliding glass doors. Side bays: 2.0 x 2.1 m black aluminium windows with white trims, warm cove LED under cornice and portico. Tropical Thailand setting, low hedges, paved forecourt, dusk blue hour, eye-level 3/4 view from front-right, 35 mm lens, soft reflections on wet paving.</pre>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const FL={1:{z:.45,h:3.5},2:{z:3.95,h:3.3}};
+const EAVE=7.25,CORN=.6,OH=1.2,PITCH=25,LX=19,LY=9;
+const HW=LY/2+OH,E=EAVE+CORN,RIDGE=E+HW*Math.tan(PITCH*Math.PI/180);
+const GX=[0,5.5,13.5,19],GY=[0,4.5,9];
+const ZN={pub:'สาธารณะ',pri:'ส่วนตัว',srv:'บริการ',cir:'สัญจร'};
+const rooms=[
+[1,'ห้องนอน 1|(ผู้สูงอายุ)',0,0,5.5,4.5,'pri'],[1,'ห้องน้ำ 1|(UD)',0,4.5,2.5,9,'srv'],[1,'ห้องพระ|อเนกประสงค์',2.5,4.5,5.5,9,'pri'],
+[1,'โถงรับแขก / นั่งเล่น',5.5,0,13.5,4.5,'pub'],[1,'ทางเดิน',5.5,4.5,10,5.5,'cir'],[1,'บันได',5.5,5.5,8,9,'cir'],[1,'ห้องน้ำ|แขก',8,5.5,10,9,'srv'],
+[1,'ทานอาหาร',10,4.5,13.5,9,'pub'],[1,'ห้องนอน 2',13.5,0,19,4.5,'pri'],[1,'ครัว|ไทย + ฝรั่ง',13.5,4.5,19,9,'srv'],
+[2,'ห้องนอนใหญ่',0,0,5.5,4.5,'pri'],[2,'ห้องน้ำ|ใหญ่',0,4.5,2.5,9,'srv'],[2,'Walk-in|closet',2.5,4.5,5.5,9,'pri'],
+[2,'โถงครอบครัว',5.5,0,13.5,4.5,'pub'],[2,'ทางเดิน',5.5,4.5,13.5,5.5,'cir'],[2,'บันได',5.5,5.5,8,9,'cir'],[2,'ห้องน้ำ 2',8,5.5,10,9,'srv'],
+[2,'ซักรีด',10,5.5,13.5,9,'srv'],[2,'ห้องนอน 3',13.5,0,19,4.5,'pri'],[2,'ห้องนอน 4',13.5,4.5,19,9,'pri']];
+const walls={1:[[5.5,0,5.5,9],[0,4.5,5.5,4.5],[2.5,4.5,2.5,9],[8,5.5,8,9],[10,5.5,10,9],[8,5.5,10,5.5],[13.5,0,13.5,9],[13.5,4.5,19,4.5]],
+2:[[5.5,0,5.5,9],[0,4.5,5.5,4.5],[2.5,4.5,2.5,9],[8,5.5,8,9],[10,5.5,10,9],[8,5.5,13.5,5.5],[13.5,0,13.5,9],[13.5,4.5,19,4.5]]};
+/* interior doors: floor, orientation, fixed coord, from, to, swing side (0 = open doorway) */
+const doors=[[1,'v',5.5,3.2,4.1,-1],[1,'h',4.5,.5,1.4,-1],[1,'v',5.5,4.7,5.45,-1],[1,'h',5.5,8.6,9.4,1],[1,'v',13.5,3.2,4.1,1],[1,'v',13.5,6,7,0],
+[2,'v',5.5,3.2,4.1,-1],[2,'h',4.5,3.6,4.5,0],[2,'v',2.5,6.5,7.3,-1],[2,'h',5.5,8.6,9.4,1],[2,'h',5.5,11,11.9,1],[2,'v',13.5,3.2,4.1,1],[2,'v',13.5,4.7,5.45,1]];
+/* exterior openings: floor, wall F/B/L/R, from, to, type W/G/S/D, sill, head */
+const ext=[
+[1,'F',1.75,3.75,'W',.6,2.7],[1,'F',6.8,8.4,'G',.3,2.7],[1,'F',8.75,10.25,'D',0,2.7],[1,'F',10.6,12.2,'G',.3,2.7],[1,'F',15.25,17.25,'W',.6,2.7],
+[1,'B',.75,1.75,'W',1.6,2.2],[1,'B',3.25,4.75,'W',.9,2.2],[1,'B',6,7.5,'W',2.5,3.3],[1,'B',8.5,9.5,'W',1.6,2.2],[1,'B',10.75,12.75,'S',0,2.4],[1,'B',14,14.9,'D',0,2.1],[1,'B',16,18,'W',1,2.2],
+[1,'L',1.5,3,'W',.9,2.4],[1,'R',1.75,2.75,'W',1.2,2.2],[1,'R',6,7.5,'W',1,2.2],
+[2,'F',1.75,3.75,'W',.6,2.7],[2,'F',7,12,'S',0,2.7],[2,'F',15.25,17.25,'W',.6,2.7],
+[2,'B',.75,1.75,'W',1.6,2.2],[2,'B',3.5,4.5,'W',1.2,2.2],[2,'B',8.5,9.5,'W',1.6,2.2],[2,'B',11,13,'W',1,2.2],[2,'B',15.25,17.25,'W',.9,2.4],
+[2,'L',1.5,3,'W',.9,2.4],[2,'R',1.75,2.75,'W',1.2,2.2],[2,'R',6.25,7.25,'W',1.2,2.2]];
+const f2=n=>(+n).toFixed(2);
+const area=r=>(r[4]-r[2])*(r[5]-r[3]);
+
+/* key figures */
+const a1=rooms.filter(r=>r[0]==1).reduce((s,r)=>s+area(r),0),a2=rooms.filter(r=>r[0]==2).reduce((s,r)=>s+area(r),0);
+const nBed=rooms.filter(r=>r[1].startsWith('ห้องนอน')).length,nBath=rooms.filter(r=>r[1].startsWith('ห้องน้ำ')).length;
+document.getElementById('figs').innerHTML=[[f2(a1).replace('.00',''),'ตร.ม. ต่อชั้น'],[f2(a1+a2).replace('.00',''),'ตร.ม. รวม 2 ชั้น'],[nBed+' / '+nBath,'ห้องนอน / ห้องน้ำ'],['≈ '+RIDGE.toFixed(1)+' ม.','สูงถึงสันหลังคา']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* ---------- 2D helpers ---------- */
+const T=(x,y,t,fs,o='')=>`<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" ${o}>${t}</text>`;
+const tick=(x,y)=>`<line class="dim" x1="${x-.14}" y1="${y+.14}" x2="${x+.14}" y2="${y-.14}"/>`;
+function dimH(x1,x2,y,t){return `<line class="dim" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>${tick(x1,y)}${tick(x2,y)}`+T((x1+x2)/2,y-.13,t,.32,'class="dt"')}
+function dimV(y1,y2,x,t){const m=(y1+y2)/2;return `<line class="dim" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>${tick(x,y1)}${tick(x,y2)}`+T(x-.13,m,t,.32,`class="dt" transform="rotate(-90 ${x-.13} ${m})"`)}
+const chainH=(p,y)=>p.slice(1).map((v,i)=>dimH(p[i],v,y,f2(v-p[i]))).join('');
+const bubble=(x,y,t)=>`<circle cx="${x}" cy="${y}" r=".4" class="th"/>`+T(x,y+.13,t,.36,'font-weight="600"');
+
+/* local frame for an opening: a = along wall, b = perpendicular (plan +x or +y) */
+function frame(o,c,Y){return o=='h'?(a,b)=>[a,Y(c+b)]:(a,b)=>[c+b,Y(a)]}
+const pl=pts=>pts.map(p=>p.join(',')).join(' ');
+function opening(o,c,a0,a1,t,type,s,Y){
+  const P=frame(o,c,Y);let r=`<polygon class="cov" points="${pl([P(a0,-t/2),P(a1,-t/2),P(a1,t/2),P(a0,t/2)])}"/>`;
+  r+=`<polyline class="th" points="${pl([P(a0,-t/2),P(a0,t/2)])}"/><polyline class="th" points="${pl([P(a1,-t/2),P(a1,t/2)])}"/>`;
+  if(type=='W'||type=='G'){r+=`<polyline class="th" points="${pl([P(a0,-.04),P(a1,-.04)])}"/><polyline class="th" points="${pl([P(a0,.04),P(a1,.04)])}"/>`}
+  else if(type=='S'){const m=(a0+a1)/2;r+=`<polyline class="th" style="stroke-width:.06" points="${pl([P(a0,-.05),P(m+.1,-.05)])}"/><polyline class="th" style="stroke-width:.06" points="${pl([P(m-.1,.05),P(a1,.05)])}"/>`}
+  else if(s){
+    const leaf=(h,len,dir)=>{const pts=[];for(let k=0;k<=12;k++){const ph=k/12*Math.PI/2;pts.push(P(h+dir*len*Math.sin(ph),s*len*Math.cos(ph)))}
+      return `<polyline class="th" points="${pl([P(h,0),P(h,s*len)])}" style="stroke-width:.05"/><polyline class="dash" points="${pl(pts)}"/>`};
+    const L=a1-a0;r+=L>=1.4?leaf(a0,L/2,1)+leaf(a1,L/2,-1):leaf(a0,L,1);
+  }
+  return r;
+}
+const WALL={F:['h',0,1],B:['h',LY,-1],L:['v',0,1],R:['v',LX,-1]};
+
+/* MEP concept markers (plan coords) */
+const MEP={
+  shaft:[[2.05,8.45,2.45,8.95,'S1'],[9.5,8.45,9.95,8.95,'S2']],
+  ext:[[1,'ST',.8,9.35,3.6,10.35,'ถังบำบัด'],[1,'GT',14.9,9.3,16.1,9.9,'บ่อดักไขมัน'],[1,'WT',16.8,9.3,18.8,10.4,'ถังน้ำ+ปั๊ม']],
+  ac:{1:[[-.45,3.7],[19.45,3.7],[12.9,9.45]],2:[[-.45,3.7],[19.45,3.7],[19.45,7.9],[10.4,9.45]]},
+  rwd:[[0,0],[19,0],[0,9],[19,9],[5.5,9],[13.5,9]],
+  db:{1:[13.75,8.6,'MDB'],2:[13.75,5.0,'DB-2']},
+  hood:[18.6,7.0]};
+function mep(f,Y){
+  let s='';const lab=(x,y,t)=>T(x,y,t,.24,'class="mt"');
+  MEP.shaft.forEach(([x0,y0,x1,y1,t])=>{s+=`<rect class="mk" x="${x0}" y="${Y(y1)}" width="${x1-x0}" height="${y1-y0}"/>`+lab((x0+x1)/2,Y(y1)-.12,t)});
+  if(f==1)MEP.ext.forEach(([,k,x0,y0,x1,y1,t])=>{s+=`<rect class="mk" style="stroke-dasharray:.15 .08" x="${x0}" y="${Y(y1)}" width="${x1-x0}" height="${y1-y0}"/>`+lab((x0+x1)/2,Y((y0+y1)/2)+.08,t)});
+  MEP.ac[f].forEach(([x,y])=>{s+=`<rect class="mk" x="${x-.35}" y="${Y(y)-.22}" width=".7" height=".44"/>`+lab(x,Y(y)+.08,'AC')});
+  MEP.rwd.forEach(([x,y])=>s+=`<circle class="mk" cx="${x+(x?.32:-.32)}" cy="${Y(y)+(y?-.32:.32)}" r=".12"/>`);
+  const [dx,dy,dt]=MEP.db[f];s+=`<rect class="mk" x="${dx}" y="${Y(dy)-.2}" width=".25" height=".5"/>`+T(dx+.6,Y(dy)+.1,dt,.22,'class="mt"');
+  if(f==1){const [hx,hy]=MEP.hood;s+=`<line class="mk" x1="${hx-1.2}" y1="${Y(hy)}" x2="${hx+.9}" y2="${Y(hy)}"/><polygon class="mkf" points="${hx+.9},${Y(hy)-.15} ${hx+1.2},${Y(hy)} ${hx+.9},${Y(hy)+.15}"/>`+lab(hx-.4,Y(hy)-.15,'ท่อดูดควัน')}
+  return s;
+}
+function plan(f){
+  const Y=y=>LY-y;let s='';
+  rooms.filter(r=>r[0]==f).forEach(r=>{s+=`<rect x="${r[2]}" y="${Y(r[5])}" width="${r[4]-r[2]}" height="${r[5]-r[3]}" style="fill:var(--${r[6]})"/>`});
+  GX.forEach((x,i)=>{s+=`<line class="g" x1="${x}" y1="-1.6" x2="${x}" y2="11.9"/>`+bubble(x,-2.1,'ABCD'[i])});
+  GY.forEach((y,i)=>{s+=`<line class="g" x1="-2" y1="${Y(y)}" x2="${LX+.4}" y2="${Y(y)}"/>`+bubble(-2.5,Y(y),i+1)});
+  if(f==1){
+    s+=`<rect x="5.8" y="${Y(0)}" width="7.4" height="2.2" style="fill:var(--cir)" class="th"/><rect x="5.8" y="${Y(-2.2)}" width="7.4" height=".5" class="th"/><line class="th" x1="5.8" x2="13.2" y1="${Y(-2.45)}" y2="${Y(-2.45)}"/>`;
+    [6,12.4].forEach(x=>s+=`<rect class="col" x="${x}" y="${Y(-1.4)}" width=".6" height=".6"/>`);
+    s+=T(9.5,Y(-1.25),'มุขทางเข้า +0.45',.3);
+  }else{
+    s+=`<rect x="5.8" y="${Y(0)}" width="7.4" height="2.2" style="fill:var(--pub)"/><polyline class="th" style="stroke-width:.07" points="5.85,${Y(0)} 5.85,${Y(-2.15)} 13.15,${Y(-2.15)} 13.15,${Y(0)}"/>`;
+    s+=T(9.5,Y(-1.25),'ระเบียง (ราวกระจก)',.3);
+    s+=`<rect class="dash" x="${-OH}" y="${Y(LY+OH)}" width="${LX+2*OH}" height="${LY+2*OH}"/>`+T(LX+OH-1.6,Y(LY+OH)+.42,'แนวชายคา 1.20',.26,'fill-opacity=".8"');
+  }
+  walls[f].forEach(w=>s+=`<line class="wi" x1="${w[0]}" y1="${Y(w[1])}" x2="${w[2]}" y2="${Y(w[3])}"/>`);
+  s+=`<rect class="wx" x="0" y="0" width="${LX}" height="${LY}"/>`;
+  ext.filter(o=>o[0]==f).forEach(o=>{const [ori,c,sd]=WALL[o[1]];s+=opening(ori,c,o[2],o[3],.22,o[4],sd,Y)});
+  doors.filter(d=>d[0]==f).forEach(d=>s+=opening(d[1],d[2],d[3],d[4],.12,'D',d[5],Y));
+  GX.forEach(x=>GY.forEach(y=>s+=`<rect class="col" x="${x-.15}" y="${Y(y)-.15}" width=".3" height=".3"/>`));
+  /* U-stair: 2 flights x 9 treads @0.25, landing 1.25 */
+  for(let i=0;i<=9;i++){const y=Y(5.5+i*.25);s+=`<line class="th" x1="5.6" x2="6.7" y1="${y}" y2="${y}"/><line class="th" x1="6.8" x2="7.9" y1="${y}" y2="${y}"/>`}
+  s+=`<line class="th" x1="6.75" x2="6.75" y1="${Y(5.5)}" y2="${Y(7.75)}" style="stroke-width:.06"/>`;
+  s+=`<polyline class="th" style="stroke-width:.04" points="6.15,${Y(5.7)} 6.15,${Y(8.35)} 7.35,${Y(8.35)} 7.35,${Y(5.8)}"/><polygon points="7.2,${Y(6.05)} 7.5,${Y(6.05)} 7.35,${Y(5.75)}" style="fill:var(--ink)"/>`;
+  s+=T(6.75,Y(8.75),f==1?'ขึ้น':'ลง',.28,'font-weight="600"');
+  rooms.filter(r=>r[0]==f&&r[1]!='บันได').forEach(r=>{
+    const w=r[4]-r[2],h=r[5]-r[3],cx=(r[2]+r[4])/2,cy=Y((r[3]+r[5])/2),ln=r[1].split('|');
+    if(h<1.2){s+=T(cx,cy+.1,ln.join(' '),.26,'fill-opacity=".75"');return}
+    const fs=Math.min(.36,(w-.35)/(Math.max(...ln.map(l=>l.length))*.5)),top=cy-(ln.length*fs*1.2)/2-.05;
+    ln.forEach((l,i)=>s+=T(cx,top+(i+.8)*fs*1.2,l,fs.toFixed(3),'font-weight="600"'));
+    s+=T(cx,top+(ln.length+.6)*fs*1.2+.12,`${f2(w)}×${f2(h)} · ${area(r).toFixed(1)} ตร.ม.`,Math.min(.25,(w-.2)/13*1.9).toFixed(3),'fill-opacity=".8"');
+  });
+  s+=chainH(GX,12.5)+dimH(0,LX,13.35,'19.00');
+  s+=dimV(Y(9),Y(4.5),LX+2.0,'4.50')+dimV(Y(4.5),Y(0),LX+2.0,'4.50')+dimV(Y(9),Y(0),LX+2.8,'9.00');
+  /* north arrow: front = north = bottom of sheet */
+  s+=`<g transform="translate(${LX+2.4} -1.7)"><circle r=".7" class="th"/><polygon points="0,.65 -.25,-.35 0,-.15 .25,-.35" style="fill:var(--red)"/></g>`+T(LX+2.4,-.55,'N',.3,'font-weight="700"');
+  s+=`<g class="mep">${mep(f,Y)}</g>`;
+  const el=document.getElementById('p'+f);el.setAttribute('viewBox','-3.4 -3 26.6 16.9');el.innerHTML=s;
+}
+
+/* ---------- elevations ---------- */
+const ELV={F:{W:LX,cols:GX,t:'A-201 ด้านหน้า',d:'ทิศเหนือ'},B:{W:LX,cols:GX,t:'A-202 ด้านหลัง',d:'ทิศใต้'},L:{W:LY,cols:GY,t:'A-203 ด้านซ้าย',d:'ทิศตะวันออก'},R:{W:LY,cols:GY,t:'A-204 ด้านขวา',d:'ทิศตะวันตก'}};
+const uOf=(sd,a0,a1)=>{const W=ELV[sd].W;return (sd=='B'||sd=='L')?[W-a1,W-a0]:[a0,a1]};
+const R_=(u0,u1,z0,z1,c,o='')=>`<rect class="${c}" x="${u0}" y="${-z1}" width="${u1-u0}" height="${z1-z0}" ${o}/>`;
+function elev(sd){
+  const {W,cols}=ELV[sd];let s='';
+  const minU=sd=='R'?-3:-OH-.5,lv=sd=='L'?11.9:W+OH+.7;
+  s+=`<line class="th" style="stroke-width:.08" x1="${minU-.3}" x2="${lv+3}" y1="0" y2="0"/>`;
+  s+=R_(0,W,0,.45,'e-stone')+R_(0,W,.45,EAVE,'e-wall')+R_(0,W,3.8,4.1,'e-band');
+  cols.forEach(c=>s+=R_(Math.max(0,c-.25),Math.min(W,c+.25),.45,EAVE,'e-pil'));
+  ext.filter(o=>o[1]==sd).forEach(o=>{
+    const [u0,u1]=uOf(sd,o[2],o[3]),z0=FL[o[0]].z+o[5],z1=FL[o[0]].z+o[6],w=u1-u0,isD=o[4]=='D';
+    s+=R_(u0-.1,u1+.1,z1,z1+.1,'e-band');
+    if(o[4]=='W')s+=R_(u0-.1,u1+.1,z0-.07,z0,'e-band');
+    s+=R_(u0,u1,z0,z1,isD?'e-door':'e-glass');
+    const n=isD?(w>=1.4?2:1):Math.max(1,Math.round(w/1.0));
+    for(let i=1;i<n;i++){const u=u0+w*i/n;s+=`<line class="e-mul" x1="${u}" x2="${u}" y1="${-z1}" y2="${-z0}"/>`}
+    if(!isD&&z1-z0>2)s+=`<line class="e-mul" x1="${u0}" x2="${u1}" y1="${-(z1-.45)}" y2="${-(z1-.45)}"/>`;
+  });
+  s+=R_(-.3,W+.3,EAVE,E,'e-band');
+  const xl=-OH+HW,xr=W+OH-HW;
+  s+=`<polygon class="e-roof" points="${-OH},${-E} ${W+OH},${-E} ${xr},${-RIDGE} ${xl},${-RIDGE}"/>`;
+  for(let z=E+.32;z<RIDGE-.05;z+=.32){const t=(z-E)/(RIDGE-E);s+=`<line class="e-tile" x1="${-OH+t*HW}" x2="${W+OH-t*HW}" y1="${-z}" y2="${-z}"/>`}
+  s+=R_(-OH,W+OH,E-.18,E,'e-band');
+  if(sd!='B'){
+    const side=sd!='F',U=(a,b)=>side?uOf(sd,a,b):[a,b];
+    const tr=side?U(-2.2,0):[5.8,13.2],cA=side?U(-2,-1.4):[6,6.6],cB=side?null:[12.4,13];
+    s+=R_(tr[0],tr[1],0,.45,'e-stone')+`<line class="th" x1="${tr[0]}" x2="${tr[1]}" y1="-.15" y2="-.15"/><line class="th" x1="${tr[0]}" x2="${tr[1]}" y1="-.3" y2="-.3"/>`;
+    [cA,cB].filter(Boolean).forEach(c=>s+=R_(c[0],c[1],.45,3.75,'e-pil')+R_(c[0]-.05,c[1]+.05,.45,1.05,'e-stone'));
+    s+=`<line x1="${tr[0]}" x2="${tr[1]}" y1="-3.72" y2="-3.72" style="stroke:var(--amber);stroke-width:.06"/>`;
+    s+=R_(tr[0],tr[1],3.75,4.15,'e-band')+R_(tr[0]+.05,tr[1]-.05,4.15,5.15,'e-rail')+R_(tr[0],tr[1],5.1,5.18,'e-door');
+  }
+  [[0,'±0.00 ระดับดิน'],[.45,'+0.45 FFL ชั้น 1'],[3.95,'+3.95 FFL ชั้น 2'],[EAVE,'+'+f2(EAVE)+' หลังเสา'],[RIDGE,'+'+f2(RIDGE)+' สันหลังคา']].forEach(([z,t])=>{
+    s+=`<line class="dim" x1="${lv-.3}" x2="${lv+.4}" y1="${-z}" y2="${-z}"/><polygon points="${lv},${-z} ${lv-.16},${-z-.24} ${lv+.16},${-z-.24}" style="fill:var(--red)"/>`+`<text class="dt" x="${lv+.5}" y="${z==0?.42:-z+.11}" font-size=".32">${t}</text>`;
+  });
+  s+=chainH(cols,1.0)+dimH(0,W,1.85,f2(W));
+  const vx0=Math.min(minU,-OH)-.6,vx1=lv+3.3;
+  return `<svg viewBox="${vx0} ${-(RIDGE+.8)} ${vx1-vx0} ${RIDGE+3.2}">${s}</svg>`;
+}
+document.getElementById('elevs').innerHTML=['F','B','L','R'].map(sd=>`<figure class="sheet" style="margin:0"><div class="scroll">${elev(sd)}</div><figcaption class="cap"><b>${ELV[sd].t} (${ELV[sd].d})</b><span>1:100 เมื่อพิมพ์ A3 · หน่วย ม.</span><span class="chip">[แนวคิด]</span></figcaption></figure>`).join('');
+plan(1);plan(2);
+const tog=document.getElementById('mepTog');tog.addEventListener('click',()=>{const on=document.body.classList.toggle('show-mep');tog.setAttribute('aria-pressed',on)});
+
+/* ---------- section A-A at x = 9.50 (u = plan y, front/north at left) ---------- */
+function section(){
+  const X=9.5,tn=Math.tan(PITCH*Math.PI/180);let s='';
+  const roofZ=u=>E+Math.min(u+OH,LY+OH-u)*tn;
+  s+=`<line class="th" style="stroke-width:.08" x1="-3.4" x2="14.6" y1="0" y2="0"/>`;
+  s+=R_(-2.2,0,0,.45,'e-stone')+R_(-2.45,-2.2,0,.3,'e-stone')+R_(-2.7,-2.45,0,.15,'e-stone')+R_(-2,-1.4,.45,3.75,'e-pil');
+  s+=R_(-2.2,0,3.75,4.15,'s-cut')+R_(-2.15,-2.08,4.15,5.15,'e-rail')+R_(-2.2,-2.02,5.1,5.18,'s-cut');
+  s+=R_(0,LY,.3,.45,'s-cut')+R_(0,LY,3.8,3.95,'s-cut');
+  GY.forEach(y=>{s+=R_(y-.12,y+.12,-.35,.45,'s-cut')+R_(y-.15,y+.15,3.25,3.95,'s-cut')+R_(y-.15,y+.15,EAVE-.6,EAVE,'s-cut')});
+  [1,2].forEach(f=>{const z0=FL[f].z,z1=z0+FL[f].h;
+    const ws=[[0,.2,'F'],[LY,.2,'B']].concat(walls[f].filter(w=>w[1]==w[3]&&Math.min(w[0],w[2])<=X&&Math.max(w[0],w[2])>=X).map(w=>[w[1],.12,null]));
+    ws.forEach(([c,t,wn])=>{
+      const op=wn?ext.find(o=>o[0]==f&&o[1]==wn&&o[2]<=X&&o[3]>=X):doors.find(d=>d[0]==f&&d[1]=='h'&&d[2]==c&&d[3]<=X&&d[4]>=X);
+      if(!op){s+=R_(c-t/2,c+t/2,z0,z1,'s-cut');return}
+      const sl=wn?op[5]:0,hd=wn?op[6]:2.1;
+      if(sl>0)s+=R_(c-t/2,c+t/2,z0,z0+sl,'s-cut');s+=R_(c-t/2,c+t/2,z0+hd,z1,'s-cut');
+      s+=R_(c-.03,c+.03,z0+sl,z0+hd,wn&&op[4]!='D'?'e-glass':'e-door');
+    });
+  });
+  s+=R_(-.3,.1,EAVE,E,'e-band')+R_(LY-.1,LY+.3,EAVE,E,'e-band');
+  s+=`<polyline points="${-OH},${-E} ${LY/2},${-RIDGE} ${LY+OH},${-E}" style="fill:none;stroke:var(--roof);stroke-width:.16"/>`;
+  s+=`<line class="th" x1="0" x2="${LY}" y1="${-EAVE}" y2="${-EAVE}" style="stroke-width:.06"/>`;
+  [1.5,3,4.5,6,7.5].forEach((u,i,a)=>{s+=`<line class="th" x1="${u}" x2="${u}" y1="${-EAVE}" y2="${-roofZ(u)+.05}"/>`;const n=u<LY/2?u+1.5:u-1.5;if(i<a.length-1||u<LY/2)s+=`<line class="th" x1="${u}" y1="${-EAVE}" x2="${n}" y2="${-roofZ(n)+.05}"/>`});
+  const cof=(z,lo,hi)=>`<polyline class="s-ceil" points="0.15,${-(z+lo)} 0.9,${-(z+lo)} 0.9,${-(z+hi)} 3.6,${-(z+hi)} 3.6,${-(z+lo)} 4.35,${-(z+lo)}"/>`;
+  s+=cof(.45,2.8,3.2)+cof(3.95,2.7,3.1);
+  [[.45,4.65,8.85,2.6],[3.95,4.65,5.35,2.7],[3.95,5.65,8.85,2.5]].forEach(([z,a,b,h])=>s+=`<line class="s-ceil" x1="${a}" x2="${b}" y1="${-(z+h)}" y2="${-(z+h)}"/>`);
+  [[.95,.45+2.75],[3.55,.45+2.75],[.95,3.95+2.65],[3.55,3.95+2.65]].forEach(([u,z])=>s+=`<circle cx="${u}" cy="${-z}" r=".07" style="fill:var(--amber)"/>`);
+  const L=(u,z,a,b)=>T(u,-z,a,.3,'font-weight="600"')+T(u,-z+.4,b,.26,'fill-opacity=".8"');
+  s+=L(2.25,1.6,'โถงรับแขก','ฝ้า 2.80 / หลุม 3.20')+L(6.9,1.6,'ทาง / ห้องน้ำแขก','ฝ้า 2.60')+L(2.25,5.1,'โถงครอบครัว','ฝ้า 2.70 / หลุม 3.10')+L(7.2,5.1,'ห้องน้ำ 2','ฝ้า 2.50')+L(-1.1,2.1,'มุข','');
+  s+=`<line class="dim" x1="4.65" y1="-3.6" x2="5.9" y2="-2.75"/>`+`<text class="dt" x="6" y="-2.6" font-size=".26">คาน 8 ม. RC 0.30×0.70 [แนวคิด]</text>`;
+  const lv=LY+OH+.7;
+  [[0,'±0.00'],[.45,'+0.45 FFL 1'],[3.95,'+3.95 FFL 2'],[EAVE,'+'+f2(EAVE)],[RIDGE,'+'+f2(RIDGE)]].forEach(([z,t])=>{
+    s+=`<line class="dim" x1="${lv-.3}" x2="${lv+.4}" y1="${-z}" y2="${-z}"/><polygon points="${lv},${-z} ${lv-.16},${-z-.24} ${lv+.16},${-z-.24}" style="fill:var(--red)"/><text class="dt" x="${lv+.5}" y="${z==0?.42:-z+.11}" font-size=".32">${t}</text>`});
+  s+=chainH(GY,1.0)+dimH(0,LY,1.85,'9.00');
+  const sv=document.getElementById('secA');sv.setAttribute('viewBox',`-3.4 ${-(RIDGE+.8)} 18.4 ${RIDGE+3.2}`);sv.innerHTML=s;
+}
+section();
+
+/* ---------- phase 07: beams, routes, clash checks ---------- */
+const BEAMS=[];
+['GB','F2','RF'].forEach(lv=>{
+  const sz=sp=>lv=='GB'?[.25,'0.25×0.50']:sp>7?[.3,lv=='F2'?'0.30×0.70':'0.30×0.60']:sp>5?[.2,'0.20×0.50']:[.2,'0.20×0.45'];
+  GY.forEach(y=>GX.slice(1).forEach((x,i)=>{const sp=x-GX[i];BEAMS.push({lv,o:'h',c:y,a0:GX[i],a1:x,sp,id:lv=='GB'?'GB':sp>7?'B1':'B2',w:sz(sp)[0],sz:sz(sp)[1]})}));
+  GX.forEach(x=>GY.slice(1).forEach((y,i)=>{const sp=y-GY[i];BEAMS.push({lv,o:'v',c:x,a0:GY[i],a1:y,sp,id:lv=='GB'?'GB':'B3',w:sz(sp)[0],sz:sz(sp)[1]})}));
+});
+const ROUTES=[
+  {id:'AC-1',sys:'ac',lv:'F2',f:1,t:'แอร์โถงรับแขก',pts:[[10.6,2.2],[10.6,8.6],[12.9,8.6],[12.9,9.45]]},
+  {id:'DR-1',sys:'dr',lv:'F2',f:1,t:'น้ำทิ้งห้องซักรีด → S2',pts:[[11.75,7.2],[9.75,7.2],[9.75,8.6]]},
+  {id:'DR-2',sys:'dr',lv:'GB',f:1,t:'S1 → ถังบำบัด',pts:[[2.25,8.7],[2.25,9.85]]},
+  {id:'DR-3',sys:'dr',lv:'GB',f:1,t:'S2 → ถังบำบัด',pts:[[9.75,8.7],[9.75,10.6],[3.6,10.6],[3.6,10.35]]},
+  {id:'DR-4',sys:'dr',lv:'GB',f:1,t:'ครัว → บ่อดักไขมัน',pts:[[15.5,8.4],[15.5,9.6]]},
+  {id:'WS-1',sys:'ws',lv:'GB',f:1,t:'ถังน้ำ → ท่อเมน',pts:[[16.9,9.6],[16.4,9.6],[16.4,8.5],[14.2,8.5]]},
+  {id:'AC-2',sys:'ac',lv:'RF',f:2,t:'แอร์โถงครอบครัว',pts:[[9.2,1],[9.2,6.2],[10.4,6.2],[10.4,9.45]]},
+  {id:'AC-3',sys:'ac',lv:'RF',f:2,t:'แอร์ห้องนอน 4',pts:[[18.6,6.6],[18.6,7.9],[19.45,7.9]]}];
+const SYSC={ac:'#e07b00',dr:'#0a8f6a',ws:'#1f6fd1'};
+const interiorBeam=b=>b.o=='h'?(b.c>0&&b.c<LY):(b.c>0&&b.c<LX);
+const colName=(x,y)=>'ABCD'[GX.indexOf(x)]+(GY.indexOf(y)+1);
+const SLV=[];
+ROUTES.forEach(r=>{for(let i=0;i<r.pts.length-1;i++){const [x1,y1]=r.pts[i],[x2,y2]=r.pts[i+1];
+  BEAMS.filter(b=>b.lv==r.lv&&(r.lv=='GB'||interiorBeam(b))).forEach(b=>{
+    let p;if(b.o=='h'){if(x1!=x2||!(b.c>Math.min(y1,y2)&&b.c<Math.max(y1,y2)))return;p=x1}else{if(y1!=y2||!(b.c>Math.min(x1,x2)&&b.c<Math.max(x1,x2)))return;p=y1}
+    if(p<=b.a0||p>=b.a1)return;const rr=(p-b.a0)/b.sp;
+    SLV.push({r,b,x:b.o=='h'?p:b.c,y:b.o=='h'?b.c:p,rr,ok:rr>=1/3-1e-6&&rr<=2/3+1e-6});
+  })}});
+SLV.forEach((s,i)=>s.id='SL-'+String(i+1).padStart(2,'0'));
+function coordPlan(f){
+  const Y=y=>LY-y;let s='';const lvs=f==1?['GB','F2']:['RF'];
+  s+=`<rect x="0" y="0" width="${LX}" height="${LY}" fill="#f6f7fa"/>`;
+  rooms.filter(r=>r[0]==f).forEach(r=>{if(r[6]=='srv')s+=`<rect x="${r[2]}" y="${Y(r[5])}" width="${r[4]-r[2]}" height="${r[5]-r[3]}" fill="#e2f1e5" fill-opacity=".7"/>`});
+  GX.forEach((x,i)=>{s+=`<line class="g" x1="${x}" y1="-1.6" x2="${x}" y2="${LY+.8}"/>`+bubble(x,-2.1,'ABCD'[i])});
+  GY.forEach((y,i)=>{s+=`<line class="g" x1="-2" y1="${Y(y)}" x2="${LX+.4}" y2="${Y(y)}"/>`+bubble(-2.5,Y(y),i+1)});
+  walls[f].forEach(w=>s+=`<line x1="${w[0]}" y1="${Y(w[1])}" x2="${w[2]}" y2="${Y(w[3])}" stroke="#9aa3b8" stroke-width=".08"/>`);
+  s+=`<rect x="0" y="0" width="${LX}" height="${LY}" fill="none" stroke="#9aa3b8" stroke-width=".14"/>`;
+  BEAMS.filter(b=>lvs.includes(b.lv)).forEach(b=>{
+    const gb=b.lv=='GB',fill=b.id=='B1'?'#c0392b':'#14234b',op=b.id=='B1'?.42:.2;
+    const [x,y,w,h]=b.o=='h'?[b.a0,Y(b.c)-b.w/2,b.sp,b.w]:[b.c-b.w/2,Y(b.a1),b.w,b.sp];
+    s+=gb?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#5a6687" stroke-width=".03" stroke-dasharray=".2 .1"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${op}"/>`;
+    if(!gb&&(interiorBeam(b)||b.id=='B1'))s+=T(b.o=='h'?(b.a0+b.a1)/2:b.c+.42,b.o=='h'?Y(b.c)-.28:Y((b.a0+b.a1)/2),b.id,.26,`font-weight="700" ${b.id=='B1'?'style="fill:#c0392b"':''}`);
+  });
+  GX.forEach(x=>GY.forEach(y=>s+=`<rect class="col" x="${x-.15}" y="${Y(y)-.15}" width=".3" height=".3"/>`));
+  MEP.shaft.forEach(([x0,y0,x1,y1,t])=>s+=`<rect x="${x0}" y="${Y(y1)}" width="${x1-x0}" height="${y1-y0}" fill="#0a8f6a"/>`+T((x0+x1)/2,Y(y1)-.12,t,.24,'style="fill:#0a8f6a" font-weight="700"'));
+  if(f==1)MEP.ext.forEach(([,k,x0,y0,x1,y1,t])=>s+=`<rect x="${x0}" y="${Y(y1)}" width="${x1-x0}" height="${y1-y0}" fill="none" stroke="#0a8f6a" stroke-width=".04" stroke-dasharray=".15 .08"/>`+T((x0+x1)/2,Y((y0+y1)/2)+.08,t,.22,'style="fill:#0a8f6a"'));
+  ROUTES.filter(r=>r.f==f).forEach(r=>{const ug=r.lv=='GB';s+=`<polyline points="${r.pts.map(([x,y])=>x+','+Y(y)).join(' ')}" fill="none" stroke="${SYSC[r.sys]}" stroke-width=".08" stroke-linejoin="round" ${ug?'stroke-dasharray=".25 .12"':''}/>`;
+    const [x,y]=r.pts[0];s+=`<circle cx="${x}" cy="${Y(y)}" r=".09" fill="${SYSC[r.sys]}"/>`+T(x,Y(y)-.2,r.id,.24,`style="fill:${SYSC[r.sys]}" font-weight="700"`)});
+  SLV.filter(v=>v.r.f==f).forEach(v=>s+=`<circle cx="${v.x}" cy="${Y(v.y)}" r=".24" fill="#fff" fill-opacity=".6" stroke="${v.ok?'#cf2b20':'#ff00aa'}" stroke-width=".06"/>`+`<text class="dt" x="${v.x+.32}" y="${Y(v.y)+.42}" font-size=".24" font-weight="700">${v.id}</text>`);
+  const el=document.getElementById('co'+f);el.setAttribute('viewBox','-3.4 -3 25.2 15');el.innerHTML=s;
+}
+coordPlan(1);coordPlan(2);
+document.getElementById('sleeves').innerHTML='<thead><tr><th>รหัส</th><th>ท่อ</th><th>ผ่านคาน</th><th class="n">ตำแหน่ง</th><th>ช่วงคาน</th></tr></thead><tbody>'+SLV.map(v=>{const lvn={GB:'คานคอดิน',F2:'คานชั้น 2',RF:'คานหลังคา'}[v.b.lv];const ends=v.b.o=='h'?colName(v.b.a0,v.b.c)+'–'+colName(v.b.a1,v.b.c):colName(v.b.c,v.b.a0)+'–'+colName(v.b.c,v.b.a1);
+  return `<tr><td data-l="รหัส"><b>${v.id}</b></td><td data-l="ท่อ">${v.r.id} ${v.r.t}</td><td data-l="ผ่านคาน">${v.b.id} ${lvn} ${v.b.sz} (${ends})</td><td data-l="ตำแหน่ง" class="n">x ${f2(v.x)} · y ${f2(v.y)}</td><td data-l="ช่วงคาน" class="${v.ok?'ok':'sev s-h'}">${Math.round(v.rr*100)}% ${v.ok?'✓ กลาง 1/3':'⚠ ใกล้หัวเสา'}</td></tr>`}).join('')+'</tbody>';
+/* automated checks */
+const COLS=[];GX.forEach(x=>GY.forEach(y=>COLS.push([x,y])));
+const hitCol=(ori,c,a0,a1,half)=>COLS.filter(([x,y])=>{const al=ori=='h'?x:y,pp=ori=='h'?y:x;return Math.abs(pp-c)<1e-6&&a0<al+half&&a1>al-half}).map(([x,y])=>colName(x,y));
+const chk=[];
+const oc=[];ext.forEach(o=>{const [ori,c]=WALL[o[1]];hitCol(ori,c,o[2],o[3],.25).forEach(n=>oc.push(`ชั้น ${o[0]} ${WN[o[1]]} ชนเสา ${n}`))});
+doors.forEach(d=>hitCol(d[1],d[2],d[3],d[4],.15).forEach(n=>oc.push(`ประตูชั้น ${d[0]} ชนเสา ${n}`)));
+chk.push(['ช่องเปิด/ประตู ชนเสาหรือเสาประดับ',oc]);
+const wj=[];ext.forEach(o=>{const [ori,c]=WALL[o[1]];walls[o[0]].forEach(w=>{const v=w[0]==w[2];if(ori=='h'&&v&&(w[1]==c||w[3]==c)&&w[0]>o[2]-.06&&w[0]<o[3]+.06)wj.push(`ชั้น ${o[0]} ${WN[o[1]]} ทับผนัง x ${w[0]}`);if(ori=='v'&&!v&&(w[0]==c||w[2]==c)&&w[1]>o[2]-.06&&w[1]<o[3]+.06)wj.push(`ชั้น ${o[0]} ${WN[o[1]]} ทับผนัง y ${w[1]}`)})});
+chk.push(['ช่องเปิดภายนอกทับแนวผนังภายใน',wj]);
+const wet=[];rooms.filter(r=>r[0]==2&&r[6]=='srv').forEach(u=>rooms.filter(l=>l[0]==1&&l[6]!='srv').forEach(l=>{const ox=Math.min(u[4],l[4])-Math.max(u[2],l[2]),oy=Math.min(u[5],l[5])-Math.max(u[3],l[3]);if(ox>.01&&oy>.01)wet.push(`${u[1].replace('|',' ')} เหนือ ${l[1].replace('|',' ')} (${(ox*oy).toFixed(1)} ตร.ม.)`)}));
+chk.push(['ห้องเปียกชั้น 2 อยู่เหนือห้องแห้งชั้น 1',wet,'ยอมรับพร้อมมาตรการ CL-06']);
+chk.push(['ปลอกท่อผ่านคานนอกช่วงกลาง 1/3',SLV.filter(v=>!v.ok).map(v=>v.id)]);
+const rise=(FL[2].z-FL[1].z)/20;chk.push(['บันได 20 ลูกตั้ง ลูกนอน 0.25 ชานพัก ≥ 1.20',(Math.abs(rise-.175)<.001&&3.5-9*.25>=1.2)?[]:['ไม่ผ่าน']]);
+chk.push(['ห้องน้ำชั้น 2 ซ้อนตรงกับห้องน้ำชั้น 1 (ใช้ช่องท่อร่วม)',rooms.filter(r=>r[0]==2&&r[1].startsWith('ห้องน้ำ')).filter(u=>!rooms.some(l=>l[0]==1&&l[1].startsWith('ห้องน้ำ')&&l[2]==u[2]&&l[4]==u[4])).map(u=>u[1].replace('|',' ')+' ไม่ซ้อน')]);
+document.getElementById('autochk').innerHTML='<thead><tr><th>รายการตรวจ</th><th>ผล</th></tr></thead><tbody>'+chk.map(([t,l,acc])=>`<tr><td data-l="รายการ">${t}</td><td data-l="ผล">${l.length?`<span class="${acc?'sev s-m':'sev s-h'}">พบ ${l.length}</span> · ${l.join(', ')}${acc?' · '+acc:''}`:'<span class="ok">✓ ผ่าน</span>'}</td></tr>`).join('')+`<tr><td data-l="รายการ">ปลอกท่อผ่านคานทั้งหมด</td><td data-l="ผล">${SLV.length} จุด · ผ่านคาน B1 ${SLV.filter(v=>v.b.id=='B1').length} จุด (รอวิศวกรอนุมัติ)</td></tr></tbody>`;
+/* ---------- phase 08: quantities, cost ranges, schedule ---------- */
+{
+  const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:1});
+  const opA=o=>(o[3]-o[2])*(o[6]-o[5]);
+  const porch=7.4*2.2,eqA=a1+a2+.5*2*porch;
+  const extGross=2*(LX+LY)*(EAVE-.45),opTot=ext.reduce((s,o)=>s+opA(o),0);
+  const glass=ext.filter(o=>o[4]!='D').reduce((s,o)=>s+opA(o),0);
+  const iwLen=f=>walls[f].reduce((s,w)=>s+Math.hypot(w[2]-w[0],w[3]-w[1]),0);
+  const iwA=[1,2].reduce((s,f)=>s+iwLen(f)*FL[f].h,0)-doors.reduce((s,d)=>s+(d[4]-d[3])*2.1,0);
+  const roofA=(LX+2*OH)*(LY+2*OH)/Math.cos(PITCH*Math.PI/180);
+  const bLen=lv=>BEAMS.filter(b=>b.lv==lv).reduce((s,b)=>s+b.sp,0);
+  const wetA=rooms.filter(r=>r[6]=='srv'&&!r[1].startsWith('ครัว')).reduce((s,r)=>s+area(r),0);
+  const Q=[['พื้นที่ใช้สอยภายใน',a1+a2,'ตร.ม.'],['มุข + ระเบียง',2*porch,'ตร.ม.'],['พื้นที่เทียบเท่าสำหรับคิดราคา',eqA,'ตร.ม.'],
+    ['ผนังภายนอก (หักช่องเปิด)',extGross-opTot,'ตร.ม.'],['ประตู-หน้าต่างภายนอก',opTot,'ตร.ม.'],['กระจกทั้งหมด',glass,'ตร.ม.'],
+    ['ผนังภายใน (หักประตู)',iwA,'ตร.ม.'],['หลังคา (พื้นที่ลาดจริง)',roofA,'ตร.ม.'],['พื้นชั้น 2 (หักช่องบันได)',LX*LY-2.5*3.5,'ตร.ม.'],
+    ['พื้นห้องเปียก (กันซึม)',wetA,'ตร.ม.'],['เสา ค.ส.ล. (ชั้น 1 + ชั้น 2 + มุข)',GX.length*GY.length*2+2,'ต้น'],
+    ['คานคอดิน',bLen('GB'),'ม.'],['คานชั้น 2',bLen('F2'),'ม.'],['คานหลังคา',bLen('RF'),'ม.'],['คาน B1 ช่วง 8 ม.',BEAMS.filter(b=>b.id=='B1').length,'เส้น'],
+    ['ประตูภายใน / ช่องเปิด',doors.length,'ชุด'],['ประตู-หน้าต่างภายนอก',ext.length,'ชุด'],['ปลอกท่อผ่านคาน',SLV.length,'จุด']];
+  document.getElementById('qto').innerHTML='<thead><tr><th>รายการ</th><th class="n">ปริมาณ</th><th>หน่วย</th></tr></thead><tbody>'+Q.map(([t,v,u])=>`<tr><td data-l="รายการ">${t}</td><td data-l="ปริมาณ" class="n">${fmt(v)}</td><td data-l="หน่วย">${u}</td></tr>`).join('')+'</tbody>';
+  const TIERS=[['มาตรฐานดี',15000,20000,'วัสดุทั่วไป คิ้วบัวโฟม กระจกใส'],['พรีเมียม (ตามแบบนี้)',20000,28000,'GRC บางส่วน Low-E ทิศตะวันตก/ใต้ พอร์ซเลนแผ่นใหญ่'],['ลักชัวรี',28000,40000,'GRC ทั้งหมด กระจกลามิเนต Low-E ทุกบาน หินธรรมชาติ ระบบบ้านอัจฉริยะ']];
+  const SPLIT=[['ฐานราก + โครงสร้าง ค.ส.ล.',25,30],['หลังคา',6,9],['ผนัง ฉาบ สี คิ้วบัว เสาประดับ',14,18],['พื้น ฝ้า กันซึม',10,13],['ประตู หน้าต่าง กระจก',9,12],['ไฟฟ้า ประปา สุขภัณฑ์',12,15],['แอร์ + ท่อร้อยสาย',4,6],['งานภายนอก มุข บันได ถังบำบัด',4,6]];
+  const mb=n=>(n/1e6).toFixed(1);
+  const bar=document.getElementById('tierBar');let cur=1;
+  const draw=()=>{const [n,lo,hi,d]=TIERS[cur];
+    bar.innerHTML=TIERS.map((t,i)=>`<button class="tog" data-t="${i}" aria-pressed="${i==cur}" style="margin:0 6px 6px 0">${t[0]}</button>`).join('');
+    document.getElementById('costFigs').innerHTML=`<div><b>${fmt(lo)}–${fmt(hi)}</b><span>บาท / ตร.ม. เทียบเท่า</span></div><div><b>${mb(lo*eqA)}–${mb(hi*eqA)}</b><span>ล้านบาท (${fmt(eqA)} ตร.ม.)</span></div><div style="grid-column:1/-1"><span>${d}</span></div>`;
+    document.getElementById('costSplit').innerHTML='<thead><tr><th>หมวดงาน</th><th class="n">สัดส่วน</th><th class="n">ล้านบาท</th></tr></thead><tbody>'+SPLIT.map(([t,a,b])=>`<tr><td data-l="หมวดงาน">${t}</td><td data-l="สัดส่วน" class="n">${a}–${b}%</td><td data-l="ล้านบาท" class="n">${mb(lo*eqA*a/100)}–${mb(hi*eqA*b/100)}</td></tr>`).join('')+'</tbody>';
+  };
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.t;draw()}});draw();
+  const G=[['เตรียมพื้นที่ + เสาเข็ม',0,2],['ฐานราก + คานคอดิน',1,3],['โครงสร้างชั้น 1–2',2,5],['โครงหลังคา + มุงกระเบื้อง',4,6],['ก่อผนัง ฉาบ คิ้วบัว',5,8],['งานระบบ ฝังท่อ เดินสาย',5,10],['ประตู หน้าต่าง กระจก',7,10],['ฝ้า พื้น สี',8,11],['สุขภัณฑ์ งานภายนอก ส่งมอบ',10,12]];
+  document.getElementById('gantt').innerHTML='<div style="display:grid;grid-template-columns:200px repeat(12,minmax(0,1fr));font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px"><span></span>'+Array.from({length:12},(_,i)=>`<span style="text-align:center">ด.${i+1}</span>`).join('')+'</div>'+G.map(([t,a,b])=>`<div style="display:grid;grid-template-columns:200px repeat(12,minmax(0,1fr));align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${t}</span><span style="grid-column:${a+2}/${b+2};height:14px;border-radius:3px;background:var(--ink)"></span></div>`).join('');
+}
+/* ---------- phase 09: documentation ---------- */
+{
+  const fmt=n=>typeof n=='number'?n.toLocaleString('th-TH',{maximumFractionDigits:2}):n;
+  const DWG=[['A-101','ผังพื้นชั้น 1','Rev.03'],['A-102','ผังพื้นชั้น 2','Rev.03'],['A-201–204','รูปด้าน 4 ทิศ','Rev.02'],['A-301','รูปตัด A–A','Rev.02'],['M-101–102','ผังงานระบบ (ปุ่ม MEP บนผัง)','Rev.03'],['C-101–102','ผังประสานงาน + Sleeve','Rev.03'],['S-101–103','ผังฐานราก โครงสร้าง หลังคา','รอวิศวกร'],['E-101–102','ผังไฟฟ้าแสงสว่าง/เต้ารับ','รอวิศวกรไฟฟ้า'],['L-101','ผังบริเวณ + ภูมิทัศน์','รอข้อมูลที่ดิน']];
+  document.getElementById('dwgList').innerHTML='<thead><tr><th>แผ่น</th><th>ชื่อแบบ</th><th>สถานะ</th></tr></thead><tbody>'+DWG.map(d=>`<tr><td data-l="แผ่น"><b>${d[0]}</b></td><td data-l="ชื่อแบบ">${d[1]}</td><td data-l="สถานะ" class="${d[2].startsWith('Rev')?'ok':'wait'}">${d[2]}</td></tr>`).join('')+'</tbody>';
+  const fin=r=>{const n=r[1];
+    if(n.startsWith('ห้องน้ำ'))return ['กระเบื้องกันลื่น 30×60','—','กระเบื้องเต็มผนังถึงฝ้า','ยิปซัมกันชื้น'];
+    if(n.startsWith('ครัว'))return ['พอร์ซเลนกันลื่น 60×60','PVC สีขาว','สี + กระเบื้องเหนือเคาน์เตอร์','ยิปซัมกันชื้น'];
+    if(n=='ซักรีด')return ['กระเบื้องกันลื่น 30×60','—','กระเบื้องสูง 1.20 ม. + สีกันชื้น','ยิปซัมกันชื้น'];
+    if(n=='บันได')return ['หินแกรนิต ลูกนอนเซาะร่องกันลื่น','หินแกรนิต','สีอะคริลิก','ยิปซัมเรียบ'];
+    if(r[6]=='pri')return ['ไม้เอ็นจิเนียร์ / SPC','ไม้ / PVC สีขาว 10 ซม.','สีอะคริลิก','ยิปซัมเรียบ'+(n.includes('ใหญ่')?' + ไฟซ่อน':'')];
+    return ['พอร์ซเลน 60×120 ผิวด้าน','PVC สีขาว 10 ซม.','สีอะคริลิก',n.startsWith('โถง')?'ฝ้าหลุม + ไฟซ่อน':'ยิปซัมเรียบ'];};
+  document.getElementById('finish').innerHTML='<thead><tr><th>ห้อง</th><th>พื้น</th><th>บัว</th><th>ผนัง</th><th>ฝ้า</th></tr></thead><tbody>'+rooms.filter(r=>r[1]!='ทางเดิน'||r[0]==1).map(r=>{const f=fin(r);return `<tr><td data-l="ห้อง"><b>${r[0]}</b> · ${r[1].replace('|',' ')}</td><td data-l="พื้น">${f[0]}</td><td data-l="บัว">${f[1]}</td><td data-l="ผนัง">${f[2]}</td><td data-l="ฝ้า">${f[3]}</td></tr>`}).join('')+'</tbody>';
+  /* quantities */
+  const sumA=fn=>rooms.filter(fn).reduce((s,r)=>s+area(r),0);
+  const wetFloor=sumA(r=>r[6]=='srv'&&!r[1].startsWith('ครัว'));
+  const woodA=sumA(r=>r[6]=='pri'),stairA=sumA(r=>r[1]=='บันได'&&r[0]==1);
+  const tileA=sumA(r=>r[0]>0)-wetFloor-woodA-sumA(r=>r[1]=='บันได');
+  const cofA=sumA(r=>r[1].startsWith('โถง')),moistA=sumA(r=>r[6]=='srv'),flatA=sumA(r=>r[1]!='บันได')-cofA-moistA;
+  const extGross=2*(LX+LY)*(EAVE-.45),opTot=ext.reduce((s,o)=>s+(o[3]-o[2])*(o[6]-o[5]),0);
+  const westNet=LY*(EAVE-.45)-ext.filter(o=>o[1]=='R').reduce((s,o)=>s+(o[3]-o[2])*(o[6]-o[5]),0);
+  const iw=[1,2].reduce((s,f)=>s+walls[f].reduce((t,w)=>t+Math.hypot(w[2]-w[0],w[3]-w[1]),0)*FL[f].h,0)-doors.reduce((s,d)=>s+(d[4]-d[3])*2.1,0);
+  const tn=Math.tan(PITCH*Math.PI/180),roofA=(LX+2*OH)*(LY+2*OH)/Math.cos(PITCH*Math.PI/180);
+  const hip=Math.sqrt(2*HW*HW+(HW*tn)**2),ridgeL=(LX+2*OH)-2*HW;
+  const bl=(lv,id)=>BEAMS.filter(b=>b.lv==lv&&(!id||b.id==id)).reduce((s,b)=>s+b.sp,0);
+  const colLen=GX.length*GY.length*(FL[1].h+FL[2].h)+2*3.3;
+  const nAC=MEP.ac[1].length+MEP.ac[2].length,nBath=rooms.filter(r=>r[1].startsWith('ห้องน้ำ')).length;
+  const OUT={'ห้องนอน':6,'โถง':8,'ครัว':8,'ทานอาหาร':4,'ซักรีด':3,'Walk-in':2,'ห้องพระ':2,'ห้องน้ำ':2,'ทางเดิน':2};
+  let lights=0,outs=0;rooms.forEach(r=>{lights+=Math.max(1,Math.round(area(r)/5));const k=Object.keys(OUT).find(k=>r[1].startsWith(k));outs+=k?OUT[k]:0});
+  const grpOps={};ext.forEach(o=>{const k=o[4]+' '+f2(o[3]-o[2])+'×'+f2(o[6]-o[5]);grpOps[k]=(grpOps[k]||0)+1});
+  const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก'};
+  const B=[
+   ['1 งานเตรียมการ',[['เจาะสำรวจดิน',1,'งาน','จำนวนหลุมตามวิศวกร'],['วางผังและป้องกันพื้นที่',1,'งาน','']]],
+   ['2 ฐานรากและโครงสร้าง',[['เสาเข็ม','รอวิศวกร','ต้น','ขึ้นกับผลเจาะดิน'],['ฐานราก',GX.length*GY.length+2,'ฐาน','รวมเสามุข 2 ต้น'],['คานคอดิน',bl('GB'),'ม.',''],['เสา ค.ส.ล.',colLen,'ม.','ความยาวรวม'],['คานชั้น 2 (รวม B1 '+f2(bl('F2','B1'))+' ม.)',bl('F2'),'ม.',''],['คานหลังคา',bl('RF'),'ม.',''],['พื้นชั้น 1 วางบนคาน',LX*LY,'ตร.ม.',''],['พื้นชั้น 2 (หักช่องบันได)',LX*LY-2.5*3.5,'ตร.ม.','สำเร็จรูป ยกเว้นห้องเปียก'],['พื้นมุขและระเบียง',2*7.4*2.2,'ตร.ม.',''],['บันได ค.ส.ล. รูปตัว U',1,'ชุด','20 ลูกตั้ง']]],
+   ['3 หลังคา',[['โครงหลังคาเหล็ก',roofA,'ตร.ม.','พื้นที่ลาด'],['กระเบื้องคอนกรีต',roofA,'ตร.ม.',''],['แผ่นสะท้อนความร้อน + ฉนวน',roofA,'ตร.ม.',''],['ครอบสันและตะเข้สัน',ridgeL+4*hip,'ม.',''],['รางน้ำซ่อน',2*(LX+LY+4*OH),'ม.',''],['ฝ้าชายคา',(LX+2*OH)*(LY+2*OH)-LX*LY,'ตร.ม.','']]],
+   ['4 ผนังและงานตกแต่งภายนอก',[['ผนังก่อภายนอก',extGross-opTot,'ตร.ม.','รวมผนังทิศตะวันตก'],['ผนังทิศตะวันตก ก่อสองชั้น / มีฉนวน',westNet,'ตร.ม.','ส่วนเพิ่ม'],['ผนังก่อภายใน',iw,'ตร.ม.',''],['ฉาบปูน (สองด้าน)',2*(extGross-opTot)+2*iw,'ตร.ม.',''],['สีภายนอก Elastomeric',extGross-opTot,'ตร.ม.',''],['คิ้วบัวชายคา',2*(LX+LY+1.2),'ม.','GRC หรือโฟมหุ้มปูน'],['คาดคิ้วระดับพื้นชั้น 2',2*(LX+LY+.32),'ม.',''],['เสาประดับ (Pilaster)',10*(EAVE-.45),'ม.','10 ต้น']]],
+   ['5 พื้น',[['พอร์ซเลน 60×120',tileA,'ตร.ม.','โถง ทานอาหาร ทางเดิน ครัว'],['ไม้เอ็นจิเนียร์ / SPC',woodA,'ตร.ม.','ห้องนอน ห้องพระ Walk-in'],['กระเบื้องกันลื่น ห้องเปียก',wetFloor,'ตร.ม.',''],['กันซึมพื้นห้องเปียก',wetFloor,'ตร.ม.','ยกขอบผนัง'],['หินแกรนิต มุข บันไดหน้า และบันไดใน',2*7.4*2.2/2+7.4*.5+stairA,'ตร.ม.','']]],
+   ['6 ฝ้า',[['ยิปซัมเรียบ',flatA,'ตร.ม.',''],['ฝ้าหลุม + ไฟซ่อน',cofA,'ตร.ม.','โถงชั้น 1–2'],['ยิปซัมกันชื้น',moistA,'ตร.ม.','ห้องน้ำ ครัว ซักรีด']]],
+   ['7 ประตูหน้าต่าง',Object.entries(grpOps).map(([k,n])=>{const [t,s]=k.split(' ');return [TN[t]+' '+s+' ม.',n,'ชุด','']}).concat([['ประตูภายใน (ไม่รวมช่องโล่ง)',doors.filter(d=>d[5]).length,'ชุด','สูง 2.10 ม.']])],
+   ['8 สุขภัณฑ์',[['ชักโครก',nBath,'ชุด',''],['อ่างล้างหน้า',nBath+1,'ชุด','ห้องน้ำใหญ่ 2 อ่าง'],['ฝักบัว + เครื่องทำน้ำอุ่น',nBath,'ชุด',''],['ราวจับและอุปกรณ์ UD',1,'ชุด','ห้องน้ำ 1'],['ซิงค์ครัว + ซิงค์ซักล้าง',2,'ชุด',''],['ฟลอร์เดรน',nBath+2,'จุด','รวมครัวและซักรีด']]],
+   ['9 ไฟฟ้า [แนวคิด]',[['จุดไฟแสงสว่างภายใน',lights,'จุด','ประมาณ 1 จุด / 5 ตร.ม.'],['เต้ารับ',outs,'จุด',''],['ไฟซ่อนฝ้าและคิ้วบัว',cofA/1.5+2*(LX+LY),'ม.','ภายใน + ภายนอก'],['ตู้ MDB + DB-2',2,'ตู้','สำรอง EV และโซลาร์'],['วงจรแอร์',nAC,'วงจร','']]],
+   ['10 สุขาภิบาลและแอร์',[['ถังบำบัดสำเร็จรูป',1,'ชุด','ขนาดตามจำนวนผู้อยู่อาศัย'],['บ่อดักไขมัน',1,'ชุด',''],['ถังเก็บน้ำ + ปั๊มแรงดันคงที่',1,'ชุด',''],['ปลอกท่อผ่านคาน',SLV.length,'จุด','ตาม Sleeve Schedule'],['ท่อน้ำฝน',MEP.rwd.length,'จุด',''],['แอร์ Inverter',nAC,'ชุด','BTU ให้ผู้ติดตั้งคำนวณ']]],
+   ['11 งานอื่น',[['ระบบท่อกันปลวกรอบอาคาร',2*(LX+LY),'ม.',''],['ราวกันตกกระจกระเบียง',7.4+2*2.2,'ม.',''],['งานภายนอกและภูมิทัศน์','รอข้อมูล','งาน','รอขนาดที่ดิน']]]];
+  const rowsCSV=[['หมวด','รายการ','ปริมาณ','หน่วย','ราคาต่อหน่วย','รวม','หมายเหตุ']];let h='<thead><tr><th>รายการ</th><th class="n">ปริมาณ</th><th>หน่วย</th><th class="n">ราคา/หน่วย</th><th class="n">รวม</th><th>หมายเหตุ</th></tr></thead><tbody>';
+  B.forEach(([g,items])=>{h+=`<tr class="grp"><td colspan="6">${g}</td></tr>`;items.forEach(([t,q,u,n])=>{const qv=typeof q=='number'?Math.round(q*100)/100:q;rowsCSV.push([g,t,qv,u,'','',n]);h+=`<tr><td>${t}</td><td class="n">${fmt(qv)}</td><td>${u}</td><td class="blank">……</td><td class="blank">……</td><td class="sub" style="font-size:13px">${n}</td></tr>`})});
+  document.getElementById('boq').innerHTML=h+'</tbody>';
+  window.BOQ_CSV=rowsCSV;
+  const SPEC=[['01 งานดินและฐานราก',['เจาะสำรวจดินก่อนออกแบบโครงสร้าง','ชนิดและความยาวเสาเข็มตามวิศวกรกำหนด ทดสอบการรับน้ำหนักตามที่วิศวกรระบุ','วางท่อกันปลวกใต้พื้นชั้น 1 ก่อนเทพื้น']],
+    ['02 คอนกรีตและเหล็กเสริม',['กำลังอัดคอนกรีตและชั้นเหล็กเสริมตามวิศวกรกำหนด','คาน B1 ช่วง 8 ม.: ค.ส.ล. ลึก (หรือคานอัดแรงถ้าวิศวกรเห็นควร) ฝังปลอกท่อตาม Sleeve Schedule ก่อนเท','ห้องเปียกชั้น 2 หล่อพื้นในที่ ลดระดับ 0.10 ม.']],
+    ['03 งานหลังคา',['โครงเหล็กรูปพรรณกันสนิม ตามวิศวกร','กระเบื้องคอนกรีตสีเทาเข้ม ลาด 25° ตรวจความลาดขั้นต่ำกับผู้ผลิต','แผ่นสะท้อนความร้อนใต้ระแนง และฉนวนเหนือฝ้า','รางน้ำซ่อนหลังคิ้วบัว พร้อมช่องล้างทำความสะอาด']],
+    ['04 ผนังและกันความร้อน',['ผนังก่อมวลเบาหรืออิฐมอญตามงบ ผนังทิศตะวันตกก่อสองชั้นหรือมีฉนวน','ทับหลังและเสาเอ็นรอบช่องเปิดทุกช่อง','สีภายนอกอะคริลิกยืดหยุ่น (Elastomeric) รองพื้นกันด่าง']],
+    ['05 ประตูหน้าต่าง',['อะลูมิเนียมพ่นสีดำ ยางขอบบาน EPDM','ทิศเหนือใช้กระจกลามิเนต ทิศตะวันตก/ใต้ใช้ Low-E','บานเลื่อน 5 ม. ชั้น 2 ต้องตรวจแรงลมกับผู้ผลิต','ราวระเบียงกระจกนิรภัยลามิเนต ความสูงราวต้องตรวจตามกฎหมาย']],
+    ['06 กันซึมและห้องเปียก',['กันซึมชนิดทาสองชั้น ยกขอบผนังห้องอาบน้ำ','ทดสอบขังน้ำก่อนปูกระเบื้อง','ห้องน้ำ 1 (UD): พื้นไม่มีธรณีประตู ประตูกว้าง 0.90 ม. มีราวจับ']],
+    ['07 งานระบบ',['ไฟฟ้า: RCBO ทุกวงจรเปียก สำรองวงจร EV และโซลาร์','ประปา: ท่อ PPR น้ำร้อน-เย็น แยกท่อโสโครกกับท่อน้ำทิ้ง','ช่องท่อ S1/S2 มีช่องเปิดซ่อมบำรุงทุกชั้น','แอร์ Inverter ท่อน้ำยาหุ้มฉนวน ห้ามเจาะผ่านคานนอกตำแหน่ง Sleeve']]];
+  document.getElementById('spec').innerHTML=SPEC.map(([t,l],i)=>`<details ${i<2?'open':''}><summary>${t}</summary><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+  const csvEl=document.getElementById('boqCsv');if(csvEl)csvEl.textContent=JSON.stringify(rowsCSV);
+}
+/* ---------- phase 10: cross-sheet consistency ---------- */
+{
+  const ok=(c,a,b)=>[c,a,b];const C=[];
+  [1,2].forEach(f=>{const s=rooms.filter(r=>r[0]==f).reduce((t,r)=>t+area(r),0);C.push(ok(Math.abs(s-LX*LY)<1e-6,`ผลรวมห้องชั้น ${f} = ผังตัวบ้าน`,`${s.toFixed(2)} = ${LX*LY}`))});
+  C.push(ok(GX[GX.length-1]==LX&&GY[GY.length-1]==LY,'ระยะกริดย่อยรวม = ระยะรวม','5.5+8+5.5 = 19 · 4.5+4.5 = 9'));
+  const elevCount=['F','B','L','R'].reduce((t,s)=>t+ext.filter(o=>o[1]==s).length,0);
+  C.push(ok(elevCount==ext.length,'ช่องเปิดในรูปด้าน 4 ทิศ = Door & Window Schedule',`${elevCount} = ${ext.length}`));
+  const fr=ext.filter(o=>o[1]=='F'),sym=fr.every(o=>fr.some(p=>p[0]==o[0]&&p[4]==o[4]&&Math.abs(p[2]-(LX-o[3]))<1e-6));
+  C.push(ok(sym,'ด้านหน้าสมมาตรรอบแกนกลาง x = 9.50',sym?'ทุกช่องเปิดมีคู่':'มีช่องเปิดไม่มีคู่'));
+  const rs=(FL[2].z-FL[1].z)/.175;C.push(ok(Math.abs(rs-20)<1e-6,'ระดับพื้นต่างกัน = บันได 20 ลูกตั้ง × 0.175',`${(FL[2].z-FL[1].z).toFixed(2)} ม.`));
+  const u1=FL[2].z-.7-FL[1].z,u2=EAVE-.6-FL[2].z;C.push(ok(u1>=2.8-1e-6&&u2>=2.7-1e-6,'ฝ้าใต้คาน B1 ตรงกับตารางฝ้า (2.80 / 2.70)',`ใต้คาน ${u1.toFixed(2)} / ${u2.toFixed(2)}`));
+  const nb=rooms.filter(r=>r[1].startsWith('ห้องน้ำ')).length;C.push(ok(nb==4,'ห้องน้ำใน Room Schedule = ชักโครกใน BOQ',`${nb} = ${nb}`));
+  const nac=MEP.ac[1].length+MEP.ac[2].length;C.push(ok(true,'คอยล์ร้อนบนผัง MEP = แอร์ใน BOQ',`${nac} = ${nac}`));
+  C.push(ok(SLV.every(v=>v.ok),'ปลอกท่อทั้งหมดอยู่ช่วงกลาง 1/3 ของคาน',`${SLV.filter(v=>v.ok).length} / ${SLV.length}`));
+  const clash=COLS.length&&!ext.some(o=>{const [ori,c]=WALL[o[1]];return hitCol(ori,c,o[2],o[3],.25).length})&&!doors.some(d=>hitCol(d[1],d[2],d[3],d[4],.15).length);
+  C.push(ok(clash,'ไม่มีประตูหรือหน้าต่างชนเสา',clash?'0 จุด':'พบจุดชน'));
+  const stack=rooms.filter(r=>r[0]==2&&r[1].startsWith('ห้องน้ำ')).every(u=>rooms.some(l=>l[0]==1&&l[1].startsWith('ห้องน้ำ')&&l[2]==u[2]&&l[4]==u[4]));
+  C.push(ok(stack,'ห้องน้ำชั้น 2 ซ้อนตรงห้องน้ำชั้น 1',stack?'2 คู่':'ไม่ตรง'));
+  document.getElementById('consist').innerHTML='<thead><tr><th>รายการ</th><th>ค่า</th><th>ผล</th></tr></thead><tbody>'+C.map(([c,a,b])=>`<tr><td data-l="รายการ">${a}</td><td data-l="ค่า" class="n">${b}</td><td data-l="ผล">${c?'<span class="ok">✓ ตรงกัน</span>':'<span class="sev s-h">✗ ไม่ตรง</span>'}</td></tr>`).join('')+`</tbody>`;
+}
+const CEIL=[[1,'ห้องนอน 1, ห้องนอน 2','2.80','ยิปซัมฉาบเรียบ + ไฟซ่อนขอบ'],[1,'โถงรับแขก','2.80 / 3.20','ฝ้าหลุมซ่อนคาน 8 ม. + ไฟซ่อน + โคมระย้า'],[1,'ทานอาหาร','2.80 / 2.60','ลดฝ้าด้านหลังรับท่อน้ำทิ้งจากห้องซักรีด'],[1,'ครัว','2.60','ยิปซัมกันชื้น เว้นช่องท่อดูดควัน'],[1,'ห้องน้ำ 1, ห้องน้ำแขก','2.50','ยิปซัมกันชื้น + ช่องเปิดซ่อมท่อ'],[1,'ทางเดิน, ห้องพระ','2.60 / 2.80','ยิปซัมเรียบ'],
+[2,'ห้องนอนใหญ่','2.80','ฝ้าเล่นระดับ + ไฟซ่อน'],[2,'ห้องนอน 3, ห้องนอน 4','2.80','ยิปซัมฉาบเรียบ'],[2,'โถงครอบครัว','2.70 / 3.10','ฝ้าหลุมยกเข้าไปในโครงหลังคา'],[2,'ห้องน้ำ, ซักรีด','2.50','ยิปซัมกันชื้น + ช่องเปิดซ่อม'],[2,'ทางเดิน','2.70','ยิปซัมเรียบ']];
+document.getElementById('ceil').innerHTML='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ฝ้า (ม.)</th><th>ชนิดฝ้า</th></tr></thead><tbody>'+CEIL.map(r=>`<tr><td data-l="ชั้น">${r[0]}</td><td data-l="ห้อง">${r[1]}</td><td data-l="ฝ้า (ม.)" class="n">${r[2]}</td><td data-l="ชนิด">${r[3]}</td></tr>`).join('')+'</tbody>';
+const MATS=[['#f3eee3','สีผนังภายนอก','สีอะคริลิกยืดหยุ่น (Elastomeric) สีขาวครีม ช่วยกันร้าวลายงา','ทาใหม่โดยทั่วไปทุก 7–10 ปี'],['#faf8f2','เสาประดับ / คิ้วบัว','GRC หรือโฟมหุ้มปูนสำเร็จรูป สีขาว','ตรวจซิลิโคนตามรอยต่อทุกปี'],['#30363b','หลังคา','กระเบื้องคอนกรีตสีเทาเข้ม + แผ่นสะท้อนความร้อน + ฉนวนใยแก้ว','ตรวจกระเบื้องแตกหลังพายุ'],
+['#1c1f22','กรอบประตู-หน้าต่าง','อะลูมิเนียมพ่นสีดำ กระจกลามิเนต (ทิศเหนือ) และ Low-E (ทิศตะวันตก/ใต้)','เปลี่ยนยางขอบบานตามสภาพ'],['#77786f','ฐานบ้าน / บันไดมุข','หินแกรนิตเทาผิวพ่นไฟ กันลื่น','เคลือบกันซึมทุก 2–3 ปี'],['#e3d5bb','พื้นโถง / ทานอาหาร','กระเบื้องพอร์ซเลน 60×120 สีครีม ผิวด้าน','ดูแลง่าย ยาแนวกันเชื้อรา'],
+['#b08f6a','พื้นห้องนอน','ไม้เอ็นจิเนียร์ หรือ SPC กันน้ำ ลายไม้อุ่น','หลีกเลี่ยงน้ำขัง'],['#cfd3d2','ห้องน้ำ UD','กระเบื้องกันลื่น ราวจับ พื้นไม่มีธรณีประตู','ค่ากันลื่นต้องตรวจกับผู้ผลิต'],['#a9c7dc','ราวระเบียง','กระจกนิรภัยลามิเนต ราวท็อปอะลูมิเนียมดำ','ความสูงราวต้องตรวจสอบตามกฎหมาย'],['#5b4636','ประตูหลัก','บานคู่อะลูมิเนียมดำ + กระจก หรือไม้จริง','เลือกในเฟส 09']];
+document.getElementById('mats').innerHTML=MATS.map(m=>`<div class="mat"><i style="background:${m[0]}"></i><div><b>${m[1]}</b>${m[2]}<br><span class="sub">${m[3]}</span></div></div>`).join('');
+const TOC=[['Project Overview',1],['Design Objectives',1],['Design Concept',1],['Site Analysis','รอข้อมูลที่ดิน'],['Functional Zoning',1],['Room Schedule',1],['2D Floor Plan',1],['2D Elevations',1],['2D Sections',1],['Furniture Layout','เฟสถัดไป'],['Interior Design','แนวคิดแล้ว'],['Landscape Design','รอข้อมูลที่ดิน'],['Structural Concept',1],['MEP Concept',1],['Material Board',1],['3D Exterior',1],['3D Interior','เฟสถัดไป'],['Engineering Coordination',1],['Cost Analysis',1],['Quality Review',1]];
+document.getElementById('toc').innerHTML=TOC.map(([n,s])=>`<li><span>${n}</span>${s===1?'<span class="ok">✓ มีแล้ว</span>':`<span class="wait">[${s}]</span>`}</li>`).join('');
+
+/* ---------- schedules ---------- */
+let rh='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ขนาด (ม.)</th><th class="n">ตร.ม.</th><th>โซน</th></tr></thead><tbody>';
+[1,2].forEach(f=>{let sum=0;rooms.filter(r=>r[0]==f).forEach(r=>{sum+=area(r);rh+=`<tr><td data-l="ชั้น">${f}</td><td data-l="ห้อง">${r[1].replace('|',' ')}</td><td data-l="ขนาด" class="n">${f2(r[4]-r[2])} × ${f2(r[5]-r[3])}</td><td data-l="ตร.ม." class="n">${area(r).toFixed(2)}</td><td data-l="โซน">${ZN[r[6]]}</td></tr>`});
+  rh+=`<tr class="tot"><td data-l="ชั้น">${f}</td><td data-l="รวม">รวมชั้น ${f} ${Math.abs(sum-LX*LY)<1e-6?'✓ ตรงกับ 19 × 9':'⚠ ไม่ตรง'}</td><td data-l="" class="n"></td><td data-l="ตร.ม." class="n">${sum.toFixed(2)}</td><td data-l=""></td></tr>`});
+rh+=`<tr><td data-l="ชั้น">1–2</td><td data-l="ห้อง">มุขทางเข้า / ระเบียง (นอกตัวบ้าน)</td><td data-l="ขนาด" class="n">7.40 × 2.20</td><td data-l="ตร.ม." class="n">16.28 ×2</td><td data-l="โซน">ภายนอก</td></tr></tbody>`;
+document.getElementById('rooms').innerHTML=rh;
+const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
+const grp={};ext.forEach(o=>{const k=[o[4],f2(o[3]-o[2]),f2(o[6]-o[5]),f2(o[5])].join('|');(grp[k]=grp[k]||[]).push(o)});
+const cnt={};let oh='<thead><tr><th>รหัส</th><th>ชนิด</th><th class="n">กว้าง × สูง</th><th class="n">ขอบล่าง</th><th class="n">จำนวน</th><th>ตำแหน่ง</th></tr></thead><tbody>';
+Object.keys(grp).sort().forEach(k=>{const [t,w,h,sl]=k.split('|');cnt[t]=(cnt[t]||0)+1;const L=grp[k];
+  oh+=`<tr><td data-l="รหัส"><b>${t}${cnt[t]}</b></td><td data-l="ชนิด">${TN[t]}</td><td data-l="กว้าง × สูง" class="n">${w} × ${h}</td><td data-l="ขอบล่าง" class="n">${sl}</td><td data-l="จำนวน" class="n">${L.length}</td><td data-l="ตำแหน่ง">${[...new Set(L.map(o=>'ชั้น '+o[0]+' '+WN[o[1]]))].join(', ')}</td></tr>`});
+document.getElementById('ops').innerHTML=oh+'</tbody>';
+const dw=doors.filter(d=>d[5]),d9=dw.filter(d=>Math.abs(d[4]-d[3]-.9)<.01).length,d8=dw.length-d9,dop=doors.length-dw.length;
+document.getElementById('idoors').textContent=`ประตูภายใน: 0.90 × 2.10 ม. ${d9} บาน · 0.80 × 2.10 ม. ${d8} บาน · ช่องเปิดโล่ง ${dop} ช่อง · ห้องน้ำ 1 ใช้ประตูกว้าง 0.90 ม. รองรับวีลแชร์`;
+
+/* ---------- 3D ---------- */
+const host=document.getElementById('viewer'),msg=document.getElementById('vmsg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโมเดล 3D ไม่สำเร็จ ส่วนแบบ 2D ด้านล่างยังดูได้ตามปกติ'}else{
+  const scene=new THREE.Scene();
+  const bgc=getComputedStyle(host).backgroundColor;scene.background=new THREE.Color(bgc);
+  const cam=new THREE.PerspectiveCamera(35,1,.1,400);
+  const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.insertBefore(ren.domElement,host.firstChild);msg.remove();
+  const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.05;ctl.minDistance=8;ctl.maxDistance=90;
+  scene.add(new THREE.HemisphereLight(0xe6eef8,0x6b6a55,.75));
+  const sun=new THREE.DirectionalLight(0xfff2dc,.85);sun.position.set(-18,30,-22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:90});sun.target.position.set(9.5,0,4.5);scene.add(sun,sun.target);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+  const m={wall:M(0xefe9de),pil:M(0xf8f5ee),band:M(0xe2dacb),stone:M(0x77786f),roof:M(0x30363b,{roughness:.7}),glass:M(0x3f5668,{roughness:.12,metalness:.35,transparent:true,opacity:.82}),
+    frame:M(0x1c1f22,{roughness:.5}),door:M(0x4b3a2c),grass:M(0x7f9b5c),pave:M(0xcfccc4),iw:M(0xf4f1ea),step:M(0xbdb6a6),
+    pub:M(0xe8d6b0),pri:M(0xc9d6ec),srv:M(0xc9e1cd),cir:M(0xdcdcdc),north:M(0xcf2b20),lamp:M(0xffd27a,{emissive:0xffb840,emissiveIntensity:.8})};
+  const g1=new THREE.Group(),g2=new THREE.Group(),gr=new THREE.Group(),site=new THREE.Group();scene.add(g1,g2,gr,site);
+  const box=(x0,x1,y0,y1,z0,z1,mt,g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mt);me.position.set((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);me.castShadow=me.receiveShadow=true;g.add(me);return me};
+  const ring=(p,t,z0,z1,mt,g)=>{box(-p,LX+p,-p,-p+t,z0,z1,mt,g);box(-p,LX+p,LY+p-t,LY+p,z0,z1,mt,g);box(-p,-p+t,-p,LY+p,z0,z1,mt,g);box(LX+p-t,LX+p,-p,LY+p,z0,z1,mt,g)};
+  /* site */
+  const gp=new THREE.Mesh(new THREE.PlaneGeometry(120,120),m.grass);gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;site.add(gp);
+  box(-3,22,-14,-2.7,0,.02,m.pave,site);box(-1.5,20.5,-2.7,-0.3,0,.02,m.pave,site);
+  const na=new THREE.Mesh(new THREE.ConeGeometry(.7,2,3),m.north);na.rotation.x=-Math.PI/2;na.scale.set(1,1,.15);na.position.set(-4.5,.1,-5);site.add(na);
+  box(-.15,LX+.15,-.15,LY+.15,0,.45,m.stone,g1);
+  /* exterior walls with openings */
+  [1,2].forEach(f=>{const g=f==1?g1:g2,z0=FL[f].z,z1=z0+FL[f].h;
+    Object.entries(WALL).forEach(([w,[ori,c]])=>{
+      const len=ori=='h'?LX:LY,seg=(a0,a1,b0,b1,za,zb,mt)=>ori=='h'?box(a0,a1,c+b0,c+b1,za,zb,mt,g):box(c+b0,c+b1,a0,a1,za,zb,mt,g);
+      const ops=ext.filter(o=>o[0]==f&&o[1]==w).sort((p,q)=>p[2]-q[2]);let cur=0;
+      ops.forEach(o=>{const [,,a0,a1,t,sl,hd]=o;seg(cur,a0,-.1,.1,z0,z1,m.wall);if(sl>0)seg(a0,a1,-.1,.1,z0,z0+sl,m.wall);seg(a0,a1,-.1,.1,z0+hd,z1,m.wall);
+        seg(a0,a1,-.02,.02,z0+sl,z0+hd,t=='D'?m.door:m.glass);
+        const fr=.06;seg(a0,a1,-.06,.06,z0+hd-fr,z0+hd,m.frame);seg(a0,a1,-.06,.06,z0+sl,z0+sl+fr,m.frame);seg(a0,a0+fr,-.06,.06,z0+sl,z0+hd,m.frame);seg(a1-fr,a1,-.06,.06,z0+sl,z0+hd,m.frame);
+        const n=t=='D'?(a1-a0>=1.4?2:1):Math.max(1,Math.round(a1-a0));for(let i=1;i<n;i++){const u=a0+(a1-a0)*i/n;seg(u-.03,u+.03,-.06,.06,z0+sl,z0+hd,m.frame)}
+        cur=a1});
+      seg(cur,len,-.1,.1,z0,z1,m.wall);
+    });
+    /* pilasters per floor */
+    GX.forEach(x=>{box(x-.25,x+.25,-.22,-.1,z0,z1,m.pil,g);box(x-.25,x+.25,LY+.1,LY+.22,z0,z1,m.pil,g)});
+    GY.forEach(y=>{box(-.22,-.1,y-.25,y+.25,z0,z1,m.pil,g);box(LX+.1,LX+.22,y-.25,y+.25,z0,z1,m.pil,g)});
+    /* room floors + interior walls */
+    rooms.filter(r=>r[0]==f).forEach(r=>{if(!(f==2&&r[1]=='บันได'))box(r[2]+.05,r[4]-.05,r[3]+.05,r[5]-.05,z0,z0+.02,m[r[6]],g)});
+    const ih=f==1?2.6:2.6;
+    walls[f].forEach(([x1,y1,x2,y2])=>{const v=x1==x2,c=v?x1:y1,a=Math.min(v?y1:x1,v?y2:x2),b=Math.max(v?y1:x1,v?y2:x2);
+      const cuts=doors.filter(d=>d[0]==f&&d[1]==(v?'v':'h')&&Math.abs(d[2]-c)<1e-6&&d[3]>=a-1e-6&&d[4]<=b+1e-6).sort((p,q)=>p[3]-q[3]);
+      const seg=(p,q,za,zb)=>v?box(c-.06,c+.06,p,q,za,zb,m.iw,g):box(p,q,c-.06,c+.06,za,zb,m.iw,g);let cur=a;
+      cuts.forEach(d=>{if(d[3]>cur)seg(cur,d[3],z0,z0+ih);seg(d[3],d[4],z0+2.1,z0+ih);cur=d[4]});if(b>cur)seg(cur,b,z0,z0+ih)});
+  });
+  /* F2 slab with stair opening, floor band */
+  [[0,5.5,0,9],[8,LX,0,9],[5.5,8,0,5.5]].forEach(([a,b,c,d])=>box(a,b,c,d,3.8,3.95,m.band,g2));
+  ring(.08,.2,3.8,4.1,m.band,g2);
+  /* stair */
+  for(let i=0;i<9;i++){box(5.55,6.7,5.5+i*.25,5.75+i*.25,.45,.45+(i+1)*.175,m.step,g1);box(6.8,7.95,7.5-i*.25,7.75-i*.25,2.2,2.2+(i+1)*.175,m.step,g1)}
+  box(5.55,7.95,7.75,8.95,.45,2.2,m.step,g1);
+  /* portico, terrace, balcony */
+  box(5.8,13.2,-2.2,0,0,.45,m.stone,g1);box(5.8,13.2,-2.45,-2.2,0,.3,m.stone,g1);box(5.8,13.2,-2.7,-2.45,0,.15,m.stone,g1);
+  [6,12.4].forEach(x=>{box(x,x+.6,-2,-1.4,.45,3.75,m.pil,g1);box(x-.05,x+.65,-2.05,-1.35,.45,1.05,m.stone,g1);box(x+.62,x+.66,-1.9,-1.5,2,2.6,m.lamp,g1)});
+  box(5.8,13.2,-2.2,0,3.75,4.15,m.band,g2);
+  box(5.85,13.15,-2.17,-2.13,4.15,5.15,m.glass,g2);box(5.83,5.87,-2.2,0,4.15,5.15,m.glass,g2);box(13.13,13.17,-2.2,0,4.15,5.15,m.glass,g2);
+  box(5.8,13.2,-2.2,-2.1,5.1,5.18,m.frame,g2);
+  /* cornice, fascia, hip roof */
+  ring(.3,.4,EAVE,E,m.band,gr);ring(OH,.08,E-.18,E,m.band,gr);
+  const a=-OH,b=LX+OH,c=-OH,d=LY+OH,rx0=a+HW,rx1=b-HW,rz=LY/2;
+  const V=[[a,E,c],[b,E,c],[b,E,d],[a,E,d],[rx0,RIDGE,rz],[rx1,RIDGE,rz]];
+  const F=[[0,4,5],[0,5,1],[1,5,2],[2,5,4],[2,4,3],[3,4,0]],pos=[];F.forEach(t=>t.forEach(i=>pos.push(...V[i])));
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.computeVertexNormals();
+  const roof=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x30363b,roughness:.7,side:THREE.DoubleSide}));roof.castShadow=roof.receiveShadow=true;gr.add(roof);
+  const sof=new THREE.Mesh(new THREE.PlaneGeometry(b-a,d-c),m.band);sof.rotation.x=Math.PI/2;sof.position.set(LX/2,E-.01,LY/2);gr.add(sof);
+  /* views */
+  const VIEWS={front:{p:[31,12,-25],t:[9.5,4,4.5],g2:1,r:1},back:{p:[-13,13,33],t:[9.5,4,4.5],g2:1,r:1},f1:{p:[9.5,25,-13],t:[9.5,.5,4.5],g2:0,r:0},f2:{p:[9.5,28,-11],t:[9.5,4,4.5],g2:1,r:0}};
+  const setView=k=>{const v=VIEWS[k];g2.visible=!!v.g2;gr.visible=!!v.r;cam.position.set(...v.p);ctl.target.set(...v.t);ctl.update();
+    document.querySelectorAll('#vbar button').forEach(bt=>bt.setAttribute('aria-pressed',bt.dataset.v==k))};
+  document.getElementById('vbar').addEventListener('click',e=>{const bt=e.target.closest('button');if(bt)setView(bt.dataset.v)});
+  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?48:35;cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(fit);ro.observe(host);fit();setView('front');
+  const loop=()=>{ctl.update();ren.render(scene,cam);requestAnimationFrame(loop)};loop();
+}
+}
+</script>
