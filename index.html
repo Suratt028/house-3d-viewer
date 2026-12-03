@@ -45,6 +45,26 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 #prog{flex-basis:100%;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--accent)}
+/* phones: compact controls in a grid so the house keeps most of the screen */
+@media (max-width:640px), (max-height:500px) and (orientation:landscape){
+  #title{padding:7px 10px;left:max(10px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px)}
+  #title h1{font-size:14px}
+  #title p{font-size:11px}
+  #bar{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding:7px;gap:6px}
+  .grp{display:grid;width:100%;gap:5px}
+  .grp>span{display:none}
+  #modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #views{grid-template-columns:repeat(4,minmax(0,1fr))}
+  button{font-size:12px;min-height:40px;padding:0 3px;line-height:1.2;touch-action:manipulation}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #title p{display:none}
+  #bar{flex-wrap:nowrap;align-items:center}
+  #modes{flex:1}
+  #views{flex:3;grid-template-columns:repeat(4,minmax(0,1fr))}
+  button{min-height:34px;font-size:11px}
+  #prog{position:absolute;left:7px;right:7px;top:0}
+}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
 </style>
 
@@ -86,7 +106,8 @@ var stage=document.getElementById('stage');
 if(typeof THREE==='undefined'||!THREE.OrbitControls){msg.textContent='โหลดไลบรารี 3D ไม่สำเร็จ ลองรีเฟรชหน้า';return;}
 var renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){msg.textContent='อุปกรณ์นี้ไม่รองรับ WebGL';return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var isPhone=Math.min(window.screen.width,window.screen.height)<700;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isPhone?1.5:2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -98,7 +119,7 @@ scene.fog=new THREE.Fog(0xaab4c8,70,220);
 var camera=new THREE.PerspectiveCamera(34,1,0.5,500);
 var controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=0.08;
-controls.minDistance=10;controls.maxDistance=90;controls.maxPolarAngle=Math.PI*0.49;
+controls.minDistance=10;controls.maxDistance=160;controls.maxPolarAngle=Math.PI*0.49;
 controls.autoRotateSpeed=0.6;
 
 /* ---------- textures ---------- */
@@ -264,7 +285,7 @@ function sbox(w,h,d,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m
 
 /* ---------- lights ---------- */
 var sun=new THREE.DirectionalLight(0xffffff,1);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+sun.castShadow=true;sun.shadow.mapSize.set(isPhone?1024:2048,isPhone?1024:2048);
 sun.shadow.camera.left=-32;sun.shadow.camera.right=32;sun.shadow.camera.top=32;sun.shadow.camera.bottom=-32;sun.shadow.camera.near=1;sun.shadow.camera.far=120;sun.shadow.bias=-0.0006;
 scene.add(sun);
 var hemi=new THREE.HemisphereLight(0xffffff,0x444444,0.5);scene.add(hemi);
@@ -325,7 +346,10 @@ var VIEWS={
   aerial:{p:[22,28,30],t:[0,2,0]}
 };
 var fly=null;
-function goView(k){stopTour();var v=VIEWS[k];fly={pos:new THREE.Vector3(v.p[0],v.p[1],v.p[2]),tar:new THREE.Vector3(v.t[0],v.t[1],v.t[2])};}
+/* narrow screens: pull the camera back so the whole house fits the width */
+function fit(){return Math.min(2.4,Math.max(1,1.15/camera.aspect));}
+function viewPos(v){var t=new THREE.Vector3(v.t[0],v.t[1],v.t[2]);return new THREE.Vector3(v.p[0],v.p[1],v.p[2]).sub(t).multiplyScalar(fit()).add(t);}
+function goView(k){stopTour();var v=VIEWS[k];fly={pos:viewPos(v),tar:new THREE.Vector3(v.t[0],v.t[1],v.t[2])};}
 camera.position.set(VIEWS.three.p[0],VIEWS.three.p[1],VIEWS.three.p[2]);
 controls.target.set(0,3.6,0);
 controls.addEventListener('start',function(){fly=null;});
@@ -339,11 +363,13 @@ var tourBtn=document.getElementById('tour'),prog=document.getElementById('prog')
 function stopTour(){
   if(!tour)return;
   tour=null;controls.enabled=true;
+  camera.fov=34;camera.updateProjectionMatrix();
   tourBtn.setAttribute('aria-pressed','false');tourBtn.textContent='▶ เดินชมรอบบ้าน';prog.hidden=true;progi.style.width='0';
   controls.target.copy(tmpT);
 }
 function startTour(){
   fly=null;controls.autoRotate=false;controls.enabled=false;
+  camera.fov=camera.aspect<1?62:34;camera.updateProjectionMatrix();
   document.getElementById('spin').setAttribute('aria-pressed','false');
   tour={t0:performance.now(),dur:55000};
   tourBtn.setAttribute('aria-pressed','true');tourBtn.textContent='■ หยุดเดินชม';prog.hidden=false;
@@ -354,7 +380,14 @@ document.getElementById('modes').addEventListener('click',function(e){var b=e.ta
 document.getElementById('views').addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)goView(b.getAttribute('data-view'));});
 document.getElementById('spin').addEventListener('click',function(e){var b=e.currentTarget;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');controls.autoRotate=on;});
 
-function resize(){var w=stage.clientWidth||window.innerWidth,h=stage.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+var lastFit=1;
+function resize(){
+  var w=stage.clientWidth||window.innerWidth,h=stage.clientHeight||window.innerHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  var k=fit();
+  if(k!==lastFit&&!tour){camera.position.sub(controls.target).multiplyScalar(k/lastFit).add(controls.target);fly=null;lastFit=k;}
+  scene.fog.near=70*k;scene.fog.far=220*k;
+}
 if(window.ResizeObserver){new ResizeObserver(resize).observe(stage);}else{window.addEventListener('resize',resize);}
 resize();
 setMode('dusk');
