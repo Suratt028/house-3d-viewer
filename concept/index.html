@@ -38,6 +38,7 @@ p{margin:0 0 10px;max-width:70ch}
 .vbar button{font:600 14px/1 inherit;font-family:inherit;padding:10px 14px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .vbar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vtag{position:absolute;left:12px;top:12px;font-size:13px;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:4px;max-width:calc(100% - 24px)}
+.vfall{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}.vfall svg{flex:1;width:100%;min-height:0}.vfall p{margin:0;padding:10px 14px;font-size:14px;border-top:1px solid var(--line);max-width:none}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 .grid2{display:grid;gap:22px}
 @media(min-width:980px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -797,7 +798,9 @@ document.getElementById('idoors').textContent=`ประตูภายใน: 0
 
 /* ---------- 3D ---------- */
 const host=document.getElementById('viewer'),msg=document.getElementById('vmsg');
-if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโมเดล 3D ไม่สำเร็จ ส่วนแบบ 2D ด้านล่างยังดูได้ตามปกติ'}else{
+const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
+if(!glOK){msg.remove();host.querySelectorAll('.vbar,.vtag').forEach(e=>e.hidden=true);const fb=document.createElement('div');fb.className='vfall';fb.innerHTML=elev('F')+'<p>เบราว์เซอร์นี้ปิด WebGL ไว้ จึงแสดงรูปด้านหน้าแทนโมเดล 3D<br>ถ้าใช้ iPhone ที่เปิดโหมดล็อกดาวน์: ใน Safari แตะปุ่ม AA › การตั้งค่าเว็บไซต์ › ปิดโหมดล็อกดาวน์ แล้วโหลดหน้าใหม่</p>';host.appendChild(fb)}
+else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโมเดล 3D ไม่สำเร็จ ส่วนแบบ 2D ด้านล่างยังดูได้ตามปกติ'}else{
   const scene=new THREE.Scene();
   const bgc=getComputedStyle(host).backgroundColor;scene.background=new THREE.Color(bgc);
   const cam=new THREE.PerspectiveCamera(35,1,.1,400);
