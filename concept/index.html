@@ -119,7 +119,7 @@ td.blank{color:var(--mute);text-align:right}
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.04 (ชั้น 1–2 + ดาดฟ้า ตามที่คุณวาด) · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
+      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.04 (ชั้น 1–2 + ดาดฟ้า + ผนังแก้ว ตามที่คุณวาด) · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
       <h1>บ้านสองชั้น 19 × 9 ม.</h1>
       <p class="sub">สไตล์ New Chinese / Modern Neo-Classical แบ่งด้านหน้า 3 ช่วงสมมาตร 5.5 / 8 / 5.5 ม. ตามรูปตัวอย่าง ผังห้อง รูปด้าน และโมเดล 3D ทุกชิ้นสร้างจากชุดข้อมูลเดียวกัน ระยะจึงตรงกันทุกแผ่น</p>
       <p><a href="https://claude.ai/artifact/VKWFRqCRa85wfEcn71tgFf" style="color:var(--red);font-weight:600">เปิดบอร์ดนำเสนอบน Design canvas (9 แผ่น)</a></p>
@@ -420,10 +420,10 @@ const doors=[[1,'v',5.5,3.4,4.3,1],[1,'v',5.5,4.7,5.45,0],[1,'v',2.5,5,5.9,1],[1
 const ext=[
 [1,'F',.5,5,'GD',0,2.4],[1,'F',6.8,8.4,'G',.3,2.7],[1,'F',8.75,10.25,'D',0,2.7],[1,'F',10.6,12.2,'G',.3,2.7],[1,'F',15.25,17.25,'W',.6,2.7],
 [1,'B',1,2.5,'W',1.1,2.2],[1,'B',4,5,'W',1.6,2.2],[1,'B',6,7.5,'W',2.5,3.3],[1,'B',10.75,12.75,'S',0,2.4],[1,'B',16.75,17.75,'W',1.6,2.2],
-[1,'L',1.5,3,'W',.9,2.4],[1,'R',1.75,2.75,'W',1.2,2.2],[1,'R',7.2,8.2,'W',1.6,2.2],
+[1,'L',1,3.75,'G',.3,2.6,1],[1,'L',6.8,8.4,'G',.3,2.6,1],[1,'R',1.75,2.75,'W',1.2,2.2],[1,'R',7.2,8.2,'W',1.6,2.2],
 [2,'F',1.75,3.75,'W',.6,2.7],[2,'F',7,12,'S',0,2.7],[2,'F',15.25,17.25,'W',.6,2.7],
 [2,'B',.75,1.75,'W',.9,2.2],[2,'B',3.5,4.5,'W',.9,2.2],[2,'B',8.5,9.5,'W',1.6,2.2],[2,'B',11,13,'W',1,2.2],[2,'B',16.75,17.75,'W',1.6,2.2],
-[2,'L',1.5,3,'W',.9,2.4],[2,'R',1.75,2.75,'W',1.2,2.2],[2,'R',7.2,8.2,'W',1.6,2.2]];
+[2,'L',1.5,3,'W',.9,2.4],[2,'L',5.5,8,'G',.3,2.6,1],[2,'R',1.75,2.75,'W',1.2,2.2],[2,'R',7.2,8.2,'W',1.6,2.2]];
 const f2=n=>(+n).toFixed(2);
 const area=r=>(r[4]-r[2])*(r[5]-r[3]);
 
@@ -462,7 +462,7 @@ const WALL={F:['h',0,1],B:['h',LY,-1],L:['v',0,1],R:['v',LX,-1]};
 const MEP={
   shaft:[[4.95,8.45,5.4,8.95,'S1'],[16.4,8.45,16.85,8.95,'S2']],
   ext:[[1,'ST',.6,9.35,3.2,10.35,'ถังบำบัด'],[1,'GT',3.6,9.3,4.8,9.9,'บ่อดักไขมัน'],[1,'WT',16.8,9.3,18.8,10.4,'ถังน้ำ+ปั๊ม']],
-  ac:{1:[[19.45,3.7],[12.9,9.45],[8.6,9.45]],2:[[-.45,3.7],[-.45,6.8],[19.45,3.7],[10.4,9.45]]},
+  ac:{1:[[19.45,3.7],[12.9,9.45],[8.6,9.45]],2:[[-.45,3.7],[-.45,8.45],[19.45,3.7],[10.4,9.45]]},
   rwd:[[0,0],[19,0],[0,9],[19,9],[5.5,9],[13.5,9]],
   db:{1:[.2,5.4,'MDB'],2:[13.75,5.0,'DB-2']},
   hood:[2.7,8.2]};
@@ -533,6 +533,7 @@ function elev(sd){
     const n=isD?(w>=1.4?2:1):Math.max(1,Math.round(w/1.0));
     for(let i=1;i<n;i++){const u=u0+w*i/n;s+=`<line class="e-mul" x1="${u}" x2="${u}" y1="${-z1}" y2="${-z0}"/>`}
     if(!isD&&z1-z0>2)s+=`<line class="e-mul" x1="${u0}" x2="${u1}" y1="${-(z1-.45)}" y2="${-(z1-.45)}"/>`;
+    if(o[7]){const um=(u0+u1)/2;s+=R_(u0-.25,u1+.25,z1+.35,z1+.6,'e-band')+R_(u0-.1,u1+.1,z1+.15,z1+.35,'e-band')+`<path class="e-band" d="M${u0+.1},${-(z1+.15)} L${u1-.1},${-(z1+.15)} L${u1-.1},${-(z1+.04)} Q${um},${-(z1-.2)} ${u0+.1},${-(z1+.04)} Z"/>`;}
   });
   s+=R_(-.3,W+.3,EAVE,E,'e-band');
   const sh=sd=='F'?[SH[0],SH[1]]:sd=='B'?uOf('B',SH[0],SH[1]):sd=='L'?uOf('L',SH[2],SH[3]):[SH[2],SH[3]];
@@ -725,7 +726,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
   const nAC=MEP.ac[1].length+MEP.ac[2].length,nBath=rooms.filter(r=>r[1].startsWith('ห้องน้ำ')).length;
   const OUT={'ห้องนอน':6,'โถง':8,'ครัว':8,'ทานอาหาร':4,'ซักรีด':3,'Walk-in':2,'ห้องพระ':2,'ห้องน้ำ':2,'ทางเดิน':2};
   let lights=0,outs=0;rooms.forEach(r=>{lights+=Math.max(1,Math.round(area(r)/5));const k=Object.keys(OUT).find(k=>r[1].startsWith(k));outs+=k?OUT[k]:0});
-  const grpOps={};ext.forEach(o=>{const k=o[4]+' '+f2(o[3]-o[2])+'×'+f2(o[6]-o[5]);grpOps[k]=(grpOps[k]||0)+1});
+  const grpOps={};ext.forEach(o=>{const k=o[4]+' '+f2(o[3]-o[2])+'×'+f2(o[6]-o[5])+(o[7]?' H':'');grpOps[k]=(grpOps[k]||0)+1});
   const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก',GD:'ประตูบานเลื่อนโรงรถ'};
   const B=[
    ['1 งานเตรียมการ',[['เจาะสำรวจดิน',1,'งาน','จำนวนหลุมตามวิศวกร'],['วางผังและป้องกันพื้นที่',1,'งาน','']]],
@@ -734,7 +735,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
    ['4 ผนังและงานตกแต่งภายนอก',[['ผนังก่อภายนอก',extGross-opTot,'ตร.ม.','รวมผนังทิศตะวันตก'],['ผนังทิศตะวันตก ก่อสองชั้น / มีฉนวน',westNet,'ตร.ม.','ส่วนเพิ่ม'],['ผนังก่อภายใน',iw,'ตร.ม.',''],['ฉาบปูน (สองด้าน)',2*(extGross-opTot)+2*iw,'ตร.ม.',''],['สีภายนอก Elastomeric',extGross-opTot,'ตร.ม.',''],['คิ้วบัวชายคา',2*(LX+LY+1.2),'ม.','GRC หรือโฟมหุ้มปูน'],['คาดคิ้วระดับพื้นชั้น 2',2*(LX+LY+.32),'ม.',''],['เสาประดับ (Pilaster)',10*(EAVE-.45),'ม.','10 ต้น']]],
    ['5 พื้น',[['พอร์ซเลน 60×120',tileA,'ตร.ม.','โถง ทานอาหาร ทางเดิน ครัว'],['ไม้เอ็นจิเนียร์ / SPC',woodA,'ตร.ม.','ห้องนอน ห้องพระ Walk-in'],['กระเบื้องกันลื่น ห้องเปียก',wetFloor,'ตร.ม.',''],['กันซึมพื้นห้องเปียก',wetFloor,'ตร.ม.','ยกขอบผนัง'],['หินแกรนิต มุข บันไดหน้า และบันไดใน',2*7.4*2.2/2+7.4*.5+stairA,'ตร.ม.','']]],
    ['6 ฝ้า',[['ยิปซัมเรียบ',flatA,'ตร.ม.',''],['ฝ้าหลุม + ไฟซ่อน',cofA,'ตร.ม.','โถงชั้น 1–2'],['ยิปซัมกันชื้น',moistA,'ตร.ม.','ห้องน้ำ ครัว ซักรีด']]],
-   ['7 ประตูหน้าต่าง',Object.entries(grpOps).map(([k,n])=>{const [t,s]=k.split(' ');return [TN[t]+' '+s+' ม.',n,'ชุด','']}).concat([['ประตูภายใน (ไม่รวมช่องโล่ง)',doors.filter(d=>d[5]).length,'ชุด','สูง 2.10 ม.']])],
+   ['7 ประตูหน้าต่าง',Object.entries(grpOps).map(([k,n])=>{const [t,s,h]=k.split(' ');return [(t=='G'&&h?'ผนังแก้ว':TN[t])+' '+s+' ม.',n,'ชุด',h?'มีคิ้วเจดีย์คว่ำ':'']}).concat([['คิ้วเจดีย์คว่ำ GRC 3 ชั้น เหนือช่องเปิด',ext.filter(o=>o[7]).length,'ชุด','ตามรูปด้าน']]).concat([['ประตูภายใน (ไม่รวมช่องโล่ง)',doors.filter(d=>d[5]).length,'ชุด','สูง 2.10 ม.']])],
    ['8 สุขภัณฑ์',[['ชักโครก',nBath,'ชุด',''],['อ่างล้างหน้า',nBath,'ชุด',''],['ฝักบัว + เครื่องทำน้ำอุ่น',nBath,'ชุด',''],['ราวจับและอุปกรณ์ UD',1,'ชุด','ห้องน้ำ 1'],['ซิงค์ครัว + ซิงค์ซักล้าง',2,'ชุด',''],['ฟลอร์เดรน',nBath+2,'จุด','รวมครัวและซักรีด']]],
    ['9 ไฟฟ้า [แนวคิด]',[['จุดไฟแสงสว่างภายใน',lights,'จุด','ประมาณ 1 จุด / 5 ตร.ม.'],['เต้ารับ',outs,'จุด',''],['ไฟซ่อนฝ้าและคิ้วบัว',cofA/1.5+2*(LX+LY),'ม.','ภายใน + ภายนอก'],['ตู้ MDB + DB-2',2,'ตู้','สำรอง EV และโซลาร์'],['วงจรแอร์',nAC,'วงจร','']]],
    ['10 สุขาภิบาลและแอร์',[['ถังบำบัดสำเร็จรูป',1,'ชุด','ขนาดตามจำนวนผู้อยู่อาศัย'],['บ่อดักไขมัน',1,'ชุด',''],['ถังเก็บน้ำ + ปั๊มแรงดันคงที่',1,'ชุด',''],['ปลอกท่อผ่านคาน',SLV.length,'จุด','ตาม Sleeve Schedule'],['ท่อน้ำฝน',MEP.rwd.length,'จุด',''],['แอร์ Inverter',nAC,'ชุด','BTU ให้ผู้ติดตั้งคำนวณ']]],
@@ -790,10 +791,10 @@ let rh='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ข�
 rh+=`<tr><td data-l="ชั้น">1–2</td><td data-l="ห้อง">มุขทางเข้า (ชั้น 1) / ห้องกระจกระเบียง (ชั้น 2)</td><td data-l="ขนาด" class="n">7.40 × 2.20</td><td data-l="ตร.ม." class="n">16.28 ×2</td><td data-l="โซน">ภายนอก</td></tr></tbody>`;
 document.getElementById('rooms').innerHTML=rh;
 const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู',GD:'ประตูบานเลื่อนโรงรถ'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
-const grp={};ext.forEach(o=>{const k=[o[4],f2(o[3]-o[2]),f2(o[6]-o[5]),f2(o[5])].join('|');(grp[k]=grp[k]||[]).push(o)});
+const grp={};ext.forEach(o=>{const k=[o[4],f2(o[3]-o[2]),f2(o[6]-o[5]),f2(o[5]),o[7]?'H':''].join('|');(grp[k]=grp[k]||[]).push(o)});
 const cnt={};let oh='<thead><tr><th>รหัส</th><th>ชนิด</th><th class="n">กว้าง × สูง</th><th class="n">ขอบล่าง</th><th class="n">จำนวน</th><th>ตำแหน่ง</th></tr></thead><tbody>';
-Object.keys(grp).sort().forEach(k=>{const [t,w,h,sl]=k.split('|');cnt[t]=(cnt[t]||0)+1;const L=grp[k];
-  oh+=`<tr><td data-l="รหัส"><b>${t}${cnt[t]}</b></td><td data-l="ชนิด">${TN[t]}</td><td data-l="กว้าง × สูง" class="n">${w} × ${h}</td><td data-l="ขอบล่าง" class="n">${sl}</td><td data-l="จำนวน" class="n">${L.length}</td><td data-l="ตำแหน่ง">${[...new Set(L.map(o=>'ชั้น '+o[0]+' '+WN[o[1]]))].join(', ')}</td></tr>`});
+Object.keys(grp).sort().forEach(k=>{const [t,w,h,sl,hd]=k.split('|');cnt[t]=(cnt[t]||0)+1;const L=grp[k];
+  oh+=`<tr><td data-l="รหัส"><b>${t}${cnt[t]}</b></td><td data-l="ชนิด">${hd&&t=='G'?'ผนังแก้ว':TN[t]}${hd?' + คิ้วเจดีย์คว่ำ':''}</td><td data-l="กว้าง × สูง" class="n">${w} × ${h}</td><td data-l="ขอบล่าง" class="n">${sl}</td><td data-l="จำนวน" class="n">${L.length}</td><td data-l="ตำแหน่ง">${[...new Set(L.map(o=>'ชั้น '+o[0]+' '+WN[o[1]]))].join(', ')}</td></tr>`});
 document.getElementById('ops').innerHTML=oh+'</tbody>';
 const dw=doors.filter(d=>d[5]),d9=dw.filter(d=>Math.abs(d[4]-d[3]-.9)<.01).length,d8=dw.length-d9,dop=doors.length-dw.length;
 document.getElementById('idoors').textContent=`ประตูภายใน: 0.90 × 2.10 ม. ${d9} บาน · 0.80 × 2.10 ม. ${d8} บาน · ช่องเปิดโล่ง ${dop} ช่อง · ห้องน้ำ 1 ใช้ประตูกว้าง 0.90 ม. รองรับวีลแชร์`;
@@ -826,13 +827,14 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
   box(-.15,LX+.15,-.15,LY+.15,0,.45,m.stone,g1);
   /* exterior walls with openings */
   [1,2].forEach(f=>{const g=f==1?g1:g2,z0=FL[f].z,z1=z0+FL[f].h;
-    Object.entries(WALL).forEach(([w,[ori,c]])=>{
+    Object.entries(WALL).forEach(([w,[ori,c,sd]])=>{
       const len=ori=='h'?LX:LY,seg=(a0,a1,b0,b1,za,zb,mt)=>ori=='h'?box(a0,a1,c+b0,c+b1,za,zb,mt,g):box(c+b0,c+b1,a0,a1,za,zb,mt,g);
       const ops=ext.filter(o=>o[0]==f&&o[1]==w).sort((p,q)=>p[2]-q[2]);let cur=0;
       ops.forEach(o=>{const [,,a0,a1,t,sl,hd]=o;seg(cur,a0,-.1,.1,z0,z1,m.wall);if(sl>0)seg(a0,a1,-.1,.1,z0,z0+sl,m.wall);seg(a0,a1,-.1,.1,z0+hd,z1,m.wall);
         seg(a0,a1,-.02,.02,z0+sl,z0+hd,(t=='D'||t=='GD')?m.door:m.glass);
         const fr=.06;seg(a0,a1,-.06,.06,z0+hd-fr,z0+hd,m.frame);seg(a0,a1,-.06,.06,z0+sl,z0+sl+fr,m.frame);seg(a0,a0+fr,-.06,.06,z0+sl,z0+hd,m.frame);seg(a1-fr,a1,-.06,.06,z0+sl,z0+hd,m.frame);
         const n=t=='GD'?1:t=='D'?(a1-a0>=1.4?2:1):Math.max(1,Math.round(a1-a0));for(let i=1;i<n;i++){const u=a0+(a1-a0)*i/n;seg(u-.03,u+.03,-.06,.06,z0+sl,z0+hd,m.frame)}
+        if(o[7]){const out=-sd,B=d=>out<0?[-.1-d,-.1]:[.1,.1+d],zh=z0+hd;[[.1,-.1,-.05,.15,.12],[-.1,.1,.15,.35,.2],[-.25,.25,.35,.6,.28]].forEach(([e0,e1,h0,h1,d])=>{const [b0,b1]=B(d);seg(a0+e0,a1+e1,b0,b1,zh+h0,zh+h1,m.band)});}
         cur=a1});
       seg(cur,len,-.1,.1,z0,z1,m.wall);
     });
