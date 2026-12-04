@@ -119,7 +119,7 @@ td.blank{color:var(--mute);text-align:right}
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.04 (ผัง ดาดฟ้า ผนังแก้ว และหน้าต่าง ตามที่คุณวาด) · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
+      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.04 (ผัง ดาดฟ้า ผนังบล็อกแก้ว และหน้าต่าง ตามที่คุณวาด) · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
       <h1>บ้านสองชั้น 19 × 9 ม.</h1>
       <p class="sub">สไตล์ New Chinese / Modern Neo-Classical แบ่งด้านหน้า 3 ช่วงสมมาตร 5.5 / 8 / 5.5 ม. ตามรูปตัวอย่าง ผังห้อง รูปด้าน และโมเดล 3D ทุกชิ้นสร้างจากชุดข้อมูลเดียวกัน ระยะจึงตรงกันทุกแผ่น</p>
       <p><a href="https://claude.ai/artifact/VKWFRqCRa85wfEcn71tgFf" style="color:var(--red);font-weight:600">เปิดบอร์ดนำเสนอบน Design canvas (9 แผ่น)</a></p>
@@ -420,10 +420,10 @@ const doors=[[1,'v',5.5,3.4,4.3,1],[1,'v',5.5,4.7,5.45,0],[1,'v',2.5,5,5.9,1],[1
 const ext=[
 [1,'F',.5,5,'GD',0,2.4],[1,'F',6.8,8.4,'G',.3,2.7],[1,'F',8.75,10.25,'D',0,2.7],[1,'F',10.6,12.2,'G',.3,2.7],[1,'F',15.25,17.25,'W',.6,2.7],
 [1,'B',1,2.5,'W',1.1,2.2],[1,'B',6,7.5,'W',2.5,3.3],[1,'B',10.75,12.75,'S',0,2.4],[1,'B',16.75,17.75,'W',1.6,2.2],
-[1,'L',1,3.75,'G',.3,2.6,1],[1,'L',6.8,8.4,'G',.3,2.6,1],[1,'R',1,3.75,'G',.3,2.6,1],[1,'R',6.8,8.4,'G',.3,2.6,1],
+[1,'L',1,3.75,'GB',.675,2.6],[1,'L',6.8,8.4,'GB',1.48,2.6],[1,'R',1,3.75,'GB',.675,2.6],[1,'R',6.8,8.4,'GB',1.48,2.6],
 [2,'F',1.75,3.75,'W',.6,2.7],[2,'F',7,12,'S',0,2.7],[2,'F',15.25,17.25,'W',.6,2.7],
 [2,'B',.75,1.75,'W',.9,2.2],[2,'B',8.5,9.5,'W',1.6,2.2],[2,'B',11,13,'W',1,2.2],[2,'B',16.75,17.75,'W',1.6,2.2],
-[2,'L',1.5,3,'W',.9,2.4],[2,'L',5.5,8,'G',.3,2.6,1],[2,'R',1.4,3,'W',.9,2.4],[2,'R',6.9,8.5,'W',1.2,2.2]];
+[2,'L',1.5,3,'W',.9,2.4],[2,'L',5.5,8,'GB',.85,2.6],[2,'R',1.4,3,'W',.9,2.4],[2,'R',6.9,8.5,'W',1.2,2.2]];
 const f2=n=>(+n).toFixed(2);
 const area=r=>(r[4]-r[2])*(r[5]-r[3]);
 
@@ -446,7 +446,7 @@ const pl=pts=>pts.map(p=>p.join(',')).join(' ');
 function opening(o,c,a0,a1,t,type,s,Y){
   const P=frame(o,c,Y);let r=`<polygon class="cov" points="${pl([P(a0,-t/2),P(a1,-t/2),P(a1,t/2),P(a0,t/2)])}"/>`;
   r+=`<polyline class="th" points="${pl([P(a0,-t/2),P(a0,t/2)])}"/><polyline class="th" points="${pl([P(a1,-t/2),P(a1,t/2)])}"/>`;
-  if(type=='W'||type=='G'){r+=`<polyline class="th" points="${pl([P(a0,-.04),P(a1,-.04)])}"/><polyline class="th" points="${pl([P(a0,.04),P(a1,.04)])}"/>`}
+  if(type=='W'||type=='G'||type=='GB'){r+=`<polyline class="th" points="${pl([P(a0,-.04),P(a1,-.04)])}"/><polyline class="th" points="${pl([P(a0,.04),P(a1,.04)])}"/>`}
   else if(type=='GD'){const m=(a0+a1)/2;r+=`<polyline class="th" style="stroke-width:.06" points="${pl([P(a0,-.05),P(m+.15,-.05)])}"/><polyline class="th" style="stroke-width:.06" points="${pl([P(m-.15,.05),P(a1,.05)])}"/>`}
   else if(type=='S'){const m=(a0+a1)/2;r+=`<polyline class="th" style="stroke-width:.06" points="${pl([P(a0,-.05),P(m+.1,-.05)])}"/><polyline class="th" style="stroke-width:.06" points="${pl([P(m-.1,.05),P(a1,.05)])}"/>`}
   else if(s){
@@ -456,6 +456,8 @@ function opening(o,c,a0,a1,t,type,s,Y){
   }
   return r;
 }
+/* glass-block modules of a stepped panel: rows of 4,3,2,1 centred, hanging from the head */
+const gbMods=(a0,a1,top)=>{const m=(a1-a0)/4,h=m*.7,out=[];for(let r=0;r<4;r++){const st=a0+r*m/2;for(let i=0;i<4-r;i++)out.push([st+i*m,st+(i+1)*m,top-(r+1)*h,top-r*h])}return out};
 const WALL={F:['h',0,1],B:['h',LY,-1],L:['v',0,1],R:['v',LX,-1]};
 
 /* MEP concept markers (plan coords) */
@@ -526,6 +528,7 @@ function elev(sd){
   cols.forEach(c=>s+=R_(Math.max(0,c-.25),Math.min(W,c+.25),.45,EAVE,'e-pil'));
   ext.filter(o=>o[1]==sd).forEach(o=>{
     const [u0,u1]=uOf(sd,o[2],o[3]),z0=FL[o[0]].z+o[5],z1=FL[o[0]].z+o[6],w=u1-u0,isD=o[4]=='D'||o[4]=='GD';
+    if(o[4]=='GB'){gbMods(o[2],o[3],z1).forEach(([a,b,za,zb])=>{const [p,q]=uOf(sd,a,b);s+=R_(p+.015,q-.015,za+.015,zb-.015,'e-glass','style="stroke:#8a96a3;stroke-width:.035"')+R_(p+.07,q-.07,za+.06,zb-.06,'e-pil','style="fill-opacity:.35"')});return}
     if(o[4]=='GD'){s+=R_(u0-.1,u1+.1,z1,z1+.1,'e-band')+R_(u0,u1,z0,z1,'e-door');for(let u=u0+.25;u<u1-.05;u+=.25)s+=`<line class="e-mul" style="stroke-width:.025" x1="${u}" x2="${u}" y1="${-z1}" y2="${-z0}"/>`;const um=(u0+u1)/2;s+=`<line class="e-mul" x1="${um}" x2="${um}" y1="${-z1}" y2="${-z0}"/>`;return}
     s+=R_(u0-.1,u1+.1,z1,z1+.1,'e-band');
     if(o[4]=='W')s+=R_(u0-.1,u1+.1,z0-.07,z0,'e-band');
@@ -727,7 +730,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
   const OUT={'ห้องนอน':6,'โถง':8,'ครัว':8,'ทานอาหาร':4,'ซักรีด':3,'Walk-in':2,'ห้องพระ':2,'ห้องน้ำ':2,'ทางเดิน':2};
   let lights=0,outs=0;rooms.forEach(r=>{lights+=Math.max(1,Math.round(area(r)/5));const k=Object.keys(OUT).find(k=>r[1].startsWith(k));outs+=k?OUT[k]:0});
   const grpOps={};ext.forEach(o=>{const k=o[4]+' '+f2(o[3]-o[2])+'×'+f2(o[6]-o[5])+(o[7]?' H':'');grpOps[k]=(grpOps[k]||0)+1});
-  const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก',GD:'ประตูบานเลื่อนโรงรถ'};
+  const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก',GD:'ประตูบานเลื่อนโรงรถ',GB:'ผนังบล็อกแก้วเจดีย์คว่ำ'};
   const B=[
    ['1 งานเตรียมการ',[['เจาะสำรวจดิน',1,'งาน','จำนวนหลุมตามวิศวกร'],['วางผังและป้องกันพื้นที่',1,'งาน','']]],
    ['2 ฐานรากและโครงสร้าง',[['เสาเข็ม','รอวิศวกร','ต้น','ขึ้นกับผลเจาะดิน'],['ฐานราก',GX.length*GY.length+2,'ฐาน','รวมเสามุข 2 ต้น'],['คานคอดิน',bl('GB'),'ม.',''],['เสา ค.ส.ล.',colLen,'ม.','ความยาวรวม'],['คานชั้น 2 (รวม B1 '+f2(bl('F2','B1'))+' ม.)',bl('F2'),'ม.',''],['คานหลังคา',bl('RF'),'ม.',''],['พื้นชั้น 1 วางบนคาน',LX*LY,'ตร.ม.',''],['พื้นชั้น 2 (หักช่องบันได)',LX*LY-2.5*3.5,'ตร.ม.','สำเร็จรูป ยกเว้นห้องเปียก'],['พื้นมุขและระเบียง',2*7.4*2.2,'ตร.ม.',''],['บันได ค.ส.ล. รูปตัว U',2,'ชุด','ชั้น 1–2 และชั้น 2–ดาดฟ้า']]],
@@ -735,7 +738,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
    ['4 ผนังและงานตกแต่งภายนอก',[['ผนังก่อภายนอก',extGross-opTot,'ตร.ม.','รวมผนังทิศตะวันตก'],['ผนังทิศตะวันตก ก่อสองชั้น / มีฉนวน',westNet,'ตร.ม.','ส่วนเพิ่ม'],['ผนังก่อภายใน',iw,'ตร.ม.',''],['ฉาบปูน (สองด้าน)',2*(extGross-opTot)+2*iw,'ตร.ม.',''],['สีภายนอก Elastomeric',extGross-opTot,'ตร.ม.',''],['คิ้วบัวชายคา',2*(LX+LY+1.2),'ม.','GRC หรือโฟมหุ้มปูน'],['คาดคิ้วระดับพื้นชั้น 2',2*(LX+LY+.32),'ม.',''],['เสาประดับ (Pilaster)',10*(EAVE-.45),'ม.','10 ต้น']]],
    ['5 พื้น',[['พอร์ซเลน 60×120',tileA,'ตร.ม.','โถง ทานอาหาร ทางเดิน ครัว'],['ไม้เอ็นจิเนียร์ / SPC',woodA,'ตร.ม.','ห้องนอน ห้องพระ Walk-in'],['กระเบื้องกันลื่น ห้องเปียก',wetFloor,'ตร.ม.',''],['กันซึมพื้นห้องเปียก',wetFloor,'ตร.ม.','ยกขอบผนัง'],['หินแกรนิต มุข บันไดหน้า และบันไดใน',2*7.4*2.2/2+7.4*.5+stairA,'ตร.ม.','']]],
    ['6 ฝ้า',[['ยิปซัมเรียบ',flatA,'ตร.ม.',''],['ฝ้าหลุม + ไฟซ่อน',cofA,'ตร.ม.','โถงชั้น 1–2'],['ยิปซัมกันชื้น',moistA,'ตร.ม.','ห้องน้ำ ครัว ซักรีด']]],
-   ['7 ประตูหน้าต่าง',Object.entries(grpOps).map(([k,n])=>{const [t,s,h]=k.split(' ');return [(t=='G'&&h?'ผนังแก้ว':TN[t])+' '+s+' ม.',n,'ชุด',h?'มีคิ้วเจดีย์คว่ำ':'']}).concat([['คิ้วเจดีย์คว่ำ GRC 3 ชั้น เหนือช่องเปิด',ext.filter(o=>o[7]).length,'ชุด','ตามรูปด้าน']]).concat([['ประตูภายใน (ไม่รวมช่องโล่ง)',doors.filter(d=>d[5]).length,'ชุด','สูง 2.10 ม.']])],
+   ['7 ประตูหน้าต่าง',Object.entries(grpOps).map(([k,n])=>{const [t,s,h]=k.split(' ');return [(t=='G'&&h?'ผนังแก้ว':TN[t])+' '+s+' ม.',n,'ชุด',h?'มีคิ้วเจดีย์คว่ำ':'']}).concat([['บล็อกแก้วลายน้ำ (10 ก้อนต่อชุด เรียง 4-3-2-1)',ext.filter(o=>o[4]=='GB').length*10,'ก้อน','ขนาดก้อนตามความกว้างช่อง']]).concat([['ประตูภายใน (ไม่รวมช่องโล่ง)',doors.filter(d=>d[5]).length,'ชุด','สูง 2.10 ม.']])],
    ['8 สุขภัณฑ์',[['ชักโครก',nBath,'ชุด',''],['อ่างล้างหน้า',nBath,'ชุด',''],['ฝักบัว + เครื่องทำน้ำอุ่น',nBath,'ชุด',''],['ราวจับและอุปกรณ์ UD',1,'ชุด','ห้องน้ำ 1'],['ซิงค์ครัว + ซิงค์ซักล้าง',2,'ชุด',''],['ฟลอร์เดรน',nBath+2,'จุด','รวมครัวและซักรีด']]],
    ['9 ไฟฟ้า [แนวคิด]',[['จุดไฟแสงสว่างภายใน',lights,'จุด','ประมาณ 1 จุด / 5 ตร.ม.'],['เต้ารับ',outs,'จุด',''],['ไฟซ่อนฝ้าและคิ้วบัว',cofA/1.5+2*(LX+LY),'ม.','ภายใน + ภายนอก'],['ตู้ MDB + DB-2',2,'ตู้','สำรอง EV และโซลาร์'],['วงจรแอร์',nAC,'วงจร','']]],
    ['10 สุขาภิบาลและแอร์',[['ถังบำบัดสำเร็จรูป',1,'ชุด','ขนาดตามจำนวนผู้อยู่อาศัย'],['บ่อดักไขมัน',1,'ชุด',''],['ถังเก็บน้ำ + ปั๊มแรงดันคงที่',1,'ชุด',''],['ปลอกท่อผ่านคาน',SLV.length,'จุด','ตาม Sleeve Schedule'],['ท่อน้ำฝน',MEP.rwd.length,'จุด',''],['แอร์ Inverter',nAC,'ชุด','BTU ให้ผู้ติดตั้งคำนวณ']]],
@@ -790,7 +793,7 @@ let rh='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ข�
   rh+=`<tr class="tot"><td data-l="ชั้น">${f}</td><td data-l="รวม">รวมชั้น ${f} ${Math.abs(sum-LX*LY)<1e-6?'✓ ตรงกับ 19 × 9':'⚠ ไม่ตรง'}</td><td data-l="" class="n"></td><td data-l="ตร.ม." class="n">${sum.toFixed(2)}</td><td data-l=""></td></tr>`});
 rh+=`<tr><td data-l="ชั้น">1–2</td><td data-l="ห้อง">มุขทางเข้า (ชั้น 1) / ห้องกระจกระเบียง (ชั้น 2)</td><td data-l="ขนาด" class="n">7.40 × 2.20</td><td data-l="ตร.ม." class="n">16.28 ×2</td><td data-l="โซน">ภายนอก</td></tr></tbody>`;
 document.getElementById('rooms').innerHTML=rh;
-const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู',GD:'ประตูบานเลื่อนโรงรถ'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
+const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู',GD:'ประตูบานเลื่อนโรงรถ',GB:'ผนังบล็อกแก้วเจดีย์คว่ำ'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
 const grp={};ext.forEach(o=>{const k=[o[4],f2(o[3]-o[2]),f2(o[6]-o[5]),f2(o[5]),o[7]?'H':''].join('|');(grp[k]=grp[k]||[]).push(o)});
 const cnt={};let oh='<thead><tr><th>รหัส</th><th>ชนิด</th><th class="n">กว้าง × สูง</th><th class="n">ขอบล่าง</th><th class="n">จำนวน</th><th>ตำแหน่ง</th></tr></thead><tbody>';
 Object.keys(grp).sort().forEach(k=>{const [t,w,h,sl,hd]=k.split('|');cnt[t]=(cnt[t]||0)+1;const L=grp[k];
@@ -814,7 +817,7 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
   const sun=new THREE.DirectionalLight(0xfff2dc,.85);sun.position.set(-18,30,-22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
   Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:90});sun.target.position.set(9.5,0,4.5);scene.add(sun,sun.target);
   const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
-  const m={wall:M(0xefe9de),pil:M(0xf8f5ee),band:M(0xe2dacb),stone:M(0x77786f),roof:M(0x30363b,{roughness:.7}),glass:M(0x3f5668,{roughness:.12,metalness:.35,transparent:true,opacity:.82}),
+  const m={wall:M(0xefe9de),pil:M(0xf8f5ee),band:M(0xe2dacb),stone:M(0x77786f),roof:M(0x30363b,{roughness:.7}),gblock:M(0xcfe4ea,{roughness:.15,metalness:.1}),glass:M(0x3f5668,{roughness:.12,metalness:.35,transparent:true,opacity:.82}),
     frame:M(0x1c1f22,{roughness:.5}),door:M(0x4b3a2c),grass:M(0x7f9b5c),pave:M(0xcfccc4),iw:M(0xf4f1ea),step:M(0xbdb6a6),
     pub:M(0xe8d6b0),pri:M(0xc9d6ec),srv:M(0xc9e1cd),cir:M(0xdcdcdc),north:M(0xcf2b20),lamp:M(0xffd27a,{emissive:0xffb840,emissiveIntensity:.8})};
   const g1=new THREE.Group(),g2=new THREE.Group(),gr=new THREE.Group(),site=new THREE.Group();scene.add(g1,g2,gr,site);
@@ -830,7 +833,8 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
     Object.entries(WALL).forEach(([w,[ori,c,sd]])=>{
       const len=ori=='h'?LX:LY,seg=(a0,a1,b0,b1,za,zb,mt)=>ori=='h'?box(a0,a1,c+b0,c+b1,za,zb,mt,g):box(c+b0,c+b1,a0,a1,za,zb,mt,g);
       const ops=ext.filter(o=>o[0]==f&&o[1]==w).sort((p,q)=>p[2]-q[2]);let cur=0;
-      ops.forEach(o=>{const [,,a0,a1,t,sl,hd]=o;seg(cur,a0,-.1,.1,z0,z1,m.wall);if(sl>0)seg(a0,a1,-.1,.1,z0,z0+sl,m.wall);seg(a0,a1,-.1,.1,z0+hd,z1,m.wall);
+      ops.forEach(o=>{const [,,a0,a1,t,sl,hd]=o;
+        if(t=='GB'){seg(cur,a1,-.1,.1,z0,z1,m.wall);gbMods(a0,a1,z0+hd).forEach(([a,b,za,zb])=>seg(a+.015,b-.015,-.12,.12,za+.015,zb-.015,m.gblock));cur=a1;return}seg(cur,a0,-.1,.1,z0,z1,m.wall);if(sl>0)seg(a0,a1,-.1,.1,z0,z0+sl,m.wall);seg(a0,a1,-.1,.1,z0+hd,z1,m.wall);
         seg(a0,a1,-.02,.02,z0+sl,z0+hd,(t=='D'||t=='GD')?m.door:m.glass);
         const fr=.06;seg(a0,a1,-.06,.06,z0+hd-fr,z0+hd,m.frame);seg(a0,a1,-.06,.06,z0+sl,z0+sl+fr,m.frame);seg(a0,a0+fr,-.06,.06,z0+sl,z0+hd,m.frame);seg(a1-fr,a1,-.06,.06,z0+sl,z0+hd,m.frame);
         const n=t=='GD'?1:t=='D'?(a1-a0>=1.4?2:1):Math.max(1,Math.round(a1-a0));for(let i=1;i<n;i++){const u=a0+(a1-a0)*i/n;seg(u-.03,u+.03,-.06,.06,z0+sl,z0+hd,m.frame)}
