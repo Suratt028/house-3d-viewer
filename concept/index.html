@@ -119,7 +119,7 @@ td.blank{color:var(--mute);text-align:right}
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.03 · เฟส 10 Final Quality Review · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
+      <p><span class="stamp">[เพื่อประสานงาน]</span><span class="sub">Rev.04 (ชั้น 1 ตามที่คุณวาด) · ยังไม่สมบูรณ์ · ไม่ใช่แบบขออนุญาตหรือแบบก่อสร้าง</span></p>
       <h1>บ้านสองชั้น 19 × 9 ม.</h1>
       <p class="sub">สไตล์ New Chinese / Modern Neo-Classical แบ่งด้านหน้า 3 ช่วงสมมาตร 5.5 / 8 / 5.5 ม. ตามรูปตัวอย่าง ผังห้อง รูปด้าน และโมเดล 3D ทุกชิ้นสร้างจากชุดข้อมูลเดียวกัน ระยะจึงตรงกันทุกแผ่น</p>
       <p><a href="https://claude.ai/artifact/VKWFRqCRa85wfEcn71tgFf" style="color:var(--red);font-weight:600">เปิดบอร์ดนำเสนอบน Design canvas (9 แผ่น)</a></p>
@@ -348,7 +348,7 @@ td.blank{color:var(--mute);text-align:right}
     <div><b>Principal Architect</b>ช่วงกลาง 8 ม. เป็นแกนสมมาตรของบ้าน มีมุขทางเข้า โถง และระเบียงชั้น 2 ซ้อนกันตามรูปตัวอย่าง ส่วนห้องนอนอยู่ช่วงข้าง 5.5 ม. ทั้งสองฝั่ง</div>
     <div><b>Structural Engineer</b>เจ้าของบ้านเลือกโถงโล่งช่วง 8 ม. ไม่มีเสา จึงต้องใช้คานลึกหรือคานอัดแรง (Post-tension) ซึ่งจะทำให้ค่าโครงสร้างส่วนนี้สูงขึ้น ส่วนเสา 12 ต้นตามกริดถ่ายแรงลงฐานรากได้ตรง เพราะชั้น 1 และชั้น 2 ใช้แนวเสาเดียวกัน</div>
     <div><b>Building Physics</b>ด้านหน้าหันทิศเหนือ กระจกบานใหญ่จึงได้แสงนุ่มและรับความร้อนน้อย ส่วนด้านหลังทิศใต้มีชายคา 1.20 ม. ช่วยบังแดดสูง และผนังทิศตะวันตกเจาะช่องเปิดน้อยไว้แล้ว</div>
-    <div><b>Interior Designer</b>ห้องนอน 1 ชั้นล่างมีห้องน้ำกว้าง 2.5 × 4.5 ม. รองรับวีลแชร์ได้ แต่ห้องนอน 2 ยังไม่มีห้องน้ำในตัว ต้องใช้ห้องน้ำแขกร่วม</div>
+    <div><b>Interior Designer</b>Rev.04: ห้องนอน 1 ชั้นล่างใช้ช่วงขวาทั้งช่วง มีมุมแต่งตัวและห้องน้ำในตัว 3.5 × 2.5 ม. ส่วนห้องนอน 2 ย้ายมาอยู่ด้านหลังกลางบ้าน และใช้ห้องน้ำ 1 ร่วม</div>
   </div>
 </div></section>
 
@@ -405,22 +405,22 @@ const HW=LY/2+OH,E=EAVE+CORN,RIDGE=E+HW*Math.tan(PITCH*Math.PI/180);
 const GX=[0,5.5,13.5,19],GY=[0,4.5,9];
 const ZN={pub:'สาธารณะ',pri:'ส่วนตัว',srv:'บริการ',cir:'สัญจร'};
 const rooms=[
-[1,'ห้องนอน 1|(ผู้สูงอายุ)',0,0,5.5,4.5,'pri'],[1,'ห้องน้ำ 1|(UD)',0,4.5,2.5,9,'srv'],[1,'ห้องพระ|อเนกประสงค์',2.5,4.5,5.5,9,'pri'],
-[1,'โถงรับแขก / นั่งเล่น',5.5,0,13.5,4.5,'pub'],[1,'ทางเดิน',5.5,4.5,10,5.5,'cir'],[1,'บันได',5.5,5.5,8,9,'cir'],[1,'ห้องน้ำ|แขก',8,5.5,10,9,'srv'],
-[1,'ทานอาหาร',10,4.5,13.5,9,'pub'],[1,'ห้องนอน 2',13.5,0,19,4.5,'pri'],[1,'ครัว|ไทย + ฝรั่ง',13.5,4.5,19,9,'srv'],
+[1,'โรงจอดรถ',0,0,5.5,6.5,'cir'],[1,'ห้องน้ำ 1',0,6.5,2,9,'srv'],[1,'ครัว',2,6.5,5.5,9,'srv'],
+[1,'โถงรับแขก / นั่งเล่น',5.5,0,13.5,4.5,'pub'],[1,'ทางเดิน',5.5,4.5,8,5.5,'cir'],[1,'บันได',5.5,5.5,8,9,'cir'],[1,'ห้องนอน 2',8,4.5,13.5,9,'pri'],
+[1,'ห้องนอน 1|(ผู้สูงอายุ)',13.5,0,19,6.5,'pri'],[1,'แต่งตัว',13.5,6.5,15.5,9,'pri'],[1,'ห้องน้ำ|ในตัว (UD)',15.5,6.5,19,9,'srv'],
 [2,'ห้องนอนใหญ่',0,0,5.5,4.5,'pri'],[2,'ห้องน้ำ|ใหญ่',0,4.5,2.5,9,'srv'],[2,'Walk-in|closet',2.5,4.5,5.5,9,'pri'],
 [2,'โถงครอบครัว',5.5,0,13.5,4.5,'pub'],[2,'ทางเดิน',5.5,4.5,13.5,5.5,'cir'],[2,'บันได',5.5,5.5,8,9,'cir'],[2,'ห้องน้ำ 2',8,5.5,10,9,'srv'],
 [2,'ซักรีด',10,5.5,13.5,9,'srv'],[2,'ห้องนอน 3',13.5,0,19,4.5,'pri'],[2,'ห้องนอน 4',13.5,4.5,19,9,'pri']];
-const walls={1:[[5.5,0,5.5,9],[0,4.5,5.5,4.5],[2.5,4.5,2.5,9],[8,5.5,8,9],[10,5.5,10,9],[8,5.5,10,5.5],[13.5,0,13.5,9],[13.5,4.5,19,4.5]],
+const walls={1:[[5.5,0,5.5,9],[0,6.5,5.5,6.5],[2,6.5,2,9],[8,4.5,8,9],[8,4.5,13.5,4.5],[13.5,0,13.5,9],[15.5,6.5,15.5,9],[15.5,6.5,19,6.5]],
 2:[[5.5,0,5.5,9],[0,4.5,5.5,4.5],[2.5,4.5,2.5,9],[8,5.5,8,9],[10,5.5,10,9],[8,5.5,13.5,5.5],[13.5,0,13.5,9],[13.5,4.5,19,4.5]]};
 /* interior doors: floor, orientation, fixed coord, from, to, swing side (0 = open doorway) */
-const doors=[[1,'v',5.5,3.2,4.1,-1],[1,'h',4.5,.5,1.4,-1],[1,'v',5.5,4.7,5.45,-1],[1,'h',5.5,8.6,9.4,1],[1,'v',13.5,3.2,4.1,1],[1,'v',13.5,6,7,0],
+const doors=[[1,'v',5.5,3.4,4.3,1],[1,'h',6.5,.6,1.4,1],[1,'h',6.5,3.2,4.1,1],[1,'v',8,4.6,5.45,1],[1,'v',13.5,3.2,4.1,1],[1,'h',6.5,16,16.9,-1],
 [2,'v',5.5,3.2,4.1,-1],[2,'h',4.5,3.6,4.5,0],[2,'v',2.5,6.5,7.3,-1],[2,'h',5.5,8.6,9.4,1],[2,'h',5.5,11,11.9,1],[2,'v',13.5,3.2,4.1,1],[2,'v',13.5,4.7,5.45,1]];
 /* exterior openings: floor, wall F/B/L/R, from, to, type W/G/S/D, sill, head */
 const ext=[
-[1,'F',1.75,3.75,'W',.6,2.7],[1,'F',6.8,8.4,'G',.3,2.7],[1,'F',8.75,10.25,'D',0,2.7],[1,'F',10.6,12.2,'G',.3,2.7],[1,'F',15.25,17.25,'W',.6,2.7],
-[1,'B',.75,1.75,'W',1.6,2.2],[1,'B',3.25,4.75,'W',.9,2.2],[1,'B',6,7.5,'W',2.5,3.3],[1,'B',8.5,9.5,'W',1.6,2.2],[1,'B',10.75,12.75,'S',0,2.4],[1,'B',14,14.9,'D',0,2.1],[1,'B',16,18,'W',1,2.2],
-[1,'L',1.5,3,'W',.9,2.4],[1,'R',1.75,2.75,'W',1.2,2.2],[1,'R',6,7.5,'W',1,2.2],
+[1,'F',.5,5,'GD',0,2.4],[1,'F',6.8,8.4,'G',.3,2.7],[1,'F',8.75,10.25,'D',0,2.7],[1,'F',10.6,12.2,'G',.3,2.7],[1,'F',15.25,17.25,'W',.6,2.7],
+[1,'B',.5,1.5,'W',1.6,2.2],[1,'B',3.25,4.75,'W',1.1,2.2],[1,'B',6,7.5,'W',2.5,3.3],[1,'B',10.75,12.75,'S',0,2.4],[1,'B',16.75,17.75,'W',1.6,2.2],
+[1,'L',1.5,3,'W',.9,2.4],[1,'R',1.75,2.75,'W',1.2,2.2],[1,'R',7.2,8.2,'W',1.6,2.2],
 [2,'F',1.75,3.75,'W',.6,2.7],[2,'F',7,12,'S',0,2.7],[2,'F',15.25,17.25,'W',.6,2.7],
 [2,'B',.75,1.75,'W',1.6,2.2],[2,'B',3.5,4.5,'W',1.2,2.2],[2,'B',8.5,9.5,'W',1.6,2.2],[2,'B',11,13,'W',1,2.2],[2,'B',15.25,17.25,'W',.9,2.4],
 [2,'L',1.5,3,'W',.9,2.4],[2,'R',1.75,2.75,'W',1.2,2.2],[2,'R',6.25,7.25,'W',1.2,2.2]];
@@ -447,6 +447,7 @@ function opening(o,c,a0,a1,t,type,s,Y){
   const P=frame(o,c,Y);let r=`<polygon class="cov" points="${pl([P(a0,-t/2),P(a1,-t/2),P(a1,t/2),P(a0,t/2)])}"/>`;
   r+=`<polyline class="th" points="${pl([P(a0,-t/2),P(a0,t/2)])}"/><polyline class="th" points="${pl([P(a1,-t/2),P(a1,t/2)])}"/>`;
   if(type=='W'||type=='G'){r+=`<polyline class="th" points="${pl([P(a0,-.04),P(a1,-.04)])}"/><polyline class="th" points="${pl([P(a0,.04),P(a1,.04)])}"/>`}
+  else if(type=='GD'){r+=`<polyline class="dash" style="stroke-width:.05" points="${pl([P(a0,0),P(a1,0)])}"/>`}
   else if(type=='S'){const m=(a0+a1)/2;r+=`<polyline class="th" style="stroke-width:.06" points="${pl([P(a0,-.05),P(m+.1,-.05)])}"/><polyline class="th" style="stroke-width:.06" points="${pl([P(m-.1,.05),P(a1,.05)])}"/>`}
   else if(s){
     const leaf=(h,len,dir)=>{const pts=[];for(let k=0;k<=12;k++){const ph=k/12*Math.PI/2;pts.push(P(h+dir*len*Math.sin(ph),s*len*Math.cos(ph)))}
@@ -459,12 +460,12 @@ const WALL={F:['h',0,1],B:['h',LY,-1],L:['v',0,1],R:['v',LX,-1]};
 
 /* MEP concept markers (plan coords) */
 const MEP={
-  shaft:[[2.05,8.45,2.45,8.95,'S1'],[9.5,8.45,9.95,8.95,'S2']],
-  ext:[[1,'ST',.8,9.35,3.6,10.35,'ถังบำบัด'],[1,'GT',14.9,9.3,16.1,9.9,'บ่อดักไขมัน'],[1,'WT',16.8,9.3,18.8,10.4,'ถังน้ำ+ปั๊ม']],
-  ac:{1:[[-.45,3.7],[19.45,3.7],[12.9,9.45]],2:[[-.45,3.7],[19.45,3.7],[19.45,7.9],[10.4,9.45]]},
+  shaft:[[1.5,8.45,1.95,8.95,'S1'],[9.5,8.45,9.95,8.95,'S2'],[16.4,8.45,16.85,8.95,'S3']],
+  ext:[[1,'ST',.6,9.35,3.2,10.35,'ถังบำบัด'],[1,'GT',3.8,9.3,5,9.9,'บ่อดักไขมัน'],[1,'WT',16.8,9.3,18.8,10.4,'ถังน้ำ+ปั๊ม']],
+  ac:{1:[[19.45,3.7],[12.9,9.45],[8.6,9.45]],2:[[-.45,3.7],[19.45,3.7],[19.45,7.9],[10.4,9.45]]},
   rwd:[[0,0],[19,0],[0,9],[19,9],[5.5,9],[13.5,9]],
-  db:{1:[13.75,8.6,'MDB'],2:[13.75,5.0,'DB-2']},
-  hood:[18.6,7.0]};
+  db:{1:[.2,5.4,'MDB'],2:[13.75,5.0,'DB-2']},
+  hood:[2.7,8.2]};
 function mep(f,Y){
   let s='';const lab=(x,y,t)=>T(x,y,t,.24,'class="mt"');
   MEP.shaft.forEach(([x0,y0,x1,y1,t])=>{s+=`<rect class="mk" x="${x0}" y="${Y(y1)}" width="${x1-x0}" height="${y1-y0}"/>`+lab((x0+x1)/2,Y(y1)-.12,t)});
@@ -472,7 +473,7 @@ function mep(f,Y){
   MEP.ac[f].forEach(([x,y])=>{s+=`<rect class="mk" x="${x-.35}" y="${Y(y)-.22}" width=".7" height=".44"/>`+lab(x,Y(y)+.08,'AC')});
   MEP.rwd.forEach(([x,y])=>s+=`<circle class="mk" cx="${x+(x?.32:-.32)}" cy="${Y(y)+(y?-.32:.32)}" r=".12"/>`);
   const [dx,dy,dt]=MEP.db[f];s+=`<rect class="mk" x="${dx}" y="${Y(dy)-.2}" width=".25" height=".5"/>`+T(dx+.6,Y(dy)+.1,dt,.22,'class="mt"');
-  if(f==1){const [hx,hy]=MEP.hood;s+=`<line class="mk" x1="${hx-1.2}" y1="${Y(hy)}" x2="${hx+.9}" y2="${Y(hy)}"/><polygon class="mkf" points="${hx+.9},${Y(hy)-.15} ${hx+1.2},${Y(hy)} ${hx+.9},${Y(hy)+.15}"/>`+lab(hx-.4,Y(hy)-.15,'ท่อดูดควัน')}
+  if(f==1){const [hx,hy]=MEP.hood;s+=`<line class="mk" x1="${hx}" y1="${Y(hy)}" x2="${hx}" y2="${Y(hy+1.1)}"/><polygon class="mkf" points="${hx-.15},${Y(hy+1.1)} ${hx},${Y(hy+1.4)} ${hx+.15},${Y(hy+1.1)}"/>`+lab(hx+.95,Y(hy)+.05,'ท่อดูดควัน')}
   return s;
 }
 function plan(f){
@@ -525,7 +526,8 @@ function elev(sd){
   s+=R_(0,W,0,.45,'e-stone')+R_(0,W,.45,EAVE,'e-wall')+R_(0,W,3.8,4.1,'e-band');
   cols.forEach(c=>s+=R_(Math.max(0,c-.25),Math.min(W,c+.25),.45,EAVE,'e-pil'));
   ext.filter(o=>o[1]==sd).forEach(o=>{
-    const [u0,u1]=uOf(sd,o[2],o[3]),z0=FL[o[0]].z+o[5],z1=FL[o[0]].z+o[6],w=u1-u0,isD=o[4]=='D';
+    const [u0,u1]=uOf(sd,o[2],o[3]),z0=FL[o[0]].z+o[5],z1=FL[o[0]].z+o[6],w=u1-u0,isD=o[4]=='D'||o[4]=='GD';
+    if(o[4]=='GD'){s+=R_(u0-.1,u1+.1,z1,z1+.1,'e-band')+R_(u0,u1,z0,z1,'e-door');for(let z=z0+.15;z<z1;z+=.15)s+=`<line class="e-mul" style="stroke-width:.02" x1="${u0}" x2="${u1}" y1="${-z}" y2="${-z}"/>`;return}
     s+=R_(u0-.1,u1+.1,z1,z1+.1,'e-band');
     if(o[4]=='W')s+=R_(u0-.1,u1+.1,z0-.07,z0,'e-band');
     s+=R_(u0,u1,z0,z1,isD?'e-door':'e-glass');
@@ -585,7 +587,7 @@ function section(){
   [[.45,4.65,8.85,2.6],[3.95,4.65,5.35,2.7],[3.95,5.65,8.85,2.5]].forEach(([z,a,b,h])=>s+=`<line class="s-ceil" x1="${a}" x2="${b}" y1="${-(z+h)}" y2="${-(z+h)}"/>`);
   [[.95,.45+2.75],[3.55,.45+2.75],[.95,3.95+2.65],[3.55,3.95+2.65]].forEach(([u,z])=>s+=`<circle cx="${u}" cy="${-z}" r=".07" style="fill:var(--amber)"/>`);
   const L=(u,z,a,b)=>T(u,-z,a,.3,'font-weight="600"')+T(u,-z+.4,b,.26,'fill-opacity=".8"');
-  s+=L(2.25,1.6,'โถงรับแขก','ฝ้า 2.80 / หลุม 3.20')+L(6.9,1.6,'ทาง / ห้องน้ำแขก','ฝ้า 2.60')+L(2.25,5.1,'โถงครอบครัว','ฝ้า 2.70 / หลุม 3.10')+L(7.2,5.1,'ห้องน้ำ 2','ฝ้า 2.50')+L(-1.1,2.1,'มุข','');
+  s+=L(2.25,1.6,'โถงรับแขก','ฝ้า 2.80 / หลุม 3.20')+L(6.9,1.6,'ห้องนอน 2','ฝ้า 2.60')+L(2.25,5.1,'โถงครอบครัว','ฝ้า 2.70 / หลุม 3.10')+L(7.2,5.1,'ห้องน้ำ 2','ฝ้า 2.50')+L(-1.1,2.1,'มุข','');
   s+=`<line class="dim" x1="4.65" y1="-3.6" x2="5.9" y2="-2.75"/>`+`<text class="dt" x="6" y="-2.6" font-size=".26">คาน 8 ม. RC 0.30×0.70 [แนวคิด]</text>`;
   const lv=LY+OH+.7;
   [[0,'±0.00'],[.45,'+0.45 FFL 1'],[3.95,'+3.95 FFL 2'],[EAVE,'+'+f2(EAVE)],[RIDGE,'+'+f2(RIDGE)]].forEach(([z,t])=>{
@@ -605,10 +607,11 @@ const BEAMS=[];
 const ROUTES=[
   {id:'AC-1',sys:'ac',lv:'F2',f:1,t:'แอร์โถงรับแขก',pts:[[10.6,2.2],[10.6,8.6],[12.9,8.6],[12.9,9.45]]},
   {id:'DR-1',sys:'dr',lv:'F2',f:1,t:'น้ำทิ้งห้องซักรีด → S2',pts:[[11.75,7.2],[9.75,7.2],[9.75,8.6]]},
-  {id:'DR-2',sys:'dr',lv:'GB',f:1,t:'S1 → ถังบำบัด',pts:[[2.25,8.7],[2.25,9.85]]},
-  {id:'DR-3',sys:'dr',lv:'GB',f:1,t:'S2 → ถังบำบัด',pts:[[9.75,8.7],[9.75,10.6],[3.6,10.6],[3.6,10.35]]},
-  {id:'DR-4',sys:'dr',lv:'GB',f:1,t:'ครัว → บ่อดักไขมัน',pts:[[15.5,8.4],[15.5,9.6]]},
-  {id:'WS-1',sys:'ws',lv:'GB',f:1,t:'ถังน้ำ → ท่อเมน',pts:[[16.9,9.6],[16.4,9.6],[16.4,8.5],[14.2,8.5]]},
+  {id:'DR-2',sys:'dr',lv:'GB',f:1,t:'S1 → ถังบำบัด',pts:[[1.75,8.7],[2.4,8.7],[2.4,9.85]]},
+  {id:'DR-3',sys:'dr',lv:'GB',f:1,t:'S2 → ถังบำบัด',pts:[[9.75,8.7],[9.75,10.6],[3,10.6],[3,10.35]]},
+  {id:'DR-4',sys:'dr',lv:'GB',f:1,t:'ครัว → บ่อดักไขมัน',pts:[[3.6,8.4],[3.6,9.6],[3.8,9.6]]},
+  {id:'DR-5',sys:'dr',lv:'GB',f:1,t:'ห้องน้ำในตัว S3 → ถังบำบัด',pts:[[16.6,8.7],[16.6,10.9],[2.6,10.9],[2.6,10.35]]},
+  {id:'WS-1',sys:'ws',lv:'GB',f:1,t:'ถังน้ำ → ท่อเมน',pts:[[16.9,9.8],[15.9,9.8],[15.9,8.5],[14.2,8.5]]},
   {id:'AC-2',sys:'ac',lv:'RF',f:2,t:'แอร์โถงครอบครัว',pts:[[9.2,1],[9.2,6.2],[10.4,6.2],[10.4,9.45]]},
   {id:'AC-3',sys:'ac',lv:'RF',f:2,t:'แอร์ห้องนอน 4',pts:[[18.6,6.6],[18.6,7.9],[19.45,7.9]]}];
 const SYSC={ac:'#e07b00',dr:'#0a8f6a',ws:'#1f6fd1'};
@@ -668,7 +671,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
   const opA=o=>(o[3]-o[2])*(o[6]-o[5]);
   const porch=7.4*2.2,eqA=a1+a2+.5*2*porch;
   const extGross=2*(LX+LY)*(EAVE-.45),opTot=ext.reduce((s,o)=>s+opA(o),0);
-  const glass=ext.filter(o=>o[4]!='D').reduce((s,o)=>s+opA(o),0);
+  const glass=ext.filter(o=>o[4]!='D'&&o[4]!='GD').reduce((s,o)=>s+opA(o),0);
   const iwLen=f=>walls[f].reduce((s,w)=>s+Math.hypot(w[2]-w[0],w[3]-w[1]),0);
   const iwA=[1,2].reduce((s,f)=>s+iwLen(f)*FL[f].h,0)-doors.reduce((s,d)=>s+(d[4]-d[3])*2.1,0);
   const roofA=(LX+2*OH)*(LY+2*OH)/Math.cos(PITCH*Math.PI/180);
@@ -703,6 +706,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
     if(n.startsWith('ห้องน้ำ'))return ['กระเบื้องกันลื่น 30×60','—','กระเบื้องเต็มผนังถึงฝ้า','ยิปซัมกันชื้น'];
     if(n.startsWith('ครัว'))return ['พอร์ซเลนกันลื่น 60×60','PVC สีขาว','สี + กระเบื้องเหนือเคาน์เตอร์','ยิปซัมกันชื้น'];
     if(n=='ซักรีด')return ['กระเบื้องกันลื่น 30×60','—','กระเบื้องสูง 1.20 ม. + สีกันชื้น','ยิปซัมกันชื้น'];
+    if(n=='โรงจอดรถ')return ['พื้นคอนกรีตขัดมัน / กระเบื้องกันลื่น','—','สีกันชื้น','ฝ้าซีเมนต์บอร์ด'];
     if(n=='บันได')return ['หินแกรนิต ลูกนอนเซาะร่องกันลื่น','หินแกรนิต','สีอะคริลิก','ยิปซัมเรียบ'];
     if(r[6]=='pri')return ['ไม้เอ็นจิเนียร์ / SPC','ไม้ / PVC สีขาว 10 ซม.','สีอะคริลิก','ยิปซัมเรียบ'+(n.includes('ใหญ่')?' + ไฟซ่อน':'')];
     return ['พอร์ซเลน 60×120 ผิวด้าน','PVC สีขาว 10 ซม.','สีอะคริลิก',n.startsWith('โถง')?'ฝ้าหลุม + ไฟซ่อน':'ยิปซัมเรียบ'];};
@@ -724,7 +728,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
   const OUT={'ห้องนอน':6,'โถง':8,'ครัว':8,'ทานอาหาร':4,'ซักรีด':3,'Walk-in':2,'ห้องพระ':2,'ห้องน้ำ':2,'ทางเดิน':2};
   let lights=0,outs=0;rooms.forEach(r=>{lights+=Math.max(1,Math.round(area(r)/5));const k=Object.keys(OUT).find(k=>r[1].startsWith(k));outs+=k?OUT[k]:0});
   const grpOps={};ext.forEach(o=>{const k=o[4]+' '+f2(o[3]-o[2])+'×'+f2(o[6]-o[5]);grpOps[k]=(grpOps[k]||0)+1});
-  const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก'};
+  const TN={W:'หน้าต่างอะลูมิเนียมดำ',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตูภายนอก',GD:'ประตูโรงรถ'};
   const B=[
    ['1 งานเตรียมการ',[['เจาะสำรวจดิน',1,'งาน','จำนวนหลุมตามวิศวกร'],['วางผังและป้องกันพื้นที่',1,'งาน','']]],
    ['2 ฐานรากและโครงสร้าง',[['เสาเข็ม','รอวิศวกร','ต้น','ขึ้นกับผลเจาะดิน'],['ฐานราก',GX.length*GY.length+2,'ฐาน','รวมเสามุข 2 ต้น'],['คานคอดิน',bl('GB'),'ม.',''],['เสา ค.ส.ล.',colLen,'ม.','ความยาวรวม'],['คานชั้น 2 (รวม B1 '+f2(bl('F2','B1'))+' ม.)',bl('F2'),'ม.',''],['คานหลังคา',bl('RF'),'ม.',''],['พื้นชั้น 1 วางบนคาน',LX*LY,'ตร.ม.',''],['พื้นชั้น 2 (หักช่องบันได)',LX*LY-2.5*3.5,'ตร.ม.','สำเร็จรูป ยกเว้นห้องเปียก'],['พื้นมุขและระเบียง',2*7.4*2.2,'ตร.ม.',''],['บันได ค.ส.ล. รูปตัว U',1,'ชุด','20 ลูกตั้ง']]],
@@ -771,7 +775,7 @@ document.getElementById('autochk').innerHTML='<thead><tr><th>รายการ�
   C.push(ok(stack,'ห้องน้ำชั้น 2 ซ้อนตรงห้องน้ำชั้น 1',stack?'2 คู่':'ไม่ตรง'));
   document.getElementById('consist').innerHTML='<thead><tr><th>รายการ</th><th>ค่า</th><th>ผล</th></tr></thead><tbody>'+C.map(([c,a,b])=>`<tr><td data-l="รายการ">${a}</td><td data-l="ค่า" class="n">${b}</td><td data-l="ผล">${c?'<span class="ok">✓ ตรงกัน</span>':'<span class="sev s-h">✗ ไม่ตรง</span>'}</td></tr>`).join('')+`</tbody>`;
 }
-const CEIL=[[1,'ห้องนอน 1, ห้องนอน 2','2.80','ยิปซัมฉาบเรียบ + ไฟซ่อนขอบ'],[1,'โถงรับแขก','2.80 / 3.20','ฝ้าหลุมซ่อนคาน 8 ม. + ไฟซ่อน + โคมระย้า'],[1,'ทานอาหาร','2.80 / 2.60','ลดฝ้าด้านหลังรับท่อน้ำทิ้งจากห้องซักรีด'],[1,'ครัว','2.60','ยิปซัมกันชื้น เว้นช่องท่อดูดควัน'],[1,'ห้องน้ำ 1, ห้องน้ำแขก','2.50','ยิปซัมกันชื้น + ช่องเปิดซ่อมท่อ'],[1,'ทางเดิน, ห้องพระ','2.60 / 2.80','ยิปซัมเรียบ'],
+const CEIL=[[1,'ห้องนอน 1 + แต่งตัว','2.80','ยิปซัมฉาบเรียบ + ไฟซ่อนขอบ'],[1,'ห้องนอน 2','2.80 / 2.60','ลดฝ้าด้านหลังรับท่อน้ำทิ้งจากชั้น 2'],[1,'โถงรับแขก','2.80 / 3.20','ฝ้าหลุมซ่อนคาน 8 ม. + ไฟซ่อน + โคมระย้า'],[1,'ครัว','2.60','ยิปซัมกันชื้น เว้นช่องท่อดูดควัน'],[1,'ห้องน้ำ 1, ห้องน้ำในตัว','2.50','ยิปซัมกันชื้น + ช่องเปิดซ่อมท่อ'],[1,'โรงจอดรถ, ทางเดิน','2.60','ฝ้าซีเมนต์บอร์ด / ยิปซัมเรียบ'],
 [2,'ห้องนอนใหญ่','2.80','ฝ้าเล่นระดับ + ไฟซ่อน'],[2,'ห้องนอน 3, ห้องนอน 4','2.80','ยิปซัมฉาบเรียบ'],[2,'โถงครอบครัว','2.70 / 3.10','ฝ้าหลุมยกเข้าไปในโครงหลังคา'],[2,'ห้องน้ำ, ซักรีด','2.50','ยิปซัมกันชื้น + ช่องเปิดซ่อม'],[2,'ทางเดิน','2.70','ยิปซัมเรียบ']];
 document.getElementById('ceil').innerHTML='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ฝ้า (ม.)</th><th>ชนิดฝ้า</th></tr></thead><tbody>'+CEIL.map(r=>`<tr><td data-l="ชั้น">${r[0]}</td><td data-l="ห้อง">${r[1]}</td><td data-l="ฝ้า (ม.)" class="n">${r[2]}</td><td data-l="ชนิด">${r[3]}</td></tr>`).join('')+'</tbody>';
 const MATS=[['#f3eee3','สีผนังภายนอก','สีอะคริลิกยืดหยุ่น (Elastomeric) สีขาวครีม ช่วยกันร้าวลายงา','ทาใหม่โดยทั่วไปทุก 7–10 ปี'],['#faf8f2','เสาประดับ / คิ้วบัว','GRC หรือโฟมหุ้มปูนสำเร็จรูป สีขาว','ตรวจซิลิโคนตามรอยต่อทุกปี'],['#30363b','หลังคา','กระเบื้องคอนกรีตสีเทาเข้ม + แผ่นสะท้อนความร้อน + ฉนวนใยแก้ว','ตรวจกระเบื้องแตกหลังพายุ'],
@@ -787,7 +791,7 @@ let rh='<thead><tr><th>ชั้น</th><th>ห้อง</th><th class="n">ข�
   rh+=`<tr class="tot"><td data-l="ชั้น">${f}</td><td data-l="รวม">รวมชั้น ${f} ${Math.abs(sum-LX*LY)<1e-6?'✓ ตรงกับ 19 × 9':'⚠ ไม่ตรง'}</td><td data-l="" class="n"></td><td data-l="ตร.ม." class="n">${sum.toFixed(2)}</td><td data-l=""></td></tr>`});
 rh+=`<tr><td data-l="ชั้น">1–2</td><td data-l="ห้อง">มุขทางเข้า / ระเบียง (นอกตัวบ้าน)</td><td data-l="ขนาด" class="n">7.40 × 2.20</td><td data-l="ตร.ม." class="n">16.28 ×2</td><td data-l="โซน">ภายนอก</td></tr></tbody>`;
 document.getElementById('rooms').innerHTML=rh;
-const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
+const TN={W:'หน้าต่างบานเปิด',G:'กระจกติดตาย',S:'ประตูบานเลื่อนกระจก',D:'ประตู',GD:'ประตูโรงรถ'},WN={F:'หน้า',B:'หลัง',L:'ซ้าย',R:'ขวา'};
 const grp={};ext.forEach(o=>{const k=[o[4],f2(o[3]-o[2]),f2(o[6]-o[5]),f2(o[5])].join('|');(grp[k]=grp[k]||[]).push(o)});
 const cnt={};let oh='<thead><tr><th>รหัส</th><th>ชนิด</th><th class="n">กว้าง × สูง</th><th class="n">ขอบล่าง</th><th class="n">จำนวน</th><th>ตำแหน่ง</th></tr></thead><tbody>';
 Object.keys(grp).sort().forEach(k=>{const [t,w,h,sl]=k.split('|');cnt[t]=(cnt[t]||0)+1;const L=grp[k];
@@ -815,7 +819,7 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
     frame:M(0x1c1f22,{roughness:.5}),door:M(0x4b3a2c),grass:M(0x7f9b5c),pave:M(0xcfccc4),iw:M(0xf4f1ea),step:M(0xbdb6a6),
     pub:M(0xe8d6b0),pri:M(0xc9d6ec),srv:M(0xc9e1cd),cir:M(0xdcdcdc),north:M(0xcf2b20),lamp:M(0xffd27a,{emissive:0xffb840,emissiveIntensity:.8})};
   const g1=new THREE.Group(),g2=new THREE.Group(),gr=new THREE.Group(),site=new THREE.Group();scene.add(g1,g2,gr,site);
-  const box=(x0,x1,y0,y1,z0,z1,mt,g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mt);me.position.set((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);me.castShadow=me.receiveShadow=true;g.add(me);return me};
+  const box=(x0,x1,y0,y1,z0,z1,mt,g)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mt);me.position.set(LX-(x0+x1)/2,(z0+z1)/2,(y0+y1)/2);me.castShadow=me.receiveShadow=true;g.add(me);return me};
   const ring=(p,t,z0,z1,mt,g)=>{box(-p,LX+p,-p,-p+t,z0,z1,mt,g);box(-p,LX+p,LY+p-t,LY+p,z0,z1,mt,g);box(-p,-p+t,-p,LY+p,z0,z1,mt,g);box(LX+p-t,LX+p,-p,LY+p,z0,z1,mt,g)};
   /* site */
   const gp=new THREE.Mesh(new THREE.PlaneGeometry(120,120),m.grass);gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;site.add(gp);
@@ -828,9 +832,9 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
       const len=ori=='h'?LX:LY,seg=(a0,a1,b0,b1,za,zb,mt)=>ori=='h'?box(a0,a1,c+b0,c+b1,za,zb,mt,g):box(c+b0,c+b1,a0,a1,za,zb,mt,g);
       const ops=ext.filter(o=>o[0]==f&&o[1]==w).sort((p,q)=>p[2]-q[2]);let cur=0;
       ops.forEach(o=>{const [,,a0,a1,t,sl,hd]=o;seg(cur,a0,-.1,.1,z0,z1,m.wall);if(sl>0)seg(a0,a1,-.1,.1,z0,z0+sl,m.wall);seg(a0,a1,-.1,.1,z0+hd,z1,m.wall);
-        seg(a0,a1,-.02,.02,z0+sl,z0+hd,t=='D'?m.door:m.glass);
+        seg(a0,a1,-.02,.02,z0+sl,z0+hd,(t=='D'||t=='GD')?m.door:m.glass);
         const fr=.06;seg(a0,a1,-.06,.06,z0+hd-fr,z0+hd,m.frame);seg(a0,a1,-.06,.06,z0+sl,z0+sl+fr,m.frame);seg(a0,a0+fr,-.06,.06,z0+sl,z0+hd,m.frame);seg(a1-fr,a1,-.06,.06,z0+sl,z0+hd,m.frame);
-        const n=t=='D'?(a1-a0>=1.4?2:1):Math.max(1,Math.round(a1-a0));for(let i=1;i<n;i++){const u=a0+(a1-a0)*i/n;seg(u-.03,u+.03,-.06,.06,z0+sl,z0+hd,m.frame)}
+        const n=t=='GD'?1:t=='D'?(a1-a0>=1.4?2:1):Math.max(1,Math.round(a1-a0));for(let i=1;i<n;i++){const u=a0+(a1-a0)*i/n;seg(u-.03,u+.03,-.06,.06,z0+sl,z0+hd,m.frame)}
         cur=a1});
       seg(cur,len,-.1,.1,z0,z1,m.wall);
     });
@@ -861,7 +865,7 @@ else if(!window.THREE||!THREE.OrbitControls){msg.textContent='โหลดโม
   ring(.3,.4,EAVE,E,m.band,gr);ring(OH,.08,E-.18,E,m.band,gr);
   const a=-OH,b=LX+OH,c=-OH,d=LY+OH,rx0=a+HW,rx1=b-HW,rz=LY/2;
   const V=[[a,E,c],[b,E,c],[b,E,d],[a,E,d],[rx0,RIDGE,rz],[rx1,RIDGE,rz]];
-  const F=[[0,4,5],[0,5,1],[1,5,2],[2,5,4],[2,4,3],[3,4,0]],pos=[];F.forEach(t=>t.forEach(i=>pos.push(...V[i])));
+  const F=[[0,4,5],[0,5,1],[1,5,2],[2,5,4],[2,4,3],[3,4,0]],pos=[];F.forEach(t=>t.forEach(i=>pos.push(LX-V[i][0],V[i][1],V[i][2])));
   const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.computeVertexNormals();
   const roof=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x30363b,roughness:.7,side:THREE.DoubleSide}));roof.castShadow=roof.receiveShadow=true;gr.add(roof);
   const sof=new THREE.Mesh(new THREE.PlaneGeometry(b-a,d-c),m.band);sof.rotation.x=Math.PI/2;sof.position.set(LX/2,E-.01,LY/2);gr.add(sof);
